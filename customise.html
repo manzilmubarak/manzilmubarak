@@ -221,6 +221,8 @@ const IMG = {"kerala": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 const WHATSAPP = "918968116848";
 /* Paste your Google AI Studio (Gemini) API key here. Restrict it to your website (see notes) before publishing. */
 const GEMINI_API_KEY = "";
+/* Recommended: put your Cloudflare Worker address here instead of a key, so the key stays secret. Example: "https://manzil-ai.yourname.workers.dev" */
+const AI_ENDPOINT = "";
 /* Models are tried in order. Free-tier model names change; update from https://aistudio.google.com if one stops working. */
 const GEMINI_MODELS = ["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2.5-flash-lite","gemini-2.5-flash"];
 
@@ -478,12 +480,14 @@ ${catalogue()}`;
 }
 function addMsg(t,who){const m=document.createElement("div");m.className="m "+who;m.textContent=t;$("msgs").appendChild(m);$("msgs").scrollTop=1e9;return m;}
 async function askGemini(){
-  if(!GEMINI_API_KEY) return "The AI assistant is not switched on yet. Meanwhile, message us on WhatsApp at +91 89681 16848 and our team will help you plan.";
+  if(!GEMINI_API_KEY && !AI_ENDPOINT) return "The AI assistant is not switched on yet. Meanwhile, message us on WhatsApp at +91 89681 16848 and our team will help you plan.";
   const body = JSON.stringify({systemInstruction:{parts:[{text:sysPrompt()}]},contents:hist.slice(-10),generationConfig:{temperature:.6,maxOutputTokens:900}});
   let last = 0;
   for(const m of GEMINI_MODELS){
     try{
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_API_KEY},body});
+      const r = AI_ENDPOINT
+        ? await fetch(`${AI_ENDPOINT}?model=${encodeURIComponent(m)}`,{method:"POST",headers:{"Content-Type":"application/json"},body})
+        : await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_API_KEY},body});
       last = r.status;
       if(r.ok){const j=await r.json();const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("").trim();return t||"I could not think of a good answer. Could you rephrase that?";}
       if(![404,429,503].includes(r.status)) break;
