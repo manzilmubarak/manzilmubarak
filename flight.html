@@ -308,6 +308,7 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
         <div class="fld"><label for="ad">Adults (12+)</label><select id="ad"></select></div>
         <div class="fld"><label for="ch">Children (2 to 11)</label><select id="ch"></select></div>
       </div>
+      <div class="frow" id="chages" style="display:none"></div>
       <div class="frow">
         <div class="fld"><label for="inf">Infants (under 2)</label><select id="inf"></select></div>
         <div class="fld"><label for="cls">Class</label><select id="cls"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select></div>
@@ -353,6 +354,10 @@ const WHATSAPP="918968116848";
 const $=id=>document.getElementById(id);
 const fill=(id,from,to)=>{$(id).innerHTML=Array.from({length:to-from+1},(_,i)=>`<option>${from+i}</option>`).join("");};
 fill("ad",1,9);fill("ch",0,6);fill("inf",0,4);
+function chAges(){const n=+$("ch").value,box=$("chages"),old=[...box.querySelectorAll("select")].map(s=>s.value);
+  box.style.display=n?"grid":"none";box.style.gridColumn="1/-1";box.style.gridTemplateColumns="repeat(auto-fill,minmax(140px,1fr))";box.style.gap="10px";
+  box.innerHTML=Array.from({length:n},(_,i)=>`<div class="fld"><label for="ca${i}">Child ${i+1} age</label><select id="ca${i}" class="ca">${Array.from({length:10},(_,k)=>`<option value="${k+2}" ${(old[i]||"5")==k+2?"selected":""}>${k+2} years</option>`).join("")}</select></div>`).join("");}
+$("ch").addEventListener("change",chAges);
 const today=new Date().toISOString().slice(0,10);
 ["dep","ret"].forEach(i=>$(i).min=today);
 $("dep").addEventListener("change",()=>{$("ret").min=$("dep").value||today;if($("ret").value&&$("ret").value<$("dep").value)$("ret").value="";});
@@ -384,7 +389,7 @@ $("ff").addEventListener("submit",e=>{
   if(!err&&!$("nm").value.trim()) err="Please add your name.";
   if(!err&&$("ph").value.replace(/\D/g,"").length<10) err="Please add a valid phone number.";
   $("err").textContent=err;if(err)return;
-  const pax=`${$("ad").value} adult${$("ad").value>1?"s":""}`+(+$("ch").value?`, ${$("ch").value} child${$("ch").value>1?"ren":""}`:"")+(+$("inf").value?`, ${$("inf").value} infant${$("inf").value>1?"s":""}`:"");
+  const pax=`${$("ad").value} adult${$("ad").value>1?"s":""}`+(+$("ch").value?`, ${$("ch").value} child${$("ch").value>1?"ren":""} (age${$("ch").value>1?"s":""}: ${[...document.querySelectorAll(".ca")].map(s=>s.value).join(", ")})`:"")+(+$("inf").value?`, ${$("inf").value} infant${$("inf").value>1?"s":""}`:"");
   const msg=`Flight enquiry (${t})\n${route}\nTravellers: ${pax}\nClass: ${$("cls").value}\nName: ${$("nm").value.trim()}\nPhone: ${$("ph").value.trim()}`;
   window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank","noopener");
 });

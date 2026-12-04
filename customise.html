@@ -201,6 +201,8 @@ main{padding:36px 0 120px}
 .dcard img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .dcard .t em{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:4px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .dcard .hm{position:absolute;top:10px;left:10px;z-index:2;background:var(--blush);color:var(--berry-deep);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.dcard .hm.fm{background:var(--mint)}
+.agebox{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .fine{font-size:12.5px;color:var(--ink-soft);margin:14px 0 0;line-height:1.55}
 
 /* ===== motion ===== */
@@ -241,6 +243,7 @@ main{padding:36px 0 120px}
     <nav aria-label="Main"><ul>
       <li><a href="index.html#packages">Packages</a></li>
       <li><a class="on" href="customise.html">Customise</a></li>
+      <li><a href="flight.html">Flights</a></li>
       <li><a href="index.html#visa">Tourist visa</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul></nav>
@@ -369,7 +372,7 @@ const DEST = {
    ["dn","Ba Na Hills and Golden Bridge","Family"],["dn","Marble Mountains","Culture"],["dn","My Khe Beach","Beach"],["dn","Dragon Bridge fire show (weekends)","Family"],["dn","Hue Imperial City day trip","Culture"],["dn","Son Tra Peninsula and Lady Buddha","Nature"],
    ["hoi","Hoi An Ancient Town walk","Culture"],["hoi","Lantern boat ride on Thu Bon river","Family"],["hoi","Vietnamese cooking class","Food"],["hoi","An Bang Beach","Beach"],["hoi","Basket boat ride in Cam Thanh","Nature"],["hoi","Tailor-made clothes shopping","Shopping"],
    ["sgn","Cu Chi Tunnels","Culture"],["sgn","War Remnants Museum","Culture"],["sgn","Notre-Dame Cathedral and Central Post Office","Culture"],["sgn","Mekong Delta day trip","Nature"],["sgn","Ben Thanh Market","Shopping"],["sgn","Saigon river dinner cruise","Food"],["sgn","Bitexco Skydeck","Culture"],
-   ["pq","Hon Thom cable car","Adventure"],["pq","Sao Beach","Beach"],["pq","Four islands snorkelling","Adventure"],["pq","VinWonders and Vinpearl Safari","Family"],["pq","Phu Quoc Night Market","Food"],["pq","Sunset at Dinh Cau","Nature"]]},
+   ["pq","Sunset Kiss Bridge","Nature"],["pq","Hon Thom Island cable car","Adventure"],["pq","Grand World Venice water taxi","Family"],["pq","Teddy Bear Museum","Family"],["pq","Sao Beach","Beach"],["pq","Four islands snorkelling","Adventure"],["pq","VinWonders and Vinpearl Safari","Family"],["pq","Phu Quoc Night Market","Food"],["pq","Sunset at Dinh Cau","Nature"]]},
  oman:{name:"Oman",tag:"Desert, mountains and coast",img:null,f:2,
   places:[["mus","Muscat","Grand mosque, souq and coast"],["niz","Nizwa & Jebel Akhdar","Forts, souq and mountain terraces"],["wah","Wahiba Sands","Dunes and desert camps"],["sur","Sur & Wadi Shab coast","Wadis, sinkholes and turtles"],["sal","Salalah","Frankincense, beaches and waterfalls"],["mus2","Musandam (Khasab)","Fjords and dhow cruises"]],
   sights:[["mus","Sultan Qaboos Grand Mosque","Culture"],["mus","Mutrah Souq and Corniche","Shopping"],["mus","Royal Opera House Muscat (exterior)","Culture"],["mus","Al Alam Palace","Culture"],["mus","Bait Al Zubair Museum","Culture"],["mus","Dolphin watching cruise","Adventure"],["mus","Qurum Beach","Beach"],["mus","Muscat sunset dhow cruise","Food"],
@@ -500,7 +503,8 @@ Object.assign(DEST,{
 /* Starting price per person, in thousand rupees. Thailand, Bali, Singapore, Dubai, Maldives, Kerala, Andaman and Kashmir come from the website packages; the rest are estimates to check. */
 const PRICE = {thailand:45,bangkokpattaya:40,bali:35,singapore:99.999,sgmy:110,dubai:35,maldives:110,kerala:35.999,kashmir:11,philippines:85,vietnam:55,malaysia:55,andaman:20,mauritius:95,srilanka:55,hongkong:90,japan:150,oman:75,azerbaijan:65,northeast:40,seychelles:150,uzbekistan:70,kazakhstan:75,europe:180};
 DEST.bangkokpattaya.img="phuket_boat";
-const HONEYMOON = ["maldives","bali","europe","mauritius","seychelles","kashmir","kerala","andaman"];
+const HONEYMOON = ["maldives","bali","europe","mauritius","seychelles","kashmir","kerala","andaman","vietnam"];
+const FAMILY = ["singapore","sgmy","malaysia","thailand","bangkokpattaya","dubai","hongkong","kerala","srilanka","vietnam"];
 const ORDER = ["thailand","bangkokpattaya","bali","singapore","sgmy","dubai","maldives","kerala","kashmir","philippines","vietnam","malaysia","andaman","mauritius","srilanka","hongkong","japan","oman","azerbaijan","northeast","seychelles","uzbekistan","kazakhstan","europe"];
 const inr = k => "₹"+Math.round(PRICE[k]*1000).toLocaleString("en-IN");
 
@@ -524,7 +528,7 @@ function art(k){
 
 
 /* ================= STATE ================= */
-const S = {step:0, dest:null, route:[], picks:new Set(), d:{adults:2,children:0,month:"",hotel:"4 Star",flights:true,visa:false,name:"",phone:"",notes:"",sightNotes:""},hm:false};
+const S = {step:0, dest:null, route:[], picks:new Set(), d:{adults:2,children:0,ages:[],date:"",hotel:"4 Star",flights:true,visa:false,name:"",phone:"",notes:"",sightNotes:""},hm:false,fam:false};
 const STEPS = ["Destination","Route & nights","Sightseeing","Your details"];
 const $ = id => document.getElementById(id);
 const place = (dst,id) => DEST[dst].places.find(p=>p[0]===id);
@@ -545,11 +549,11 @@ function render(){
 }
 
 function vDest(){
-  const keys = ORDER.filter(k=>DEST[k] && (!S.hm || HONEYMOON.includes(k)));
+  const keys = ORDER.filter(k=>DEST[k] && (!S.hm || HONEYMOON.includes(k)) && (!S.fam || FAMILY.includes(k)));
   return `<h2>Where would you like to go?</h2><p class="sub">Pick one country at a time. Planning more than one country? Message us on WhatsApp and we will combine them for you.</p>
-  <div class="chips" role="group" aria-label="Filter destinations"><button class="chip ${S.hm?"":"on"}" data-hm="0">All destinations</button><button class="chip ${S.hm?"on":""}" data-hm="1">♥ Honeymoon favourites</button></div>
+  <div class="chips" role="group" aria-label="Filter destinations"><button class="chip ${S.hm||S.fam?"":"on"}" data-hm="0">All destinations</button><button class="chip ${S.hm?"on":""}" data-hm="1">♥ Honeymoon favourites</button><button class="chip ${S.fam?"on":""}" data-hm="2">👨‍👩‍👧 Family favourites</button></div>
   <div class="dgrid">${keys.map(k=>{const d=DEST[k];return `
-   <button class="dcard f${d.f} ${S.dest===k?"sel":""}" data-dest="${k}"><img src="${d.img?IMG[d.img]:(IMG[k]||art(k))}" alt="" loading="lazy">${HONEYMOON.includes(k)?`<span class="hm">♥ Honeymoon pick</span>`:""}<span class="tick">✓</span><div class="t"><b>${d.name}</b><span>${d.tag}</span><em>From ${inr(k)}*</em></div></button>`}).join("")}</div>
+   <button class="dcard f${d.f} ${S.dest===k?"sel":""}" data-dest="${k}"><img src="${d.img?IMG[d.img]:(IMG[k]||art(k))}" alt="" loading="lazy">${HONEYMOON.includes(k)?`<span class="hm">♥ Honeymoon pick</span>`:""}${FAMILY.includes(k)?`<span class="hm fm" style="top:${HONEYMOON.includes(k)?38:10}px">Family pick</span>`:""}<span class="tick">✓</span><div class="t"><b>${d.name}</b><span>${d.tag}</span><em>From ${inr(k)}*</em></div></button>`}).join("")}</div>
   <p class="fine">* Indicative starting price per person on twin sharing with 3 or 4 star hotels. What is included, such as flights, depends on the package, and prices change with season, dates and group size, so your final quote will be confirmed by our team on WhatsApp. Pictures are illustrations or sample photos, not exact views of the destination.</p>
   <div class="nextbar"><span></span><button class="btn btn-berry" data-next ${S.dest?"":"disabled"}>Next: route and nights →</button></div>`;
 }
@@ -641,11 +645,26 @@ function vFinal(){
    <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" data-f="phone" value="${esc(d.phone)}" inputmode="tel" autocomplete="tel"></div>
    <div class="field"><label for="f-ad">Adults</label><select id="f-ad" data-f="adults">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option ${n==d.adults?"selected":""}>${n}</option>`).join("")}</select></div>
    <div class="field"><label for="f-ch">Children (under 12)</label><select id="f-ch" data-f="children">${[0,1,2,3,4,5,6].map(n=>`<option ${n==d.children?"selected":""}>${n}</option>`).join("")}</select></div>
-   <div class="field full"><label for="f-mo">Travel month</label><input id="f-mo" type="month" data-f="month" value="${d.month}"></div>
+   <div class="agebox" id="ageBox">${ageFields()}</div>
+   <div class="field"><label for="f-dt">Travel date</label><input id="f-dt" type="date" data-f="date" min="${todayISO()}" value="${d.date}"></div>
+   <div class="field"><label for="f-nt">No. of nights</label><input id="f-nt" value="${nights()} night${nights()==1?"":"s"} (from your route)" readonly aria-readonly="true"></div>
   </div>
   <div class="final"><b>Your enquiry</b><pre id="sum">${esc(summary())}</pre>
    <div class="acts"><a class="btn btn-wa" id="send" target="_blank" rel="noopener" href="${waLink()}">Send on WhatsApp</a><button class="btn btn-ghost" id="copy">Copy summary</button><button class="btn btn-ghost" id="reset">Start again</button></div></div>
   <div class="nextbar"><button class="btn btn-ghost" data-back>← Back</button><span></span></div>`;
+}
+
+
+const todayISO = () => { const t=new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset()); return t.toISOString().slice(0,10); };
+const dmy = iso => { const [y,m,d]=iso.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}); };
+const addDays = (iso,n) => { const [y,m,d]=iso.split("-").map(Number); const t=new Date(y,m-1,d+n); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); };
+function ageFields(){
+  const d=S.d; while(d.ages.length<d.children) d.ages.push(""); d.ages.length=d.children;
+  return d.ages.map((a,i)=>`<div class="field"><label for="f-age${i}">Child ${i+1} age</label><select id="f-age${i}" data-age="${i}"><option value="">Select age</option>${Array.from({length:12},(_,n)=>`<option value="${n}" ${String(a)===String(n)?"selected":""}>${n===0?"Under 1 year":n+(n==1?" year":" years")}</option>`).join("")}</select></div>`).join("");
+}
+function refresh(){ if($("sum")){$("sum").textContent=summary();$("send").href=waLink();} }
+function bindAges(){
+  document.querySelectorAll("[data-age]").forEach(el=>el.addEventListener("change",()=>{S.d.ages[+el.dataset.age]=el.value;refresh();}));
 }
 
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -669,7 +688,7 @@ function summary(){
     const l = g.items.filter(s=>S.picks.has(sightId(s))).map(s=>s[1]);
     return l.length ? `${g.label}: ${l.join("; ")}` : "";
   }).filter(Boolean).join("\n") || "None selected";
-  return `Destination: ${D.name} (${nights()} nights)\nRoute: ${route}\nSightseeing:\n${sights}${d.sightNotes.trim()?"\nRequirement: "+d.sightNotes.trim():""}\nTravellers: ${d.adults} adult${d.adults>1?"s":""}, ${d.children} child${d.children==1?"":"ren"}\nMonth: ${d.month||"Flexible"}`;
+  return `Destination: ${D.name} (${nights()} nights)\nRoute: ${route}\nSightseeing:\n${sights}${d.sightNotes.trim()?"\nRequirement: "+d.sightNotes.trim():""}\nTravellers: ${d.adults} adult${d.adults>1?"s":""}, ${d.children} child${d.children==1?"":"ren"}${d.children?" (ages: "+d.ages.map((a,i)=>a===""?"not given":(+a===0?"under 1":a)).join(", ")+")":""}\nTravel date: ${d.date?dmy(d.date)+" for "+nights()+" night"+(nights()==1?"":"s")+" (return "+dmy(addDays(d.date,nights()))+")":"Flexible, "+nights()+" night"+(nights()==1?"":"s")}`;
 }
 function waLink(){
   const d=S.d;
@@ -693,18 +712,20 @@ function bind(){
   P.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.mv;[S.route[i],S.route[j]]=[S.route[j],S.route[i]];render();});
   P.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{removeAt(+b.dataset.rm);render();});
   P.querySelectorAll("[data-sight]").forEach(b=>b.onclick=()=>{const id=b.dataset.sight;S.picks.has(id)?S.picks.delete(id):S.picks.add(id);render();});
-  P.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{S.hm=b.dataset.hm==="1";render();});
+  P.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{S.hm=b.dataset.hm==="1";S.fam=b.dataset.hm==="2";render();});
   P.querySelectorAll("[data-explore]").forEach(b=>b.onclick=openExplore);
   P.querySelectorAll("[data-sn]").forEach(el=>el.addEventListener("input",()=>{S.d.sightNotes=el.value;}));
   P.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>go(S.step+1));
   P.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>go(S.step-1));
   P.querySelectorAll("[data-f]").forEach(el=>{
     const upd=()=>{const k=el.dataset.f;S.d[k]=el.type==="checkbox"?el.checked:(el.tagName==="SELECT"&&(k==="adults"||k==="children")?+el.value:el.value);
-      $("sum").textContent=summary();$("send").href=waLink();};
+      if(k==="children"){const b=$("ageBox");if(b){b.innerHTML=ageFields();bindAges();}}
+      refresh();};
     el.addEventListener(el.type==="checkbox"||el.tagName==="SELECT"?"change":"input",upd);
   });
+  bindAges();
   if($("copy")) $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary());$("copy").textContent="Copied";}catch(e){$("copy").textContent="Select and copy manually";}};
-  if($("reset")) $("reset").onclick=()=>{S.step=0;S.dest=null;S.route=[];S.picks=new Set();S.d.sightNotes="";render();};
+  if($("reset")) $("reset").onclick=()=>{S.step=0;S.dest=null;S.route=[];S.picks=new Set();S.d.sightNotes="";S.d.ages=[];S.d.children=0;S.d.date="";render();};
 }
 function removeAt(i){
   const id=S.route[i].id; S.route.splice(i,1);
@@ -715,7 +736,7 @@ function removeAt(i){
 /* ================= AI ASSISTANT (Google Gemini) ================= */
 const hist = [];
 function catalogue(){
-  if(!S.dest) return ORDER.map(k=>{const D=DEST[k];return `${D.name} (from ${inr(k)} per person, indicative${HONEYMOON.includes(k)?", honeymoon favourite":""}): ${D.places.map(p=>p[1]).join(", ")}`;}).join("\n");
+  if(!S.dest) return ORDER.map(k=>{const D=DEST[k];return `${D.name} (from ${inr(k)} per person, indicative${HONEYMOON.includes(k)?", honeymoon favourite":""}${FAMILY.includes(k)?", family favourite":""}): ${D.places.map(p=>p[1]).join(", ")}`;}).join("\n");
   const list = [S.dest];
   return list.map(k=>{const D=DEST[k];
     return `${D.name}:\n`+D.places.map(p=>` - ${p[1]} (${p[2]}). Sightseeing: ${D.sights.filter(s=>s[0]===p[0]).map(s=>s[1]).join("; ")}`).join("\n")+(D.sights.some(s=>s[0]==="*")?`\n - ${D.toursLabel||"Tours"}: ${D.sights.filter(s=>s[0]==="*").map(s=>s[1]).join("; ")}`:"");}).join("\n\n");
@@ -774,6 +795,7 @@ $("sugs").querySelectorAll("button").forEach(b=>b.onclick=()=>sendAI(b.textConte
   const S2=$("snow"),f=["❄","❅","❆"];
   for(let i=0;i<22;i++){const e=document.createElement("i");e.textContent=f[i%3];e.style.left=Math.random()*100+"%";e.style.fontSize=(10+Math.random()*14)+"px";e.style.animationDuration=(9+Math.random()*10)+"s";e.style.animationDelay=(-Math.random()*16)+"s";S2.appendChild(e);}
 })();
+(function(){ const k=new URLSearchParams(location.search).get("dest"); if(k && DEST[k]){ S.dest=k; S.step=1; } })();
 render();
 (function(){
   $("panel").classList.add("stepin");setTimeout(()=>$("panel").classList.remove("stepin"),900);
