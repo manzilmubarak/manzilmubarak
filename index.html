@@ -413,7 +413,6 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
   <div class="wrap">
     <div class="sec-head rv-head">
       <h2 id="rvTitle">Loved by our travellers</h2>
-      <p>Real reviews from couples and families who travelled with us on Google. Some are lightly edited.</p>
       <div class="rv-score"><span class="big" data-rating>5.0</span><span class="st" aria-label="5 out of 5 stars">★★★★★</span><span>Rated on Google</span></div>
       <div class="acts"><a class="btn btn-ghost" data-gr href="#" target="_blank" rel="noopener">See all reviews on Google</a><a class="btn btn-berry" href="customise.html">Plan my trip</a></div>
     </div>
@@ -751,10 +750,11 @@ route();
 
 /* ================= GOOGLE REVIEWS =================
    Paste your Google Maps business link below (Google Maps > your business > Share > Copy link). */
-const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/XdRYGA72qNMe3oqU9";
+const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/amyb7iv2n7uhNT3V6";
 const GOOGLE_RATING = "5.0";
 /* Auto pop-up: true = on, false = off. First pop-up after POPUP_FIRST seconds, each stays POPUP_SHOW seconds. */
 const POPUP_ON = true, POPUP_FIRST = 8, POPUP_SHOW = 7, POPUP_GAP = 6;
+/* Reviews from Google, lightly edited. [name, trip tag (or ""), review text] */
 const REVIEWS = [
  ["Tushar Sadija","Vietnam · Phu Quoc & Da Nang",`An unforgettable Vietnam experience with Manzil Mubarak! 🇻🇳❤️
 We recently planned our Vietnam trip with Manzil Mubarak, and honestly, it was one of the best travel experiences we’ve had. From the very beginning, everything was planned beautifully and thoughtfully.
