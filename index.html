@@ -184,6 +184,11 @@ section{padding:80px 0}
 .dest{display:flex;flex-wrap:wrap;gap:8px}
 .dest span{background:rgba(255,255,255,.9);padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
 .dest span.all{background:var(--berry);color:#fff}
+.dest button{background:rgba(255,255,255,.9);border:1.5px solid transparent;padding:7px 14px;border-radius:999px;font:600 13.5px var(--sans);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.dest button:hover{transform:scale(1.08);border-color:var(--berry)}
+.dest button.on{background:var(--berry);color:#fff}
+.vpick{font-size:13px;color:var(--ink-soft);margin:14px 0 0}
+.vpick b{color:var(--berry-deep)}
 
 /* about */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
@@ -241,8 +246,8 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
 .chip{transition:transform .15s,background .2s}.chip:hover{transform:translateY(-2px)}
 .stat{transition:transform .2s}.stat:hover{transform:translateY(-5px) rotate(-1deg)}
 .dest span{display:inline-block;transition:transform .15s}.dest span:hover{transform:scale(1.08)}
-.visa-box.in .dest span,.pass.in .dest span{animation:pop .5s ease both}
-.pass .dest span:nth-child(2n){animation-delay:.1s}.pass .dest span:nth-child(3n){animation-delay:.2s}
+.visa-box.in .dest span,.pass.in .dest span,.visa-box.in .dest button{animation:pop .5s ease both}
+.pass .dest>:nth-child(2n){animation-delay:.1s}.pass .dest>:nth-child(3n){animation-delay:.2s}
 #flights,#customise{position:relative;overflow:hidden}
 #flights .wrap,#customise .wrap{position:relative;z-index:2}
 .fab .btn{animation:ring 3s ease-in-out infinite}
@@ -392,12 +397,13 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
           <li>Complete application support</li>
           <li>Quick and hassle free</li>
         </ul>
-        <a class="btn btn-berry" href="https://wa.me/918968116848?text=Hi%20Manzil%20Mubarak,%20I%20need%20a%20tourist%20visa." target="_blank" rel="noopener">Ask about my visa</a>
+        <a class="btn btn-berry" id="visaBtn" href="https://wa.me/918968116848?text=Hi%20Manzil%20Mubarak,%20I%20need%20a%20tourist%20visa." target="_blank" rel="noopener">Ask about my visa</a>
       </div>
       <div class="pass">
         <h4>Any country, one team</h4>
         <div class="sub">A few of the destinations our travellers ask for most</div>
-        <div class="dest"><span class="all">All countries</span><span>Canada</span><span>USA</span><span>UK</span><span>Schengen</span><span>UAE</span><span>Singapore</span><span>Thailand</span><span>Bali</span><span>Maldives</span><span>Australia</span><span>Japan</span></div>
+        <div class="dest" id="visaPick" role="group" aria-label="Choose a visa country"><button type="button" class="all on" data-visa="" aria-pressed="true">All countries</button><button type="button" data-visa="Canada" aria-pressed="false">Canada</button><button type="button" data-visa="USA" aria-pressed="false">USA</button><button type="button" data-visa="UK" aria-pressed="false">UK</button><button type="button" data-visa="Schengen" aria-pressed="false">Schengen</button><button type="button" data-visa="UAE" aria-pressed="false">UAE</button><button type="button" data-visa="Singapore" aria-pressed="false">Singapore</button><button type="button" data-visa="Thailand" aria-pressed="false">Thailand</button><button type="button" data-visa="Bali" aria-pressed="false">Bali</button><button type="button" data-visa="Maldives" aria-pressed="false">Maldives</button><button type="button" data-visa="Australia" aria-pressed="false">Australia</button><button type="button" data-visa="Japan" aria-pressed="false">Japan</button></div>
+        <p class="vpick" id="visaNote">Tap a country and we will start your visa chat on WhatsApp.</p>
       </div>
     </div>
   </div>
@@ -640,7 +646,7 @@ function detailHTML(p){
   if(p.fam) badges.push(`<span class="badge fam">Family favourite</span>`);
   badges.push(`<span class="badge xmas">${p.special || (XMAS + "% off")}</span>`);
   const prices = p.prices ? p.prices.map(x=>{const o=orig(x.sell);return `<div class="prow"><span class="lbl">${x.label}</span><s>${fmt(o)}</s><b>${fmt(x.sell)}</b><span class="pp">per person</span><span class="save">Save ${fmt(o-x.sell)}</span></div>`;}).join("") : `<div class="prow"><b>${p.special}</b></div><p class="note">${p.note}</p>`;
-  const custom = p.nav==="visa" ? `<a class="btn btn-ghost" href="#visa" data-close>Visa details</a>` : `<a class="btn btn-ghost" href="customise.html?dest=${p.nav}">Customise ${p.name}</a>`;
+  const custom = p.nav==="visa" ? `<a class="btn btn-ghost" href="#visa" data-close onclick="window.pickVisa&&pickVisa('${p.name}')">Visa details</a>` : `<a class="btn btn-ghost" href="customise.html?dest=${p.nav}">Customise ${p.name}</a>`;
   return `<div class="dbar"><div class="wrap"><button class="btn btn-ghost" data-close>← All packages</button><span class="dname">${p.name}</span><a class="btn btn-wa" href="${wa(p.name)}" target="_blank" rel="noopener">Book on WhatsApp</a></div></div>
   <div class="dhero"><img src="${img}" alt="${p.name}"><div class="wrap"><div class="badges">${badges.join("")}</div><h1>${p.name}</h1><p>${p.desc}</p></div></div>
   <div class="wrap dbody">
@@ -709,6 +715,19 @@ grid.addEventListener("click", e=>{
 });
 addEventListener("hashchange", route);
 route();
+
+/* visa country picker */
+(function(){
+  const box=document.getElementById("visaPick"), btn=document.getElementById("visaBtn"), note=document.getElementById("visaNote");
+  if(!box||!btn) return;
+  const link = c => "https://wa.me/918968116848?text="+encodeURIComponent(c ? `Hi Manzil Mubarak, I need a tourist visa for ${c}. Please share the documents needed and the process.` : "Hi Manzil Mubarak, I need a tourist visa.");
+  window.pickVisa = c => {
+    box.querySelectorAll("button").forEach(b=>{const on=b.dataset.visa===c;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+    btn.href=link(c); btn.textContent = c ? `Ask about my ${c} visa` : "Ask about my visa";
+    note.innerHTML = c ? `Great choice. Tap <b>Ask about my ${c} visa</b> and we will reply on WhatsApp with the documents and process.` : "Tap a country and we will start your visa chat on WhatsApp.";
+  };
+  box.addEventListener("click",e=>{const b=e.target.closest("[data-visa]"); if(b) pickVisa(b.dataset.visa);});
+})();
 
 /* festive lights + snow */
 (function(){
