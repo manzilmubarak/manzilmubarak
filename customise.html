@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Customise your package | Manzil Mubarak</title>
-<meta name="description" content="Build your own holiday: choose a destination, route, nights per place and nearby sightseeing. Send it to Manzil Mubarak for a quote.">
+<meta name="description" content="Build your own holiday: choose a destination, route, nights per place, nearby sightseeing and hotels. Send it to Manzil Mubarak for a quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -170,6 +170,27 @@ main{padding:36px 0 120px}
 @media(max-width:520px){.nav .btn-wa{padding:10px 14px;font-size:13px}.step span{display:none}.step{padding:8px 10px}.step.on span{display:inline}}
 @media(prefers-reduced-motion:reduce){#snow{display:none}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* hotels */
+.htop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.htop b{font-size:14px;color:var(--pine);margin-right:4px}
+.hgroup{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:18px}
+.hgroup h3{font-family:var(--serif);font-size:22px;color:var(--pine);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hgroup h3 small{font:600 12.5px var(--sans);background:var(--mint);color:var(--pine);padding:4px 10px;border-radius:999px}
+.htabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.htabs button{border:1.5px solid var(--line);background:var(--frost);color:var(--ink);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.htabs button.on{background:var(--gold-soft);border-color:var(--gold);color:var(--pine)}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.hcard{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 14px 46px;cursor:pointer;transition:border-color .15s,transform .2s}
+.hcard:hover{border-color:var(--pine-2);transform:translateY(-3px)}
+.hcard .rd{position:absolute;left:14px;top:15px;width:22px;height:22px;border-radius:50%;border:2px solid #c9b8bb;display:grid;place-items:center;color:#fff;font-size:12px}
+.hcard b{font-size:14.5px;line-height:1.3;color:var(--ink)}
+.hcard .st{color:var(--gold);font-size:12.5px;letter-spacing:1px}
+.hcard em{font-style:normal;font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+.hcard.team{background:var(--blush)}
+.hcard.sel{border-color:var(--pine);background:var(--mint)}
+.hcard.sel .rd{background:var(--pine);border-color:var(--pine)}
+.hnone{font-size:13.5px;color:var(--ink-soft);padding:4px 0 10px}
+.side li .ht{display:block;color:var(--pine);font-size:12.5px;font-weight:600}
 .xmore{display:flex;justify-content:center;margin:6px 0 22px}
 .xreq{margin:0 0 6px}
 .xreq label{font-size:13px;font-weight:700;color:var(--pine);display:block;margin-bottom:6px}
@@ -253,7 +274,7 @@ main{padding:36px 0 120px}
 
 <div class="intro"><div class="wrap">
   <h1>Build your own holiday</h1>
-  <p>Pick a destination, set your route and nights, then add sightseeing near each stop. Send it to us and we'll come back with your quote.</p>
+  <p>Pick a destination, set your route and nights, add sightseeing near each stop and choose your hotels. Send it to us and we'll come back with your quote.</p>
 </div></div>
 <div class="steps" id="steps" aria-label="Progress"></div>
 
@@ -503,6 +524,357 @@ Object.assign(DEST,{
 /* Starting price per person, in thousand rupees. Thailand, Bali, Singapore, Dubai, Maldives, Kerala, Andaman and Kashmir come from the website packages; the rest are estimates to check. */
 const PRICE = {thailand:45,bangkokpattaya:40,bali:35,singapore:99.999,sgmy:110,dubai:35,maldives:110,kerala:35.999,kashmir:11,philippines:85,vietnam:55,malaysia:55,andaman:20,mauritius:95,srilanka:55,hongkong:90,japan:150,oman:75,azerbaijan:65,northeast:40,seychelles:150,uzbekistan:70,kazakhstan:75,europe:180};
 DEST.bangkokpattaya.img="phuket_boat";
+
+/* ================= HOTELS =================
+   Sample hotels shown in the Hotels step. Format per line: place|stars|hotel name|short note
+   Edit freely: add, remove or rename hotels here. A star level with no hotels shows "our team will suggest". */
+const HOTEL_DATA = {
+ bali:`kuta|3|ibis Styles Bali Legian|Walk to Legian beach and shops
+kuta|3|Favehotel Kuta Square|Central Kuta, budget friendly
+kuta|4|Hard Rock Hotel Bali|Beachfront, big pool, great for families
+kuta|4|Bali Dynasty Resort|Tuban beachfront, kids club
+kuta|5|The Stones, Legian (Autograph Collection)|Beachfront with large pools
+kuta|5|Sheraton Bali Kuta Resort|Beachfront next to Beachwalk mall
+sem|3|ibis Styles Bali Petitenget|Near Seminyak cafes and beach clubs
+sem|4|Courtyard by Marriott Bali Seminyak|Lagoon pool, short walk to beach
+sem|4|Ize Seminyak|Boutique hotel on Eat Street
+sem|5|W Bali, Seminyak|Beachfront, lively and stylish
+sem|5|The Legian Seminyak|Quiet beachfront suites, honeymoon pick
+ulu|4|Renaissance Bali Uluwatu Resort|Ocean views, infinity pool
+ulu|4|Radisson Blu Bali Uluwatu|Clifftop with sunset views
+ulu|5|Alila Villas Uluwatu|Clifftop pool villas, honeymoon pick
+ulu|5|Six Senses Uluwatu|Clifftop villas and spa
+ubud|3|Ubud Village Hotel|Walk to Monkey Forest Road
+ubud|4|Alaya Resort Ubud|Central Ubud, rice field views
+ubud|4|Plataran Ubud Hotel and Spa|Rice field views, pool villas
+ubud|5|Padma Resort Ubud|Jungle valley views, long infinity pool
+ubud|5|The Hanging Gardens of Bali|Famous tiered jungle pools, honeymoon pick
+gili|4|Vila Ombak|Beachfront on Gili Trawangan
+gili|4|Pearl of Trawangan|Beachfront cottages
+nusa|3|Semabu Hills Hotel|Hillside views, good base for tours`,
+ thailand:`bkk|3|ibis Bangkok Siam|Next to MBK and BTS station
+bkk|3|Holiday Inn Express Bangkok Siam|Near Siam shopping
+bkk|4|Novotel Bangkok Platinum Pratunam|Inside Platinum mall, shopping hub
+bkk|4|Centara Watergate Pavillion|Pratunam, popular with Indian travellers
+bkk|5|Shangri-La Bangkok|Riverside with river views
+bkk|5|Mandarin Oriental, Bangkok|Legendary riverside hotel
+pty|3|ibis Pattaya|Central, short drive to the beach
+pty|3|Holiday Inn Express Pattaya Central|Near Central Festival mall
+pty|4|Holiday Inn Pattaya|Beach Road with sea views
+pty|4|Hard Rock Hotel Pattaya|Beach Road, big pool, kids club
+pty|5|Hilton Pattaya|Above Central Festival, sea views
+pty|5|Royal Cliff Beach Hotel|Clifftop resort with private beach
+hkt|3|ibis Phuket Patong|Walk to Patong beach
+hkt|4|Holiday Inn Resort Phuket|Patong beach, kids club
+hkt|4|Novotel Phuket Kata Avista|Kata hillside with sea views
+hkt|5|Katathani Phuket Beach Resort|On quiet Kata Noi beach
+hkt|5|Banyan Tree Phuket|Pool villas, honeymoon pick
+kbv|3|ibis Styles Krabi Ao Nang|Short walk to Ao Nang beach
+kbv|4|Holiday Inn Resort Krabi Ao Nang Beach|Beachfront in Ao Nang
+kbv|4|Centara Ao Nang Beach Resort|Hillside pools near the beach
+kbv|5|Rayavadee|Between Railay beaches, honeymoon pick
+kbv|5|Centara Grand Beach Resort Krabi|Private bay, family friendly`,
+ singapore:`mbay|3|ibis Singapore on Bencoolen|Central, near MRT
+mbay|4|Parkroyal Collection Marina Bay|Next to Marina Square mall
+mbay|4|Peninsula Excelsior Hotel|City Hall area, near Clarke Quay
+mbay|5|Marina Bay Sands|Famous rooftop infinity pool
+mbay|5|The Fullerton Hotel Singapore|Heritage hotel on Marina Bay
+sent|4|Siloso Beach Resort|Next to Siloso Beach
+sent|4|Village Hotel Sentosa|Close to Universal Studios
+sent|5|Shangri-La Rasa Sentosa|Beachfront, great for families
+sent|5|Capella Singapore|Luxury villas, honeymoon pick
+mand|5|Mandai Rainforest Resort by Banyan Tree|Stay next to the zoo and Night Safari
+chin|3|Hotel Boss|Near Little India and Bugis
+chin|4|Furama City Centre|Chinatown, popular with Indian travellers
+chin|4|Village Hotel Bugis|Near Bugis and Little India
+chin|5|Parkroyal on Pickering|Garden hotel next to Chinatown`,
+ dubai:`dxb|3|Citymax Hotel Bur Dubai|Near metro, Indian food nearby
+dxb|3|Rove Downtown|Opposite Dubai Mall and Burj Khalifa
+dxb|4|Novotel Dubai Al Barsha|Near Mall of the Emirates
+dxb|4|Media One Hotel|Dubai Marina area
+dxb|5|Atlantis, The Palm|Aquaventure waterpark included
+dxb|5|JW Marriott Marquis Hotel Dubai|Business Bay, great views
+auh|3|ibis Abu Dhabi Gate|Near Grand Mosque
+auh|4|Yas Island Rotana|Next to Ferrari World and Yas Mall
+auh|4|Centro Yas Island|Budget-friendly on Yas Island
+auh|5|Emirates Palace Mandarin Oriental|Iconic palace hotel
+auh|5|W Abu Dhabi, Yas Island|Over the F1 track
+shj|4|Hilton Sharjah|On Khalid Lagoon
+shj|5|Sheraton Sharjah Beach Resort|Beachfront
+shj|5|The Chedi Al Bait|Heritage-style luxury
+rak|3|Citymax Hotel Ras Al Khaimah|Good value city hotel
+rak|4|DoubleTree by Hilton Marjan Island|Beach resort, all-inclusive options
+rak|5|Waldorf Astoria Ras Al Khaimah|Beachfront luxury
+rak|5|The Ritz-Carlton Al Wadi Desert|Desert pool villas, honeymoon pick`,
+ maldives:`male|4|Hotel Jen Male|Central Male with rooftop pool
+male|4|Hulhule Island Hotel|Next to the airport, handy for late flights
+maaf|3|Arena Beach Hotel|Beachfront on Maafushi
+maaf|3|Kaani Beach Hotel|Beachfront, excursions on site
+maaf|4|Kaani Grand Seaview|Sea view rooms on Maafushi
+ari|4|Vilamendhoo Island Resort|Great house reef, beach and water villas
+ari|4|Kuramathi Maldives|Large island, family friendly
+ari|5|LUX* South Ari Atoll|Water villas, whale shark area
+ari|5|Lily Beach Resort and Spa|All-inclusive, water villas
+ari|5|Conrad Maldives Rangali Island|Famous undersea restaurant`,
+ kerala:`koc|3|Hotel Abad Plaza|Central Ernakulam
+koc|4|Holiday Inn Cochin|Near Lulu Mall
+koc|4|Fragrant Nature Kochi|Backwater views
+koc|5|Grand Hyatt Kochi Bolgatty|Waterfront resort
+koc|5|Brunton Boatyard|Heritage hotel in Fort Kochi
+mun|4|Blanket Hotel and Spa|Waterfall and valley views
+mun|4|Fragrant Nature Munnar|Tea valley views
+mun|5|The Fog Resort and Spa|Hilltop rooms in tea gardens
+mun|5|Chandys Windy Woods|Valley views, family friendly
+thk|3|Abad Green Forest|Near Periyar lake
+thk|4|Cardamom County|Cottages in spice gardens
+thk|5|Spice Village (CGH Earth)|Eco resort near the reserve
+alp|3|Deluxe houseboat (overnight)|Private houseboat with meals
+alp|4|Premium houseboat (overnight)|Upper deck and better rooms
+alp|4|Lake Palace Resort|Lakeside cottages
+alp|5|Punnamada Resort|Backwater-front resort
+alp|5|Kumarakom Lake Resort|Heritage villas on Vembanad lake
+kov|4|Uday Samudra Leisure Beach Hotel|Beachfront with pool
+kov|4|Turtle on the Beach|Sea views
+kov|5|The Leela Kovalam|Clifftop above the beach
+kov|5|Taj Green Cove Resort and Spa|Sea-facing cottages`,
+ kashmir:`sri|3|Deluxe houseboat on Dal Lake|Classic Kashmir stay with meals
+sri|4|Premium houseboat on Dal Lake|Larger rooms and better views
+sri|4|Hotel Heevan Srinagar|City hotel near Dal Lake
+sri|5|The LaLiT Grand Palace|Old palace with Dal Lake views
+sri|5|Vivanta Dal View|Hilltop with lake views
+gul|4|Hotel Highlands Park|Classic cottages near the gondola
+gul|5|The Khyber Himalayan Resort and Spa|Snow views, heated pool
+pah|4|Hotel Heevan Pahalgam|On the Lidder river
+pah|4|Pahalgam Hotel|Central with river views
+pah|5|Welcomhotel by ITC Hotels, Pine N Peak|Mountain and river views
+son|4|The Sarovar Portico Sonamarg|Mountain views`,
+ andaman:`pb|3|Hotel Shompen|Central Port Blair
+pb|4|SeaShell Port Blair|Sea views, near Cellular Jail
+pb|4|Sinclairs Bayview Port Blair|Seafront with garden
+pb|4|Fortune Resort Bay Island|Sea views and pool
+hav|3|Symphony Palms Beach Resort|Beachfront cottages
+hav|4|SeaShell Havelock|Beachfront with pool
+hav|4|Barefoot at Havelock|Near Radhanagar Beach
+hav|5|Taj Exotica Resort and Spa, Andamans|On Radhanagar Beach, honeymoon pick
+neil|3|Summer Sands Beach Resort|Beach access
+neil|4|SeaShell Neil|Beachfront with pool`,
+ mauritius:`gb|4|Veranda Grand Baie|Walk to Grand Baie town
+gb|4|Mauricia Beachcomber|Beachfront, family friendly
+gb|5|Royal Palm Beachcomber Luxury|Iconic beachfront
+gb|5|LUX* Grand Baie|Stylish beachfront resort
+ff|4|La Pirogue|Beachfront thatched cottages
+ff|5|Sugar Beach Mauritius|Big beach and pools
+ff|5|Hilton Mauritius Resort and Spa|Beachfront, sunset views
+mc|4|Riu Palace Mauritius|All-inclusive near Le Morne
+mc|5|Paradis Beachcomber|Under Le Morne mountain
+mc|5|Dinarobin Beachcomber|All-suite, honeymoon pick
+bm|4|Ambre Mauritius|Adults-only beachfront
+bm|5|Constance Belle Mare Plage|Long beach and golf
+bm|5|Shangri-La Le Touessrok|Near Ile aux Cerfs
+pl|4|Le Suffren Hotel and Marina|Waterfront near Caudan
+pl|4|Labourdonnais Waterfront Hotel|On Caudan Waterfront`,
+ vietnam:`han|3|ibis Hanoi Centre|Good value, central
+han|4|Hanoi La Siesta Hotel and Spa|Old Quarter, great service
+han|4|Silk Path Hotel Hanoi|Near Old Quarter
+han|5|Sofitel Legend Metropole Hanoi|Historic luxury hotel
+han|5|Pan Pacific Hanoi|West Lake views
+hal|4|Ambassador Cruise (overnight)|Popular overnight bay cruise
+hal|4|Novotel Ha Long Bay|Bay views
+hal|5|Paradise Elegance Cruise (overnight)|Luxury overnight cruise
+hal|5|Vinpearl Resort and Spa Ha Long|Private island resort
+nb|4|Emeralda Resort Ninh Binh|Village-style resort
+nb|4|Tam Coc Garden Resort|Rice field and mountain views
+dn|4|Novotel Danang Premier Han River|River views, central
+dn|5|Pullman Danang Beach Resort|On My Khe Beach
+dn|5|InterContinental Danang Sun Peninsula|Hillside luxury, honeymoon pick
+hoi|4|Allegro Hoi An|Walk to the ancient town
+hoi|5|Anantara Hoi An Resort|Riverside, near the old town
+hoi|5|Four Seasons Resort The Nam Hai|Beachfront pool villas
+sgn|4|Novotel Saigon Centre|District 1
+sgn|4|Liberty Central Saigon Riverside|Riverside, rooftop pool
+sgn|5|Park Hyatt Saigon|Next to the Opera House
+sgn|5|The Reverie Saigon|Luxury riverside
+pq|4|Novotel Phu Quoc Resort|Long Beach, family friendly
+pq|4|Sol by Melia Phu Quoc|Beachfront, all-inclusive options
+pq|5|JW Marriott Phu Quoc Emerald Bay|Themed luxury resort
+pq|5|InterContinental Phu Quoc Long Beach|Sunset beachfront`,
+ oman:`mus|3|ibis Muscat|Good value city hotel
+mus|4|Crowne Plaza Muscat|Clifftop with sea views
+mus|5|The Chedi Muscat|Beachfront luxury
+mus|5|Shangri-La Barr Al Jissah|Beach resort, family friendly
+mus|5|Al Bustan Palace, a Ritz-Carlton Hotel|Palace hotel on the sea
+niz|3|Falaj Daris Hotel|Close to Nizwa Fort
+niz|4|Golden Tulip Nizwa|Pool and gardens
+niz|5|Anantara Al Jabal Al Akhdar|Canyon-edge resort
+niz|5|Alila Jabal Akhdar|Mountain gorge views
+wah|3|Arabian Oryx Camp|Simple desert camp
+wah|4|Desert Nights Camp|Comfortable desert tents with pool
+wah|4|Thousand Nights Camp|Deep in the dunes
+sur|3|Sur Plaza Hotel|City hotel in Sur
+sur|4|Ras Al Jinz Turtle Reserve|Stay at the turtle beach
+sal|4|Salalah Rotana Resort|Beachfront
+sal|4|Hilton Salalah Resort|Beachfront
+sal|5|Al Baleed Resort Salalah by Anantara|Beach villas
+mus2|4|Atana Khasab Hotel|Seafront in Khasab
+mus2|4|Atana Musandam Resort|Waterfront resort
+mus2|5|Six Senses Zighy Bay|Secluded bay pool villas`,
+ hongkong:`hki|3|ibis Hong Kong Central and Sheung Wan|Harbour views, good value
+hki|4|Novotel Century Hong Kong|Wan Chai, near MTR
+hki|4|Harbour Grand Hong Kong|Harbour views, rooftop pool
+hki|5|Mandarin Oriental, Hong Kong|Central, iconic
+hki|5|Four Seasons Hotel Hong Kong|Harbour views
+kln|3|Dorsett Mongkok|Near Ladies Market
+kln|4|Novotel Nathan Road Kowloon|Near Temple Street
+kln|4|Holiday Inn Golden Mile|Tsim Sha Tsui shopping
+kln|5|The Peninsula Hong Kong|Legendary harbourfront hotel
+kln|5|Rosewood Hong Kong|Victoria Dockside views
+lan|4|Disney Explorers Lodge|Disneyland resort hotel
+lan|4|Disney's Hollywood Hotel|Disneyland resort, good value
+lan|5|Hong Kong Disneyland Hotel|Victorian-style flagship
+mac|4|Sheraton Grand Macao|Cotai Strip
+mac|5|The Venetian Macao|Canals and gondolas inside
+mac|5|Wynn Palace|Lake show and cable car`,
+ europe:`par|3|ibis Paris Tour Eiffel Cambronne|Walk to the Eiffel Tower
+par|4|Novotel Paris Centre Tour Eiffel|Seine views
+par|4|Pullman Paris Tour Eiffel|Next to the Eiffel Tower
+par|5|Shangri-La Paris|Eiffel Tower views
+par|5|Le Meurice|Opposite the Tuileries
+int|4|Hotel Interlaken|Historic hotel near Ost station
+int|4|Hotel Metropole Interlaken|Tall tower with Jungfrau views
+int|5|Victoria-Jungfrau Grand Hotel and Spa|Iconic grand hotel
+luc|3|ibis Styles Luzern|Good value near the city
+luc|4|Radisson Blu Hotel Lucerne|Near station and lake
+luc|4|Hotel des Balances|Riverside in the old town
+luc|5|Hotel Schweizerhof Luzern|Lakefront grand hotel
+luc|5|Burgenstock Hotel|Clifftop resort over the lake
+zur|3|ibis Zurich City West|Good value, near tram
+zur|4|Hotel St. Gotthard|On Bahnhofstrasse
+zur|5|Baur au Lac|Lakeside luxury
+zur|5|The Dolder Grand|Hilltop city resort
+rom|4|Hotel Artemide|Via Nazionale, central
+rom|5|Hotel Hassler Roma|Top of the Spanish Steps
+rom|5|Rome Cavalieri|Hilltop with city views
+ven|4|Hotel Ai Reali|Near Rialto Bridge
+ven|5|Hilton Molino Stucky Venice|Rooftop pool, free shuttle boat
+ven|5|The Gritti Palace|On the Grand Canal
+flo|4|Grand Hotel Baglioni|Near the station and Duomo
+flo|5|Portrait Firenze|On the Arno by Ponte Vecchio
+flo|5|Four Seasons Hotel Firenze|Palace in a private park
+ams|3|ibis Amsterdam Centre|Next to Central Station
+ams|4|Park Plaza Victoria Amsterdam|Opposite Central Station
+ams|5|NH Collection Grand Hotel Krasnapolsky|On Dam Square
+ams|5|Waldorf Astoria Amsterdam|Canal palaces
+prg|3|ibis Praha Old Town|Near the old town
+prg|4|Grandior Hotel Prague|Close to the old town
+prg|5|Hotel Paris Prague|Art Nouveau landmark
+prg|5|Four Seasons Hotel Prague|River views of the castle
+bcn|4|Catalonia Plaza Catalunya|On Plaza Catalunya
+bcn|4|H10 Metropolitan|Near Passeig de Gracia
+bcn|5|Hotel Arts Barcelona|Beachfront tower
+bcn|5|W Barcelona|Sail-shaped beach hotel`,
+ malaysia:`kl|3|ibis Kuala Lumpur City Centre|Near KLCC
+kl|4|Hotel Stripes Kuala Lumpur|Rooftop pool, central
+kl|4|Pullman Kuala Lumpur City Centre|Near KLCC and Bukit Bintang
+kl|5|Mandarin Oriental, Kuala Lumpur|Next to Petronas Towers
+kl|5|Grand Hyatt Kuala Lumpur|Petronas Tower views
+pen|4|Hard Rock Hotel Penang|Batu Ferringhi beachfront
+pen|4|Bayview Hotel Georgetown|Near the heritage streets
+pen|5|Eastern and Oriental Hotel|Heritage seafront hotel
+pen|5|Shangri-La Rasa Sayang|Beachfront resort
+lgk|4|Meritus Pelangi Beach Resort|Cenang beachfront
+lgk|4|Holiday Villa Beach Resort Langkawi|Beachfront, family friendly
+lgk|5|The Datai Langkawi|Rainforest and private bay
+lgk|5|The Westin Langkawi Resort and Spa|Seafront near town`,
+ philippines:`bor|4|Henann Regency Resort and Spa|On White Beach
+bor|5|Shangri-La Boracay|Private coves
+bor|5|Discovery Shores Boracay|White Beach luxury
+elnido|5|El Nido Resorts Lagen Island|Lagoon island resort
+elnido|5|El Nido Resorts Pangulasian Island|Island pool villas
+ceb|4|Bluewater Maribago Beach Resort|Mactan beach resort
+ceb|4|Radisson Blu Hotel Cebu|City hotel next to SM mall
+ceb|5|Shangri-La Mactan Resort and Spa|Beachfront, family friendly
+ceb|5|Crimson Resort and Spa Mactan|Pool villas`,
+ srilanka:`col|4|Cinnamon Lakeside Colombo|Lake views
+col|5|Shangri-La Colombo|Ocean views
+col|5|Cinnamon Grand Colombo|Central, big pool
+kan|3|Thilanka Hotel|Hill views over Kandy
+kan|4|Cinnamon Citadel Kandy|On the Mahaweli river
+kan|5|Earl's Regency|Valley and river views
+nuw|4|Araliya Green Hills|Central Nuwara Eliya
+nuw|4|98 Acres Resort and Spa (Ella)|Tea estate views
+nuw|5|Heritance Tea Factory|Hotel in an old tea factory
+nuw|5|The Grand Hotel Nuwara Eliya|Colonial grand hotel
+sou|4|Cinnamon Bentota Beach|Beachfront
+sou|5|Jetwing Lighthouse|Ocean views near Galle
+sou|5|Amangalla|Inside Galle Fort`,
+ japan:`tok|3|Shinjuku Washington Hotel|Near Shinjuku station
+tok|4|Hotel Gracery Shinjuku|The Godzilla hotel
+tok|4|Keio Plaza Hotel Tokyo|Shinjuku, family friendly
+tok|5|Park Hyatt Tokyo|Skyline views
+tok|5|The Peninsula Tokyo|Opposite the Imperial Palace
+kyo|4|Hotel Granvia Kyoto|Inside Kyoto station
+kyo|4|Kyoto Tokyu Hotel|Near Nishi Honganji
+kyo|5|The Ritz-Carlton, Kyoto|On the Kamo river
+kyo|5|Hotel The Mitsui Kyoto|Next to Nijo Castle
+osa|4|Cross Hotel Osaka|Next to Dotonbori
+osa|4|Hotel Universal Port|Next to Universal Studios Japan
+osa|5|Conrad Osaka|City views
+osa|5|The St. Regis Osaka|Midosuji avenue
+fuji|4|Fuji View Hotel|Lake Kawaguchiko with Fuji views
+fuji|5|Hoshinoya Fuji|Glamping cabins with Fuji views
+fuji|5|Hakone Kowakien Ten-yu|Private hot spring baths`,
+ azerbaijan:`baku|4|Park Inn by Radisson Baku|Seafront on the Boulevard
+baku|4|Holiday Inn Baku|Good value
+baku|5|Fairmont Baku, Flame Towers|Inside the Flame Towers
+baku|5|Four Seasons Hotel Baku|Near the Old City
+gab|4|Qafqaz Riverside Hotel|Forest and river views
+gab|5|Qafqaz Tufandag Mountain Resort|Next to the cable car
+she|4|Sheki Saray Hotel|Central Sheki
+she|5|Marxal Resort and Spa|Forest resort`,
+ northeast:`gan|4|The Royal Plaza Gangtok|Central with mountain views
+gan|5|Mayfair Spa Resort and Casino Gangtok|Valley views
+dar|4|Cedar Inn|Kanchenjunga views
+dar|5|Mayfair Darjeeling|Near the Mall
+dar|5|Windamere Hotel|Colonial heritage hotel
+shi|4|Hotel Polo Towers|Central Shillong
+shi|5|Ri Kynjai, Serenity by the Lake|Umiam Lake views
+kaz|4|IORA, The Retreat|Near the safari gates
+kaz|4|Infinity Resorts Kaziranga|Tea garden setting
+kaz|5|Diphlu River Lodge|Cottages on the park edge`,
+ seychelles:`mahe|3|Coral Strand Smart Choice|On Beau Vallon Beach
+mahe|5|Savoy Seychelles Resort and Spa|Beau Vallon beachfront
+mahe|5|Four Seasons Resort Seychelles|Hillside pool villas
+pras|4|Paradise Sun Hotel|On Cote d'Or beach
+pras|4|Coco de Mer Hotel and Black Parrot Suites|Beach and gardens
+pras|5|Constance Lemuria|Near Anse Lazio
+pras|5|Raffles Seychelles|Pool villas, honeymoon pick
+dig|4|Le Domaine de L'Orangeraie|Hillside villas and spa
+dig|4|La Digue Island Lodge|Beachfront`,
+ uzbekistan:`tash|4|Ramada by Wyndham Tashkent|Central
+tash|4|City Palace Hotel|Near Amir Timur Square
+tash|5|Hyatt Regency Tashkent|City centre luxury
+tash|5|Hilton Tashkent City|Tashkent City park
+sam|4|Hotel Registan Plaza|Near Registan
+sam|4|Grand Samarkand Superior|Walk to the old town
+bukh|3|Lyabi House Hotel|In the old town
+bukh|4|Hotel Asia Bukhara|Next to the old town sights`,
+ kazakhstan:`alm|4|Kazakhstan Hotel|City landmark with mountain views
+alm|5|The Ritz-Carlton, Almaty|Top of Esentai Tower
+alm|5|InterContinental Almaty|Large pool and gardens
+ast|4|Hilton Garden Inn Astana|Near Khan Shatyr
+ast|4|Radisson Hotel Astana|Central
+ast|5|The Ritz-Carlton, Astana|Next to Baiterek
+ast|5|The St. Regis Astana|On the river`
+};
+/* Shared lists: Bangkok & Pattaya uses Thailand's; Singapore + Malaysia uses Singapore and Malaysia lists. */
+HOTEL_DATA.bangkokpattaya = HOTEL_DATA.thailand.split("\n").filter(l=>/^(bkk|pty)\|/.test(l)).join("\n");
+HOTEL_DATA.sgmy = HOTEL_DATA.singapore.split("\n").filter(l=>/^(mbay|chin)\|/.test(l)).map(l=>l.replace(/^\w+\|/,"sg|")).join("\n")+"\n"+HOTEL_DATA.malaysia.split("\n").filter(l=>/^(kl|lgk)\|/.test(l)).join("\n");
+const HOTELS = {};
+Object.entries(HOTEL_DATA).forEach(([k,txt])=>{ HOTELS[k]={}; txt.trim().split("\n").forEach(l=>{ const [p,t,n,note]=l.split("|"); ((HOTELS[k][p]=HOTELS[k][p]||{})[t]=HOTELS[k][p][t]||[]).push([n.trim(),(note||"").trim()]); }); });
+const TIERS = [["3","3★ Comfort"],["4","4★ Premium"],["5","5★ Luxury"]];
+const hotelsAt = (pid,t) => ((HOTELS[S.dest]||{})[pid]||{})[t]||[];
+const hotelOf = pid => S.hotels[pid] || (S.hotels[pid]={t:S.d.hotel,n:""});
+
 const HONEYMOON = ["maldives","bali","europe","mauritius","seychelles","kashmir","kerala","andaman","vietnam"];
 const FAMILY = ["singapore","sgmy","malaysia","thailand","bangkokpattaya","dubai","hongkong","kerala","srilanka","vietnam"];
 const ORDER = ["thailand","bangkokpattaya","bali","singapore","sgmy","dubai","maldives","kerala","kashmir","philippines","vietnam","malaysia","andaman","mauritius","srilanka","hongkong","japan","oman","azerbaijan","northeast","seychelles","uzbekistan","kazakhstan","europe"];
@@ -528,8 +900,8 @@ function art(k){
 
 
 /* ================= STATE ================= */
-const S = {step:0, dest:null, route:[], picks:new Set(), d:{adults:2,children:0,ages:[],date:"",hotel:"4 Star",flights:true,visa:false,name:"",phone:"",notes:"",sightNotes:""},hm:false,fam:false};
-const STEPS = ["Destination","Route & nights","Sightseeing","Your details"];
+const S = {step:0, dest:null, route:[], picks:new Set(), hotels:{}, d:{adults:2,children:0,ages:[],date:"",hotel:"4",hotelNotes:"",flights:true,visa:false,name:"",phone:"",notes:"",sightNotes:""},hm:false,fam:false};
+const STEPS = ["Destination","Route & nights","Sightseeing","Hotels","Your details"];
 const $ = id => document.getElementById(id);
 const place = (dst,id) => DEST[dst].places.find(p=>p[0]===id);
 const sightId = (s,i) => s[0]+"|"+s[1];
@@ -544,7 +916,8 @@ function render(){
   if(S.step===0) p.innerHTML = vDest();
   if(S.step===1) p.innerHTML = vRoute();
   if(S.step===2) p.innerHTML = vSights();
-  if(S.step===3) p.innerHTML = vFinal();
+  if(S.step===3) p.innerHTML = vHotels();
+  if(S.step===4) p.innerHTML = vFinal();
   bind(); side();
 }
 
@@ -598,7 +971,7 @@ function vSights(){
   return `<h2>Add sightseeing</h2><p class="sub">These are our most popular picks near the stops on your route. Tap to select, or open the full list to add more.</p>${groups}
   ${more?`<div class="xmore"><button class="btn btn-ghost" data-explore>Explore more sightseeing (${more} more)</button></div>`:""}
   <div class="field full xreq"><label for="f-req">Want something that is not listed?</label><textarea id="f-req" data-sn placeholder="Example: Lempuyang Temple on day 3, sunrise trek, kid-friendly activities only">${esc(S.d.sightNotes)}</textarea></div>
-  <div class="nextbar"><button class="btn btn-ghost" data-back>← Back</button><button class="btn btn-berry" data-next>Next: your details →</button></div>`;
+  <div class="nextbar"><button class="btn btn-ghost" data-back>← Back</button><button class="btn btn-berry" data-next>Next: choose hotels →</button></div>`;
 }
 
 /* ---- Explore more pop-up ---- */
@@ -637,6 +1010,27 @@ function openExplore(){
 function closeExplore(){const m=$("xm");if(m)m.classList.remove("open");document.body.style.overflow="";}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeExplore();});
 
+/* ---- Hotels step ---- */
+const tierName = t => (TIERS.find(x=>x[0]===t)||["",""])[1];
+function vHotels(){
+  const groups = S.route.map(r=>{
+    const pl=place(S.dest,r.id), h=hotelOf(r.id), list=hotelsAt(r.id,h.t);
+    const tabs = TIERS.map(([t,l])=>`<button data-ht="${t}" data-hp="${r.id}" class="${h.t===t?"on":""}" aria-pressed="${h.t===t}">${l}</button>`).join("");
+    const team = `<button class="hcard team ${h.n?"":"sel"}" data-hp="${r.id}" data-hn="" aria-pressed="${!h.n}"><span class="rd">${h.n?"":"✓"}</span><b>Best available ${h.t} star</b><em>Our team picks a good ${h.t} star hotel in ${esc(pl[1])} for your dates.</em></button>`;
+    const cards = list.map(([n,note])=>{const on=h.n===n;
+      return `<button class="hcard ${on?"sel":""}" data-hp="${r.id}" data-hn="${esc(n)}" aria-pressed="${on}"><span class="rd">${on?"✓":""}</span><span class="st">${"★".repeat(+h.t)}</span><b>${esc(n)}</b><em>${esc(note)}</em></button>`;}).join("");
+    return `<div class="hgroup"><h3>${esc(pl[1])} <small>${r.n} night${r.n>1?"s":""}</small></h3>
+     <div class="htabs" role="group" aria-label="Hotel category in ${esc(pl[1])}">${tabs}</div>
+     ${list.length?"":`<p class="hnone">We don't list ${h.t} star hotels here yet. Our team will suggest the best option, or try another category.</p>`}
+     <div class="hgrid">${team}${cards}</div></div>`;
+  }).join("");
+  return `<h2>Choose your hotels</h2><p class="sub">Pick a hotel category for each stop, then choose a hotel you like or let our team pick. These are hotels we often book. We confirm availability for your dates, and if one is full we suggest a similar hotel.</p>
+  <div class="htop"><b>Set all stops to:</b>${TIERS.map(([t,l])=>`<button class="chip ${S.route.every(r=>hotelOf(r.id).t===t)?"on":""}" data-hall="${t}">${l}</button>`).join("")}</div>
+  ${groups}
+  <div class="field full xreq"><label for="f-hreq">Any hotel preference?</label><textarea id="f-hreq" data-hn2 placeholder="Example: pool villa for honeymoon, near the beach, pure veg breakfast, connecting rooms">${esc(S.d.hotelNotes)}</textarea></div>
+  <div class="nextbar"><button class="btn btn-ghost" data-back>← Back</button><button class="btn btn-berry" data-next>Next: your details →</button></div>`;
+}
+
 function vFinal(){
   const d = S.d;
   return `<h2>Almost there</h2><p class="sub">Just a few details. We will confirm availability and send your quote on WhatsApp.</p>
@@ -674,7 +1068,8 @@ function side(){
   $("sideSub").textContent = D ? D.name : "Nothing selected yet.";
   $("sideList").innerHTML = S.route.map(r=>{
     const c=[...S.picks].filter(x=>x.startsWith(r.id+"|")).length;
-    return `<li><b>${place(S.dest,r.id)[1]}</b><span>${r.n} night${r.n>1?"s":""} · ${c} sightseeing</span></li>`}).join("");
+    const h=S.hotels[r.id];
+    return `<li><b>${place(S.dest,r.id)[1]}</b><span>${r.n} night${r.n>1?"s":""} · ${c} sightseeing</span>${h?`<span class="ht">🏨 ${h.n?esc(h.n):"Best available"} · ${h.t}★</span>`:""}</li>`}).join("");
   if(S.dest && hasTours()){const tc=[...S.picks].filter(x=>x.startsWith("*|")).length;
     $("sideList").innerHTML += `<li><b>${DEST[S.dest].toursLabel||"Tours and activities"}</b><span>${tc} selected</span></li>`;}
   $("sideNights").textContent = nights();
@@ -688,7 +1083,8 @@ function summary(){
     const l = g.items.filter(s=>S.picks.has(sightId(s))).map(s=>s[1]);
     return l.length ? `${g.label}: ${l.join("; ")}` : "";
   }).filter(Boolean).join("\n") || "None selected";
-  return `Destination: ${D.name} (${nights()} nights)\nRoute: ${route}\nSightseeing:\n${sights}${d.sightNotes.trim()?"\nRequirement: "+d.sightNotes.trim():""}\nTravellers: ${d.adults} adult${d.adults>1?"s":""}, ${d.children} child${d.children==1?"":"ren"}${d.children?" (ages: "+d.ages.map((a,i)=>a===""?"not given":(+a===0?"under 1":a)).join(", ")+")":""}\nTravel date: ${d.date?dmy(d.date)+" for "+nights()+" night"+(nights()==1?"":"s")+" (return "+dmy(addDays(d.date,nights()))+")":"Flexible, "+nights()+" night"+(nights()==1?"":"s")}`;
+  const hotels = S.route.map(r=>{const h=hotelOf(r.id);return `${place(S.dest,r.id)[1]} (${r.n}N): ${h.n?h.n+" or similar":"best available"}, ${h.t} star`;}).join("\n");
+  return `Destination: ${D.name} (${nights()} nights)\nRoute: ${route}\nSightseeing:\n${sights}${d.sightNotes.trim()?"\nRequirement: "+d.sightNotes.trim():""}\nHotels:\n${hotels}${d.hotelNotes.trim()?"\nHotel preference: "+d.hotelNotes.trim():""}\nTravellers: ${d.adults} adult${d.adults>1?"s":""}, ${d.children} child${d.children==1?"":"ren"}${d.children?" (ages: "+d.ages.map((a,i)=>a===""?"not given":(+a===0?"under 1":a)).join(", ")+")":""}\nTravel date: ${d.date?dmy(d.date)+" for "+nights()+" night"+(nights()==1?"":"s")+" (return "+dmy(addDays(d.date,nights()))+")":"Flexible, "+nights()+" night"+(nights()==1?"":"s")}`;
 }
 function waLink(){
   const d=S.d;
@@ -700,7 +1096,7 @@ function waLink(){
 function bind(){
   const P = $("panel");
   P.querySelectorAll("[data-dest]").forEach(b=>b.onclick=()=>{
-    if(S.dest!==b.dataset.dest){S.dest=b.dataset.dest;S.route=[];S.picks=new Set();}
+    if(S.dest!==b.dataset.dest){S.dest=b.dataset.dest;S.route=[];S.picks=new Set();S.hotels={};}
     go(1);
   });
   P.querySelectorAll("[data-place]").forEach(b=>b.onclick=()=>{
@@ -714,6 +1110,10 @@ function bind(){
   P.querySelectorAll("[data-sight]").forEach(b=>b.onclick=()=>{const id=b.dataset.sight;S.picks.has(id)?S.picks.delete(id):S.picks.add(id);render();});
   P.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{S.hm=b.dataset.hm==="1";S.fam=b.dataset.hm==="2";render();});
   P.querySelectorAll("[data-explore]").forEach(b=>b.onclick=openExplore);
+  P.querySelectorAll("[data-ht]").forEach(b=>b.onclick=()=>{const h=hotelOf(b.dataset.hp);if(h.t!==b.dataset.ht){h.t=b.dataset.ht;h.n="";}render();});
+  P.querySelectorAll("[data-hn]").forEach(b=>b.onclick=()=>{hotelOf(b.dataset.hp).n=b.dataset.hn;render();});
+  P.querySelectorAll("[data-hall]").forEach(b=>b.onclick=()=>{S.d.hotel=b.dataset.hall;S.route.forEach(r=>{S.hotels[r.id]={t:S.d.hotel,n:""};});render();});
+  P.querySelectorAll("[data-hn2]").forEach(el=>el.addEventListener("input",()=>{S.d.hotelNotes=el.value;}));
   P.querySelectorAll("[data-sn]").forEach(el=>el.addEventListener("input",()=>{S.d.sightNotes=el.value;}));
   P.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>go(S.step+1));
   P.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>go(S.step-1));
@@ -725,10 +1125,10 @@ function bind(){
   });
   bindAges();
   if($("copy")) $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary());$("copy").textContent="Copied";}catch(e){$("copy").textContent="Select and copy manually";}};
-  if($("reset")) $("reset").onclick=()=>{S.step=0;S.dest=null;S.route=[];S.picks=new Set();S.d.sightNotes="";S.d.ages=[];S.d.children=0;S.d.date="";render();};
+  if($("reset")) $("reset").onclick=()=>{S.step=0;S.dest=null;S.route=[];S.picks=new Set();S.hotels={};S.d.hotelNotes="";S.d.sightNotes="";S.d.ages=[];S.d.children=0;S.d.date="";render();};
 }
 function removeAt(i){
-  const id=S.route[i].id; S.route.splice(i,1);
+  const id=S.route[i].id; S.route.splice(i,1); delete S.hotels[id];
   [...S.picks].forEach(x=>{if(x.startsWith(id+"|"))S.picks.delete(x);});
   if(!hasTours()) [...S.picks].forEach(x=>{if(x.startsWith("*|"))S.picks.delete(x);});
 }
@@ -739,15 +1139,15 @@ function catalogue(){
   if(!S.dest) return ORDER.map(k=>{const D=DEST[k];return `${D.name} (from ${inr(k)} per person, indicative${HONEYMOON.includes(k)?", honeymoon favourite":""}${FAMILY.includes(k)?", family favourite":""}): ${D.places.map(p=>p[1]).join(", ")}`;}).join("\n");
   const list = [S.dest];
   return list.map(k=>{const D=DEST[k];
-    return `${D.name}:\n`+D.places.map(p=>` - ${p[1]} (${p[2]}). Sightseeing: ${D.sights.filter(s=>s[0]===p[0]).map(s=>s[1]).join("; ")}`).join("\n")+(D.sights.some(s=>s[0]==="*")?`\n - ${D.toursLabel||"Tours"}: ${D.sights.filter(s=>s[0]==="*").map(s=>s[1]).join("; ")}`:"");}).join("\n\n");
+    return `${D.name}:\n`+D.places.map(p=>` - ${p[1]} (${p[2]}). Sightseeing: ${D.sights.filter(s=>s[0]===p[0]).map(s=>s[1]).join("; ")}. Hotels: ${Object.entries((HOTELS[k]||{})[p[0]]||{}).map(([t,l])=>t+" star: "+l.map(h=>h[0]+" ("+h[1]+")").join(", ")).join("; ")||"team will suggest"}`).join("\n")+(D.sights.some(s=>s[0]==="*")?`\n - ${D.toursLabel||"Tours"}: ${D.sights.filter(s=>s[0]==="*").map(s=>s[1]).join("; ")}`:"");}).join("\n\n");
 }
 function sysPrompt(){
-  const plan = S.dest ? `Current plan: destination ${DEST[S.dest].name}; route ${S.route.map(r=>place(S.dest,r.id)[1]+" "+r.n+"N").join(", ")||"not chosen yet"}; sightseeing picked: ${S.picks.size}.` : "The customer has not chosen a destination yet.";
+  const plan = S.dest ? `Current plan: destination ${DEST[S.dest].name}; route ${S.route.map(r=>place(S.dest,r.id)[1]+" "+r.n+"N").join(", ")||"not chosen yet"}; sightseeing picked: ${S.picks.size}; hotels: ${S.route.map(r=>{const h=S.hotels[r.id];return place(S.dest,r.id)[1]+" "+(h?(h.n||"best available")+" "+h.t+" star":"not chosen")}).join(", ")||"not chosen"}.` : "The customer has not chosen a destination yet.";
   return `You are the friendly trip assistant for Manzil Mubarak, a travel company in Jalandhar, India. You help customers design a custom holiday on the website's builder.
 Rules:
 - Keep every reply very short: ONE or two short sentences, maximum 25 words. No lists, headings, bold or markdown. Give only the single most useful suggestion, then stop; the customer can ask for more. Match the customer's language (English or Hinglish).
 - Start your very first reply in a conversation with a brief greeting (Hello or Namaste), then answer. After that, no greeting; go straight to the answer.
-- Only recommend places and sightseeing that appear in the catalogue below, because those are the ones the customer can select. You may give general travel tips (weather, how many nights suit a place, what pairs well).
+- Only recommend places, sightseeing and hotels that appear in the catalogue below, because those are the ones the customer can select. You may give general travel tips (weather, how many nights suit a place, what pairs well).
 - The only price you may mention is the approximate "from" price per person in the catalogue, and say it is indicative. Never state other prices, discounts, visa fees or visa approval odds. Say the Manzil Mubarak team will confirm exact prices and visa details on WhatsApp.
 - Suggest sensible night splits and say that places far apart should not be squeezed into too few nights.
 - Do not claim to have booked anything.
@@ -784,7 +1184,7 @@ $("aiFab").onclick=()=>openAI(!$("ai").classList.contains("open"));
 $("aiClose").onclick=()=>openAI(false);
 $("aiForm").onsubmit=e=>{e.preventDefault();const v=$("aiIn").value;$("aiIn").value="";sendAI(v);};
 addMsg("Hello! I'm the Manzil Mubarak trip assistant. Where would you like to go?","bot");
-$("sugs").innerHTML = ["How many nights do I need?","Best route for a honeymoon","Suggest sightseeing for kids"].map(t=>`<button type="button">${t}</button>`).join("");
+$("sugs").innerHTML = ["How many nights do I need?","Best route for a honeymoon","Suggest a good hotel"].map(t=>`<button type="button">${t}</button>`).join("");
 $("sugs").querySelectorAll("button").forEach(b=>b.onclick=()=>sendAI(b.textContent));
 
 /* lights + snow */

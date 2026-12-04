@@ -247,6 +247,50 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
 #flights .wrap,#customise .wrap{position:relative;z-index:2}
 .fab .btn{animation:ring 3s ease-in-out infinite}
 
+/* ===== reviews ===== */
+.reviews{padding:72px 0;background:var(--frost);position:relative;overflow:hidden}
+.rv-grid{display:block}
+.rv-score{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 8px;margin:6px 0 4px;box-shadow:0 14px 30px -24px rgba(127,22,39,.6)}
+.rv-score .big{background:var(--pine);color:#fff;font-family:var(--serif);font-weight:700;font-size:22px;border-radius:999px;padding:4px 14px}
+.rv-score .st{color:var(--gold);font-size:18px;letter-spacing:2px}
+.rv-score span{font-size:14px;font-weight:600;color:var(--ink-soft)}
+.rv-head .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.rv-wall{position:relative;height:520px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.rv-cols{display:grid;gap:16px;height:100%;align-items:start}
+.rv-col{display:flex;flex-direction:column;gap:16px;animation:rvup var(--d,48s) linear infinite}
+.rv-col:nth-child(2){--d:58s;animation-direction:reverse}
+.rv-col:nth-child(3){--d:52s}
+.rv-wall:hover .rv-col,.rv-wall:focus-within .rv-col{animation-play-state:paused}
+@keyframes rvup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.rv{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:0 16px 30px -26px rgba(127,22,39,.6);transition:border-color .2s,transform .2s}
+.rv:hover{border-color:var(--pine-2);transform:translateY(-3px)}
+.rv-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rv-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.rv-top b{display:block;font-size:14.5px;line-height:1.2}
+.rv-top small{font-size:12px;color:var(--ink-soft)}
+.rv .st{color:var(--gold);letter-spacing:1.5px;font-size:14px}
+.rv p{font-size:14px;color:var(--ink);line-height:1.55;margin-top:4px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rv .tag{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--berry);background:var(--blush);padding:3px 10px;border-radius:999px}
+.rv .more{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--pine)}
+/* full review dialog */
+.rv-modal{position:fixed;inset:0;z-index:95;background:rgba(43,29,32,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.rv-modal.open{display:flex}
+.rv-box{background:#fff;border-radius:24px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:24px;position:relative;animation:pop .35s ease both}
+.rv-box .x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--ink-soft)}
+.rv-box p{white-space:pre-line;font-size:15px;line-height:1.65;margin:10px 0 16px}
+/* auto pop-up */
+.rv-toast{position:fixed;left:18px;bottom:18px;z-index:65;width:min(340px,calc(100vw - 36px));background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 38px 14px 14px;box-shadow:0 24px 50px -20px rgba(127,22,39,.55);display:flex;gap:12px;align-items:flex-start;cursor:pointer;opacity:0;transform:translateY(20px) scale(.96);pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+.rv-toast.show{opacity:1;transform:none;pointer-events:auto}
+.rv-toast .x{position:absolute;top:6px;right:8px;background:none;border:0;font-size:20px;line-height:1;cursor:pointer;color:var(--ink-soft);padding:4px}
+.rv-toast b{font-size:14px;display:block;line-height:1.25}
+.rv-toast .st{color:var(--gold);font-size:12.5px;letter-spacing:1px}
+.rv-toast .st small{color:var(--ink-soft);letter-spacing:0;font-weight:600;margin-left:4px}
+.rv-toast p{font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-toast .bar{position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.rv-toast.show .bar{animation:bar var(--t,7s) linear forwards}
+@keyframes bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(max-width:920px){.rv-grid{grid-template-columns:1fr}@media(max-width:600px){.rv-cols{grid-template-columns:1fr}.rv-wall{height:460px}.rv-toast{bottom:76px;left:12px;width:calc(100vw - 24px)}}
+@media(prefers-reduced-motion:reduce){.rv-wall{height:auto;-webkit-mask-image:none;mask-image:none}.rv-col:nth-child(2){display:none}.rv-cols{grid-template-columns:1fr}.rv-col .dup{display:none}
 </style>
 </head>
 <body>
@@ -263,6 +307,7 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
       <li><a href="#family" data-go="Family">Family favourites</a></li>
       <li><a href="flight.html">Flights</a></li>
       <li><a href="#visa">Tourist visa</a></li>
+      <li><a href="#reviews">Reviews</a></li>
       <li><a href="#about">About us</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul></nav>
@@ -354,6 +399,20 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
         <div class="sub">A few of the destinations our travellers ask for most</div>
         <div class="dest"><span class="all">All countries</span><span>Canada</span><span>USA</span><span>UK</span><span>Schengen</span><span>UAE</span><span>Singapore</span><span>Thailand</span><span>Bali</span><span>Maldives</span><span>Australia</span><span>Japan</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews" aria-labelledby="rvTitle">
+  <div class="wrap">
+    <div class="sec-head rv-head">
+      <h2 id="rvTitle">Loved by our travellers</h2>
+      <p>Real reviews from couples and families who travelled with us, straight from Google.</p>
+      <div class="rv-score"><span class="big" data-rating>5.0</span><span class="st" aria-label="5 out of 5 stars">★★★★★</span><span>Rated on Google</span></div>
+      <div class="acts"><a class="btn btn-ghost" data-gr href="#" target="_blank" rel="noopener">See all reviews on Google</a><a class="btn btn-berry" href="customise.html">Plan my trip</a></div>
+    </div>
+    <div class="rv-grid">
+      <div class="rv-wall" aria-label="Customer reviews"><div class="rv-cols"></div></div>
     </div>
   </div>
 </section>
@@ -590,13 +649,108 @@ route();
     e.style.animationDuration=(9+Math.random()*10)+"s";e.style.animationDelay=(-Math.random()*16)+"s";S.appendChild(e);}
 })();
 (function(){
-  const sel=".sec-head,.toolbar,.visa-box,.stat,.contact,#flights .wrap>*,#customise .wrap>*,.about-grid>div";
+  const sel=".sec-head,.rv-grid,.toolbar,.visa-box,.stat,.contact,#flights .wrap>*,#customise .wrap>*,.about-grid>div";
   const els=document.querySelectorAll(sel);
   if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
   els.forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=(i%4)*70+"ms";io.observe(el);});
   ["flights","customise"].forEach(id=>{const s=document.getElementById(id);if(s){const p=document.createElement("span");p.className="sky-plane";p.setAttribute("aria-hidden","true");p.innerHTML="&#9992;";s.appendChild(p);}});
 })();
+
+/* ================= GOOGLE REVIEWS =================
+   Paste your Google Maps business link below (Google Maps > your business > Share > Copy link). */
+const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/amyb7iv2n7uhNT3V6";
+const GOOGLE_RATING = "5.0";
+/* Auto pop-up: true = on, false = off. First pop-up after POPUP_FIRST seconds, each stays POPUP_SHOW seconds. */
+const POPUP_ON = true, POPUP_FIRST = 8, POPUP_SHOW = 7, POPUP_GAP = 6;
+/* Reviews copied word for word from Google. [name, trip tag (or ""), review text] */
+const REVIEWS = [
+ ["Tushar Sadija","Vietnam · Phu Quoc & Da Nang",`An unforgettable Vietnam experience with Manzil Mubarak! 🇻🇳❤️
+We recently planned our Vietnam trip with Manzil Mubarak, and honestly, it was one of the best travel experiences we’ve had. From the very beginning, everything was planned beautifully and thoughtfully.
+Our trip covered Phu Quoc and Da Nang, and we got to experience so many amazing places, activities and beautiful moments. 🌴✨ From the stunning beaches and cable car ride to Bana Hills, Golden Bridge, sightseeing and all the fun activities — everything was organised so smoothly.
+What we appreciated the most was the excellent coordination and support throughout the trip. Whenever we had a question or needed help, the team was always available and quick to respond. We never felt stressed about the arrangements and could simply enjoy our holiday.
+A special thank you to the entire Manzil Mubarak team for putting together such a wonderful itinerary and making sure everything went according to plan. ❤️
+We came back with beautiful memories, amazing experiences and a gallery full of photos! 🥰📸
+Highly recommended to anyone looking for a well-planned, comfortable and memorable Vietnam holiday. ✈️🇻🇳
+Thank you, Manzil Mubarak, for making our Vietnam trip so special! ❤️`],
+ ["Nimesh Kamdar","Phu Quoc, Vietnam",`From the moment we started planning our trip to Phu Quoc, we knew we were in good hands with our travel planner, Manzil Mubarak. Every detail was thoughtfully taken care of — from comfortable stays to well-planned daily activities — allowing us to travel without a single worry.
+
+Each pick-up was perfectly on time, making our days feel effortless and relaxed. The itinerary struck a beautiful balance between slow, peaceful moments and exciting explorations of the island. The local recommendations added a special touch and helped us experience Phu Quoc in a truly meaningful way.
+
+Thanks to the seamless planning, we were able to fully immerse ourselves in the journey, soak in every moment, and return with memories we’ll cherish forever.
+
+Highly recommended!`],
+ ["Neha Lakhyan","Maldives",`We recently got our Maldives trip planned from them. And prince did his best throughout our travels and stay. Recommended them for helpful & genuine guidance for all the travel plans.`],
+ ["Priyanshi Aggarwal","Family trip with kids",`We had a great experience with manzil mubarak. They helped with our bookings and was in contact with us throughout our stay to help us whenever required. Specially when we had 2 kids with us. They made our journey super easy. Their help support is great`],
+ ["Angad Singh","Vietnam",`We booked our Vietnam trip with Manzil Mubarak, and it turned out to be one of the best travel experiences we’ve had. A special thanks to Prince Dang for his exceptional support and coordination throughout the entire journey. From the visa guidance to hotels, transfers, and itinerary planning, everything was organized perfectly.
+
+The trip was completely hassle-free, and we could enjoy every moment without worrying about the arrangements. Prince was always just a call or message away whenever we needed assistance, which made us feel well taken care of.
+
+A big thank you to Prince Dang and the entire Manzil Mubarak team for making our Vietnam trip so memorable. We highly recommend them to anyone planning an international vacation and will definitely book our next trip with them! 🇻🇳✈️🌏`],
+ ["Anjali Mehta","Phu Quoc, Vietnam",`We had a fantastic experience with our travel planner, Manzil Mubarak. Everything was thoughtfully organized, from accommodations to daily activities, making the entire trip completely stress-free. All pick-ups were perfectly on time, which made moving around effortless.
+The itinerary struck a great balance between relaxation and exploring the island, and the local recommendations were spot on. Thanks to the excellent planning, we were able to fully enjoy Phu Quoc and make some wonderful memories.
+Highly recommend!⭐⭐⭐⭐⭐`],
+ ["priyam Misra","9-day trip",`Couldn’t have asked for a better experience. The arrangements (hotels, transfers and sightseeing) made by Prince and his team were so flawless that we didn’t have to stress about anything for even a second during our 9-day trip.`]
+];
+
+(function(){
+  const esc2 = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const COLS = ["#7f1627","#c9a24b","#a01d33","#1f8a70","#d62b45","#8a5a2b","#4b5b9b"];
+  const av = (n,i) => `<span class="rv-av" style="background:${COLS[i%COLS.length]}">${esc2(n.trim()[0].toUpperCase())}</span>`;
+  const stars = "★★★★★";
+  const card = (r,i,dup) => `<button class="rv${dup?" dup":""}" data-rv="${i}" ${dup?'tabindex="-1" aria-hidden="true"':""}><div class="rv-top">${av(r[0],i)}<div><b>${esc2(r[0])}</b><small>Google review</small></div></div><span class="st" aria-label="5 stars">${stars}</span><p>${esc2(r[2])}</p>${r[1]?`<span class="tag">${esc2(r[1])}</span>`:""}${r[2].length>260?`<span class="more">Read full review →</span>`:""}</button>`;
+  const all = REVIEWS.map((r,i)=>[r,i]);
+  const col = list => `<div class="rv-col">${list.map(([r,i])=>card(r,i)).join("")}${list.map(([r,i])=>card(r,i,true)).join("")}</div>`;
+
+  const sec = document.getElementById("reviews"); if(!sec) return;
+  const cols = sec.querySelector(".rv-cols");
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let nCols = 0;
+  const build = () => { const n = still||innerWidth<600 ? 1 : innerWidth<920 ? 2 : 3; if(n===nCols) return; nCols=n;
+    cols.style.gridTemplateColumns = `repeat(${n},1fr)`;
+    cols.innerHTML = Array.from({length:n},(_,c)=>col(all.filter((_,i)=>i%n===c))).join(""); };
+  build(); addEventListener("resize", build);
+  sec.querySelectorAll("[data-gr]").forEach(a=>a.href=GOOGLE_REVIEWS_URL);
+  sec.querySelectorAll("[data-rating]").forEach(e=>e.textContent=GOOGLE_RATING);
+  sec.querySelectorAll("[data-count]").forEach(e=>e.textContent=REVIEWS.length);
+
+  /* full review dialog */
+  const m = document.createElement("div"); m.className="rv-modal"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","Google review"); document.body.appendChild(m);
+  let last=null;
+  const openRv = i => { const r=REVIEWS[i]; last=document.activeElement;
+    m.innerHTML=`<div class="rv-box"><button class="x" data-x aria-label="Close">×</button><div class="rv-top">${av(r[0],i)}<div><b>${esc2(r[0])}</b><small>Google review${r[1]?" · "+esc2(r[1]):""}</small></div></div><span class="st" style="color:var(--gold);letter-spacing:2px">${stars}</span><p>${esc2(r[2])}</p><a class="btn btn-ghost" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">See all reviews on Google</a></div>`;
+    m.classList.add("open"); document.body.style.overflow="hidden"; m.querySelector("[data-x]").focus(); };
+  const closeRv = () => { if(!m.classList.contains("open")) return; m.classList.remove("open"); document.body.style.overflow=""; if(last) last.focus({preventScroll:true}); };
+  m.addEventListener("click",e=>{ if(e.target===m||e.target.closest("[data-x]")) closeRv(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeRv(); });
+  sec.addEventListener("click",e=>{ const b=e.target.closest("[data-rv]"); if(b) openRv(+b.dataset.rv); });
+
+  /* auto pop-up */
+  let off=false; try{ off = sessionStorage.getItem("mmRvToastOff")==="1"; }catch(e){}
+  if(!POPUP_ON || off) return;
+  const t = document.createElement("div"); t.className="rv-toast"; t.setAttribute("role","status"); t.setAttribute("aria-live","polite");
+  t.style.setProperty("--t",POPUP_SHOW+"s"); document.body.appendChild(t);
+  let idx=0, timer=null, inView=false, stopped=false;
+  new IntersectionObserver(es=>{ inView=es[0].isIntersecting; if(inView) hide(); },{threshold:.2}).observe(sec);
+  const busy = () => inView || m.classList.contains("open") || (document.getElementById("detail")||{}).classList?.contains("open");
+  function hide(){ t.classList.remove("show"); }
+  function show(){
+    if(stopped) return;
+    if(busy()){ timer=setTimeout(show,3000); return; }
+    const i=idx%REVIEWS.length, r=REVIEWS[i]; idx++;
+    t.innerHTML=`${av(r[0],i)}<div><b>${esc2(r[0])}</b><span class="st">★★★★★<small>on Google</small></span><p>${esc2(r[2].replace(/\s+/g," "))}</p></div><button class="x" aria-label="Hide reviews pop-up">×</button><span class="bar"></span>`;
+    t.dataset.i=i; void t.offsetWidth; t.classList.add("show");
+    timer=setTimeout(()=>{ hide(); timer=setTimeout(show,POPUP_GAP*1000); },POPUP_SHOW*1000);
+  }
+  t.addEventListener("mouseenter",()=>{ clearTimeout(timer); t.querySelector(".bar")?.style.setProperty("animation-play-state","paused"); });
+  t.addEventListener("mouseleave",()=>{ if(stopped||!t.classList.contains("show")) return; timer=setTimeout(()=>{ hide(); timer=setTimeout(show,POPUP_GAP*1000); },3000); });
+  t.addEventListener("click",e=>{
+    if(e.target.closest(".x")){ e.stopPropagation(); stopped=true; clearTimeout(timer); hide(); try{sessionStorage.setItem("mmRvToastOff","1");}catch(err){} return; }
+    clearTimeout(timer); hide(); openRv(+t.dataset.i); timer=setTimeout(show,POPUP_GAP*1000);
+  });
+  timer=setTimeout(show,POPUP_FIRST*1000);
+})();
+
 </script>
 </body>
 </html>
