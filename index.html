@@ -706,7 +706,7 @@ function art(k){
 const fmt = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const orig = s => Math.round(s / ((100 - XMAS) / 100));
 /* ===== tag messages so we know the client came from the website (the coupon unlocks on the customise and flight forms) ===== */
-const srcMsg = () => "\n\n✨ *Web visitor special*\nI am contacting you from your website. Please share your best web price and any offers running right now.\n\n🌐 Enquiry from www.manzilmubarak.in";
+const srcMsg = () => "\n\n✨ *Web visitor special*\n\n*Coupon code:* WEBSAVE1000\n\nI am contacting you from your website. Please share your best web price and apply my coupon code.\n\n🌐 Enquiry from www.manzilmubarak.in";
 const wa = n => "https://wa.me/918968116848?text=" + encodeURIComponent("Hi, I want to book the " + n + " package." + srcMsg());
 
 function card(p){

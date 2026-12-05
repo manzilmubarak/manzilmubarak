@@ -344,7 +344,7 @@ function cpnCard(pax){
 function cpnLocked(){
   return `<div class="cpn lock" id="cpn"><div class="cpn-l"><span class="cpn-tag">🎁 SPECIAL DEAL · WEB USERS ONLY</span><b class="cpn-t">🔒 A special deal is waiting for you</b><span class="cpn-sub">Add your name and phone number to unlock your coupon.</span></div></div>`;
 }
-const srcText = () => "\n\n✨ *Web visitor special*\nI am contacting you from your website. Please share your best web price and any offers running right now.\n\n🌐 Enquiry from www.manzilmubarak.in";
+const srcText = () => "\n\n✨ *Web visitor special*\n\n*Coupon code:* WEBSAVE1000\n\nI am contacting you from your website. Please share your best web price and apply my coupon code.\n\n🌐 Enquiry from www.manzilmubarak.in";
 const cpnUnlocked = (name, phone) => String(name||"").trim().length>1 && String(phone||"").replace(/\D/g,"").length>=10;
 function cpnUpdate(pax){
   pax = Math.max(1, pax|0);
