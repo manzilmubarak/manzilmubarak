@@ -260,6 +260,22 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+
+/* ===== Web-user deal teaser ===== */
+.cpn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,var(--berry-deep),var(--berry));color:#fff;border:2px dashed var(--gold);overflow:hidden;box-shadow:0 14px 30px -16px rgba(168,27,49,.7)}
+.cpn::before,.cpn::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--frost,#fff);border:2px dashed var(--gold);transform:translateY(-50%)}
+.cpn::before{left:-13px}.cpn::after{right:-13px}
+.cpn-l{display:flex;flex-direction:column;gap:4px;min-width:0;padding-left:8px}
+.cpn-tag{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.08em;background:var(--gold);color:#3a2a06;padding:4px 12px;border-radius:999px}
+.cpn-t{font-size:22px;line-height:1.25}
+.cpn-sub{font-size:14px;color:var(--gold-soft)}
+.cpn-r{display:flex;flex-direction:column;align-items:center;gap:8px;padding-right:8px}
+.cpn-go{display:inline-block;font:inherit;font-size:13.5px;font-weight:700;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;padding:8px 18px;white-space:nowrap}
+.cpn-go:hover{background:rgba(255,255,255,.15)}
+@media(max-width:560px){.cpn{padding:18px 16px}.cpn-t{font-size:19px}.cpn-r{width:100%;flex-direction:row;justify-content:space-between;padding:0 8px}.cpn-code{font-size:17px}}
+.cpn{margin:0 0 22px}
+@media(max-width:720px){.cpn{margin:0 0 14px;padding:14px 16px;gap:10px}.cpn-t{font-size:18px}.cpn-sub{font-size:12.5px;line-height:1.35}.cpn-code{font-size:16px;padding:9px 12px}.cpn::before,.cpn::after{display:none}}
+.cpn{margin-top:22px}
 </style>
 </head>
 <body>
@@ -319,6 +335,7 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
       </div>
       </div>
       <div class="err" id="err" role="alert"></div>
+      <div class="cpn" id="cpn"><div class="cpn-l"><span class="cpn-tag">🎁 SPECIAL DEAL · WEB USERS ONLY</span><b class="cpn-t">Unlock your deal</b><span class="cpn-sub">Plan your holiday package now and unlock your coupon.</span></div><div class="cpn-r"><a class="cpn-go" href="customise.html">Plan my package →</a></div></div>
       <div class="subm">
         <p class="fine2">No live fares here. Search opens WhatsApp with your details and our team replies with the best fares.</p>
         <button type="submit" class="btn btn-berry go">SEARCH FLIGHTS</button>
@@ -351,6 +368,9 @@ footer b{color:#fff;font-family:var(--serif);font-size:18px}
 <footer><div class="wrap"><b>Manzil Mubarak</b><br>© 2026 Manzil Mubarak. All rights reserved. Your trusted partner in every escape.</div></footer>
 <script>
 const WHATSAPP="918968116848";
+
+const srcText = () => "\n\n🌐 Enquiry from www.manzilmubarak.in";
+
 const $=id=>document.getElementById(id);
 const fill=(id,from,to)=>{$(id).innerHTML=Array.from({length:to-from+1},(_,i)=>`<option>${from+i}</option>`).join("");};
 fill("ad",1,9);fill("ch",0,6);fill("inf",0,4);
@@ -390,11 +410,15 @@ $("ff").addEventListener("submit",e=>{
   if(!err&&$("ph").value.replace(/\D/g,"").length<10) err="Please add a valid phone number.";
   $("err").textContent=err;if(err)return;
   const pax=`${$("ad").value} adult${$("ad").value>1?"s":""}`+(+$("ch").value?`, ${$("ch").value} child${$("ch").value>1?"ren":""} (age${$("ch").value>1?"s":""}: ${[...document.querySelectorAll(".ca")].map(s=>s.value).join(", ")})`:"")+(+$("inf").value?`, ${$("inf").value} infant${$("inf").value>1?"s":""}`:"");
-  const msg=`Flight enquiry (${t})\n${route}\nTravellers: ${pax}\nClass: ${$("cls").value}\nName: ${$("nm").value.trim()}\nPhone: ${$("ph").value.trim()}`;
+  const msg=`*Flight enquiry* (${t})\n\n${route}\n\n*Travellers:* ${pax}\n\n*Class:* ${$("cls").value}\n\n*Name:* ${$("nm").value.trim()}\n\n*Phone:* ${$("ph").value.trim()}`+srcText();
   window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank","noopener");
 });
+const fPax=()=>(+$("ad").value||1)+(+$("ch").value||0);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* tag direct WhatsApp chat buttons so we know the client came from the website */
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{ a.href += encodeURIComponent(srcText()); });
 </script>
 </body>
 </html>

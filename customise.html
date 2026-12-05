@@ -252,6 +252,23 @@ main{padding:36px 0 120px}
 .ai-fab{animation:ring 3s ease-in-out infinite,floaty 4s ease-in-out infinite}
 .nextbar .btn-berry{animation:ring 2.8s ease-in-out infinite}
 
+
+/* ===== Web-user coupon: Special For You ===== */
+.cpn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,var(--berry-deep),var(--berry));color:#fff;border:2px dashed var(--gold);overflow:hidden;box-shadow:0 14px 30px -16px rgba(168,27,49,.7)}
+.cpn::before,.cpn::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--frost,#fff);border:2px dashed var(--gold);transform:translateY(-50%)}
+.cpn::before{left:-13px}.cpn::after{right:-13px}
+.cpn-l{display:flex;flex-direction:column;gap:4px;min-width:0;padding-left:8px}
+.cpn-tag{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.08em;background:var(--gold);color:#3a2a06;padding:4px 12px;border-radius:999px}
+.cpn-t{font-size:22px;line-height:1.25}
+.cpn-sub{font-size:14px;color:var(--gold-soft)}
+.cpn.lock{background:var(--blush,#fff3e8);color:var(--pine,#7f1627);box-shadow:none}
+.cpn.lock .cpn-sub{color:var(--ink-soft,#6b5a5e)}
+.cpn-note{align-self:flex-start;font-size:12.5px;font-weight:700;color:#3a2a06;background:var(--gold-soft);padding:3px 10px;border-radius:8px;margin-top:2px}
+.cpn-r{display:flex;flex-direction:column;align-items:center;gap:8px;padding-right:8px}
+.cpn-code{font:700 20px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;background:#fff;color:var(--berry-deep);padding:11px 16px;border-radius:12px;border:2px dashed var(--gold);user-select:all}
+.cpn-copy{font:inherit;font-size:13px;font-weight:700;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 16px;cursor:pointer}
+.cpn-copy:hover{background:rgba(255,255,255,.15)}
+@media(max-width:560px){.cpn{padding:18px 16px}.cpn-t{font-size:19px}.cpn-r{width:100%;flex-direction:row;justify-content:space-between;padding:0 8px}.cpn-code{font-size:17px}}
 </style>
 </head>
 <body>
@@ -303,6 +320,37 @@ const IMG = {"bali": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAg
 
 /* ================= SETTINGS ================= */
 const WHATSAPP = "918968116848";
+
+/* ===== Web-user coupon: "Special For You" (Rs 1,000 per traveller, website visitors only) ===== */
+const CPN_PER_PAX = 1000;
+let _mmCpn = null;
+function mmCoupon(){ return "WEBSAVE1000"; }
+const cpnInr = n => "Rs " + Number(n).toLocaleString("en-IN");
+function cpnText(pax){
+  pax = Math.max(1, pax|0);
+  return `\n\n🎁 *WEB OFFER UNLOCKED*\n\n*Coupon code:* ${mmCoupon()}\n\n*Offer:* ${cpnInr(CPN_PER_PAX)} off per traveller\n(${pax} traveller${pax>1?"s":""} x ${cpnInr(CPN_PER_PAX)} = ${cpnInr(CPN_PER_PAX*pax)} off)\n\n*Validity:* 1 month from today\n\n*Valid on:* Holiday packages only`;
+}
+function cpnCard(pax){
+  pax = Math.max(1, pax|0);
+  return `<div class="cpn" id="cpn"><div class="cpn-l"><span class="cpn-tag">🔓 UNLOCKED FOR YOU · WEB USERS ONLY</span><b class="cpn-t">${cpnInr(CPN_PER_PAX)} off per traveller</b><span class="cpn-sub" id="cpnSub">${pax} traveller${pax>1?"s":""} x ${cpnInr(CPN_PER_PAX)} = ${cpnInr(CPN_PER_PAX*pax)} off your overall package</span><span class="cpn-note">⏳ Valid for 1 month · Only on holiday packages</span></div><div class="cpn-r"><span class="cpn-code" id="cpnCode">${mmCoupon()}</span><button type="button" class="cpn-copy" id="cpnCopy">Copy code</button></div></div>`;
+}
+function cpnLocked(){
+  return `<div class="cpn lock" id="cpn"><div class="cpn-l"><span class="cpn-tag">🎁 SPECIAL DEAL · WEB USERS ONLY</span><b class="cpn-t">🔒 A special deal is waiting for you</b><span class="cpn-sub">Add your name and phone number to unlock your coupon.</span></div></div>`;
+}
+const srcText = () => "\n\n🌐 Enquiry from www.manzilmubarak.in";
+const cpnUnlocked = (name, phone) => String(name||"").trim().length>1 && String(phone||"").replace(/\D/g,"").length>=10;
+function cpnUpdate(pax){
+  pax = Math.max(1, pax|0);
+  const s = document.getElementById("cpnSub");
+  if(s) s.textContent = `${pax} traveller${pax>1?"s":""} x ${cpnInr(CPN_PER_PAX)} = ${cpnInr(CPN_PER_PAX*pax)} off your overall package`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest && e.target.closest(".cpn-copy"); if(!b) return;
+  try{ await navigator.clipboard.writeText(mmCoupon()); b.textContent = "Copied ✓"; }
+  catch(err){ b.textContent = "Select the code to copy"; }
+  setTimeout(()=>{ b.textContent = "Copy code"; }, 2200);
+});
+
 /* Paste your Google AI Studio (Gemini) API key here. Restrict it to your website (see notes) before publishing. */
 const GEMINI_API_KEY = "";
 /* Recommended: put your Cloudflare Worker address here instead of a key, so the key stays secret. Example: "https://manzil-ai.yourname.workers.dev" */
@@ -1043,6 +1091,7 @@ function vFinal(){
    <div class="field"><label for="f-dt">Travel date</label><input id="f-dt" type="date" data-f="date" min="${todayISO()}" value="${d.date}"></div>
    <div class="field"><label for="f-nt">No. of nights</label><input id="f-nt" value="${nights()} night${nights()==1?"":"s"} (from your route)" readonly aria-readonly="true"></div>
   </div>
+  <div id="cpnSlot" data-u="${cpnOpen()}">${cpnOpen()?cpnCard(cpnPax()):cpnLocked()}</div>
   <div class="final"><b>Your enquiry</b><pre id="sum">${esc(summary())}</pre>
    <div class="acts"><a class="btn btn-wa" id="send" target="_blank" rel="noopener" href="${waLink()}">Send on WhatsApp</a><button class="btn btn-ghost" id="copy">Copy summary</button><button class="btn btn-ghost" id="reset">Start again</button></div></div>
   <div class="nextbar"><button class="btn btn-ghost" data-back>← Back</button><span></span></div>`;
@@ -1056,7 +1105,7 @@ function ageFields(){
   const d=S.d; while(d.ages.length<d.children) d.ages.push(""); d.ages.length=d.children;
   return d.ages.map((a,i)=>`<div class="field"><label for="f-age${i}">Child ${i+1} age</label><select id="f-age${i}" data-age="${i}"><option value="">Select age</option>${Array.from({length:12},(_,n)=>`<option value="${n}" ${String(a)===String(n)?"selected":""}>${n===0?"Under 1 year":n+(n==1?" year":" years")}</option>`).join("")}</select></div>`).join("");
 }
-function refresh(){ if($("sum")){$("sum").textContent=summary();$("send").href=waLink();} }
+function refresh(){ const sl=$("cpnSlot"); if(sl){ const u=cpnOpen(); if(sl.dataset.u!==String(u)){ sl.dataset.u=String(u); sl.innerHTML=u?cpnCard(cpnPax()):cpnLocked(); } } cpnUpdate(cpnPax()); if($("sum")){$("sum").textContent=summary();$("send").href=waLink();} }
 function bindAges(){
   document.querySelectorAll("[data-age]").forEach(el=>el.addEventListener("change",()=>{S.d.ages[+el.dataset.age]=el.value;refresh();}));
 }
@@ -1076,7 +1125,10 @@ function side(){
   $("sideSights").textContent = S.picks.size;
 }
 
-function summary(){
+const cpnPax = () => (+S.d.adults||0) + (+S.d.children||0);
+const cpnOpen = () => cpnUnlocked(S.d.name, S.d.phone);
+function summary(){ return baseSummary() + (cpnOpen() ? cpnText(cpnPax()) : srcText()); }
+function baseSummary(){
   const D = DEST[S.dest], d = S.d;
   const route = S.route.map(r=>`${place(S.dest,r.id)[1]} ${r.n}N`).join(" → ");
   const sights = groupsFor().map(g=>{
@@ -1084,11 +1136,11 @@ function summary(){
     return l.length ? `${g.label}: ${l.join("; ")}` : "";
   }).filter(Boolean).join("\n") || "None selected";
   const hotels = S.route.map(r=>{const h=hotelOf(r.id);return `${place(S.dest,r.id)[1]} (${r.n}N): ${h.n?h.n+" or similar":"best available"}, ${h.t} star`;}).join("\n");
-  return `Destination: ${D.name} (${nights()} nights)\nRoute: ${route}\nSightseeing:\n${sights}${d.sightNotes.trim()?"\nRequirement: "+d.sightNotes.trim():""}\nHotels:\n${hotels}${d.hotelNotes.trim()?"\nHotel preference: "+d.hotelNotes.trim():""}\nTravellers: ${d.adults} adult${d.adults>1?"s":""}, ${d.children} child${d.children==1?"":"ren"}${d.children?" (ages: "+d.ages.map((a,i)=>a===""?"not given":(+a===0?"under 1":a)).join(", ")+")":""}\nTravel date: ${d.date?dmy(d.date)+" for "+nights()+" night"+(nights()==1?"":"s")+" (return "+dmy(addDays(d.date,nights()))+")":"Flexible, "+nights()+" night"+(nights()==1?"":"s")}`;
+  return `*Destination:* ${D.name} (${nights()} nights)\n\n*Route:* ${route}\n\n*Sightseeing:*\n${sights}${d.sightNotes.trim()?"\n\n*Requirement:* "+d.sightNotes.trim():""}\n\n*Hotels:*\n${hotels}${d.hotelNotes.trim()?"\n\n*Hotel preference:* "+d.hotelNotes.trim():""}\n\n*Travellers:* ${d.adults} adult${d.adults>1?"s":""}, ${d.children} child${d.children==1?"":"ren"}${d.children?" (ages: "+d.ages.map((a,i)=>a===""?"not given":(+a===0?"under 1":a)).join(", ")+")":""}\n\n*Travel date:* ${d.date?dmy(d.date)+" for "+nights()+" night"+(nights()==1?"":"s")+" (return "+dmy(addDays(d.date,nights()))+")":"Flexible, "+nights()+" night"+(nights()==1?"":"s")}`;
 }
 function waLink(){
   const d=S.d;
-  const msg = `Hi Manzil Mubarak, I would like a customised package.\n\n${summary()}${d.name?"\n\nName: "+d.name:""}${d.phone?"\nPhone: "+d.phone:""}`;
+  const msg = `Hi Manzil Mubarak, I would like a customised package.\n\n${summary()}${d.name?"\n\n*Name:* "+d.name:""}${d.phone?"\n\n*Phone:* "+d.phone:""}`;
   return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
 }
 
@@ -1203,6 +1255,9 @@ render();
   const h=document.querySelector(".intro");
   if(h){h.style.position=h.style.position||"relative";h.style.overflow="hidden";const p=document.createElement("span");p.className="sky-plane";p.setAttribute("aria-hidden","true");p.innerHTML="&#9992;";h.appendChild(p);}
 })();
+
+/* tag direct WhatsApp chat buttons so we know the client came from the website */
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{ a.href += encodeURIComponent(srcText()); });
 </script>
 </body>
 </html>
