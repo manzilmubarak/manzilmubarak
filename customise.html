@@ -269,6 +269,13 @@ main{padding:36px 0 120px}
 .cpn-copy{font:inherit;font-size:13px;font-weight:700;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 16px;cursor:pointer}
 .cpn-copy:hover{background:rgba(255,255,255,.15)}
 @media(max-width:560px){.cpn{padding:18px 16px}.cpn-t{font-size:19px}.cpn-r{width:100%;flex-direction:row;justify-content:space-between;padding:0 8px}.cpn-code{font-size:17px}}
+
+/* header WhatsApp button: never wrap, shorter label on phones */
+.nav .btn-wa{flex:none;white-space:nowrap;line-height:1.1}
+.wa-ic{flex:none;display:block}
+.brand{flex:none}.brand .nm{white-space:nowrap}
+@media(max-width:440px){.nav .btn-wa .wa-x{display:none}.nav .btn-wa{padding:10px 14px;font-size:13.5px;gap:6px}.brand .mm{font-size:25px}.brand .nm{font-size:8.5px;letter-spacing:.32em}}
+@media(max-width:350px){.wrap.nav{padding:0 14px}.nav .btn-wa>span{display:none}.nav .btn-wa{padding:10px;width:42px;height:42px;justify-content:center}.nav .btn-wa .wa-ic{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -285,7 +292,7 @@ main{padding:36px 0 120px}
       <li><a href="index.html#visa">Tourist visa</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul></nav>
-    <a class="btn btn-wa" href="https://wa.me/918968116848?text=Hi%20Manzil%20Mubarak,%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <a aria-label="Chat on WhatsApp" class="btn btn-wa" href="https://wa.me/918968116848?text=Hi%20Manzil%20Mubarak,%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.5.05-1.13.24-3.8-.79-3.2-1.26-5.23-4.53-5.39-4.74-.16-.21-1.29-1.71-1.29-3.27 0-1.56.82-2.32 1.11-2.64.29-.32.63-.4.84-.4h.6c.19 0 .45-.07.71.54.26.63.89 2.18.97 2.34.08.16.13.34.03.55-.11.21-.16.34-.32.53-.16.18-.33.41-.47.55-.16.16-.32.33-.14.65.18.32.82 1.35 1.76 2.19 1.21 1.08 2.23 1.41 2.55 1.57.32.16.5.13.68-.08.18-.21.79-.92 1-1.24.21-.32.42-.26.71-.16.29.11 1.84.87 2.16 1.03.32.16.53.24.6.37.08.13.08.76-.16 1.44z"/></svg><span><span class="wa-x">Chat on </span>WhatsApp</span></a>
   </div>
 </header>
 
@@ -337,7 +344,7 @@ function cpnCard(pax){
 function cpnLocked(){
   return `<div class="cpn lock" id="cpn"><div class="cpn-l"><span class="cpn-tag">🎁 SPECIAL DEAL · WEB USERS ONLY</span><b class="cpn-t">🔒 A special deal is waiting for you</b><span class="cpn-sub">Add your name and phone number to unlock your coupon.</span></div></div>`;
 }
-const srcText = () => "\n\n🌐 Enquiry from www.manzilmubarak.in";
+const srcText = () => "\n\n✨ *Web visitor special*\nI am contacting you from your website. Please share your best web price and any offers running right now.\n\n🌐 Enquiry from www.manzilmubarak.in";
 const cpnUnlocked = (name, phone) => String(name||"").trim().length>1 && String(phone||"").replace(/\D/g,"").length>=10;
 function cpnUpdate(pax){
   pax = Math.max(1, pax|0);
