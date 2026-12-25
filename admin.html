@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard | Manzil Mubarak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#04263B;--sea:#0B5C86;--mint:#EAF5FB;--line:#CFE2EC;--soft:#456173;--gold:#F2A922;--red:#A3271B}
+*{box-sizing:border-box;margin:0}
+body{font:400 16.5px/1.5 Figtree,system-ui,sans-serif;color:var(--pine);background:#F4FAFD;padding-bottom:120px}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.bar{background:var(--pine);color:#fff}
+.bar .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:70px}
+.bar h1{font-size:25px}.bar a{color:#D9EDF7;font-weight:600}
+.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs .w{display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:16px 16px 13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;color:var(--soft)}
+.tabs button[aria-selected=true]{color:var(--pine);border-color:var(--gold)}
+main.w{padding-top:30px;padding-bottom:30px}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:18px}
+.hd h2{font-size:34px}.hd p,.hint{color:var(--soft)}.hint{font-size:15px}
+.b{border:1px solid #8FB4C7;background:#fff;border-radius:6px;padding:11px 18px;font-weight:600;cursor:pointer;line-height:1.25}
+.b:hover{background:var(--mint)}.b.p{background:var(--gold);border-color:var(--gold)}.b.p:hover{background:#FFBC3F}.b.d{color:var(--red);border-color:#DDB4AF}.b.s{padding:8px 12px}.b[disabled]{opacity:.4;cursor:not-allowed}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.tools input{flex:1 1 220px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{padding:10px 12px;border:1px solid #A9C6D6;border-radius:6px;background:#fff;width:100%;min-width:0;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+.tools select{width:auto}
+.list{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) minmax(130px,auto) auto;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row img{width:84px;height:58px;object-fit:cover;border-radius:4px;display:block;background:var(--mint)}
+.row b{font-size:18px}.row small{display:block;font-size:15px;color:var(--soft)}.row .pr{text-align:right}.row .pr s{color:var(--soft);font-size:15px}
+.row .act{display:flex;gap:8px}.row.off{background:#F2F4F5}.row.off img{filter:grayscale(1);opacity:.6}
+.star{width:46px;height:42px;padding:0!important;font-size:20px;color:#8FB4C7}.star.on{background:#FFF0CF;border-color:var(--gold);color:#A66A00}
+.none{padding:28px;color:var(--soft)}
+/* editing panel */
+dialog{border:0;border-radius:10px;padding:0;width:min(820px,calc(100vw - 24px));max-height:calc(100vh - 24px);margin:auto;color:var(--pine);overflow:hidden}
+dialog::backdrop{background:rgba(4,38,59,.6)}
+dialog form{display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+.dh{padding:20px 26px;border-bottom:1px solid var(--line)}.dh h2{font-size:29px}
+.db{padding:22px 26px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.df{padding:14px 26px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;background:#fff}
+.f{min-width:0}.f.full{grid-column:1/-1}.f>label,.lab{display:block;font-weight:600;margin-bottom:5px}.f .hint{margin-top:4px}
+.ck{display:flex;flex-wrap:wrap;gap:8px 22px}.ck label{display:flex;gap:9px;align-items:center;font-weight:500;min-height:40px;cursor:pointer}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--sea);flex:none}
+.sub{display:grid;gap:8px;margin-bottom:8px}.line{display:grid;gap:8px;align-items:center}
+.line.price{grid-template-columns:1fr 160px auto}.photo{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.photo img{width:150px;height:100px;object-fit:cover;border-radius:6px;background:var(--mint)}
+.pickp{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.pickp label{display:flex;gap:9px;align-items:center;min-height:38px}
+.ic{padding:0 12px;min-height:46px}
+/* sightseeing */
+.stop{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:18px;overflow:hidden}
+.stop>header{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--mint)}
+.stop h3{font-size:24px}.stop h3 small{font:500 15px Figtree;color:var(--soft);margin-left:8px}
+.sr{display:grid;grid-template-columns:46px minmax(0,1fr) 150px auto;gap:10px;padding:8px 16px;align-items:center;border-bottom:1px solid var(--line)}
+.sr.new{background:#FBFDFE;border:0}
+/* publish bar */
+.save{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -14px 30px -22px rgba(4,38,59,.7);z-index:6}
+.save .w{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding-top:13px;padding-bottom:13px}
+.save.dirty{background:#FFF6E0}.save .btns{display:flex;gap:10px;flex-wrap:wrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px 26px;margin-bottom:18px;display:grid;gap:16px}
+.card h3{font-size:25px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card ol{padding-left:22px;display:grid;gap:7px}
+.ok{color:#17693B;font-weight:600}.bad{color:var(--red);font-weight:600}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--pine);color:#fff;border-radius:6px;padding:12px 18px;display:flex;gap:16px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
+.toast button{background:none;border:0;color:#FFD27A;font-weight:700;cursor:pointer;text-decoration:underline}
+@media(max-width:720px){.row{grid-template-columns:64px minmax(0,1fr)}.row img{width:64px;height:52px}.row .pr{text-align:left;grid-column:2}.row .act{grid-column:1/-1}.row .act .b:not(.star){flex:1}.db,.two{grid-template-columns:1fr}.db,.dh,.df{padding-left:18px;padding-right:18px}.line.price{grid-template-columns:1fr 110px auto}.sr{grid-template-columns:46px minmax(0,1fr) auto}.sr>input{grid-column:2/-1}.sr select{grid-column:2}.save .btns,.save .btns .b{flex:1 1 auto}.save .hint{display:none}}
+</style>
+<script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
+</head>
+<body>
+<div class="bar"><div class="w"><h1>Manzil Mubarak dashboard</h1><a href="index.html" target="_blank">Open website</a></div></div>
+<div class="tabs"><div class="w" role="tablist"><button role="tab" data-tab="packages">Packages and prices</button><button role="tab" data-tab="offers">Offers</button><button role="tab" data-tab="sights">Sightseeing</button><button role="tab" data-tab="connect">Connect and publish</button></div></div>
+<main class="w" id="view"></main>
+<div class="save" id="save"><div class="w"><span id="state" aria-live="polite"></span><span class="btns"><button class="b" id="undo">Discard changes</button><button class="b p" id="pub">Publish to website</button></span></div></div>
+<dialog id="dlg"><form method="dialog"></form></dialog>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), view=$("#view"), dlg=$("#dlg"), form=$("#dlg form");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rupee=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const clone=o=>JSON.parse(JSON.stringify(o));
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item";
+const freeId=(base,list)=>{let id=slug(base),n=2;while(list.some(x=>x.id===id))id=slug(base)+"-"+n++;return id;};
+const TYPES=["Culture","Nature","Beach","Adventure","Family","Food","Shopping","Wellness","Full day","Half day","Transport"];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- the data: "live" is what the website shows now, "D" is your working copy ---------- */
+let live=window.MM_DATA||{offers:[],coupon:{on:false,code:"",perTraveller:0},packages:[],destinations:[]};
+let D=clone(live), photos={};           /* photos waiting to be published: {path: base64} */
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const strip=o=>{const c=clone(o);delete c.updated;return c;};
+let tab="packages", dest=null, find="", busy=false;
+/* bring back work that was not published yet */
+try{const d=JSON.parse(store.get("mmDraft")||"null");if(d&&d.packages&&d.destinations)D=d;const p=JSON.parse(store.get("mmPhotos")||"null");if(p)photos=p;
+  /* unpublished work that started from an older website: remember that, so Publish asks before replacing newer changes */
+  const old=JSON.parse(store.get("mmBase")||"null");if(d&&old)live=old;}catch(e){}
+const dirty=()=>!same(strip(D),strip(live));
+function changed(){ D.updated=new Date().toISOString().slice(0,10); if(dirty()){const a=store.set("mmDraft",JSON.stringify(D)),b=store.set("mmPhotos",JSON.stringify(photos));store.set("mmBase",JSON.stringify(live)); if(!a||!b)toast("This browser is out of space for unpublished work. Please publish soon.");}else{store.del("mmDraft");store.del("mmPhotos");store.del("mmBase");} bar(); }
+function bar(msg,cls){ const d=dirty(); $("#save").classList.toggle("dirty",d); $("#undo").hidden=!d||busy; $("#pub").disabled=!d||busy; $("#pub").textContent=busy?"Publishing…":"Publish to website";
+  $("#state").innerHTML=msg?`<span class="${cls||""}">${msg}</span>`:d?`<b>You have changes that are not on the website yet.</b> <span class="hint">They are kept safe in this browser.</span>`:`Everything here is on the website.`; }
+$("#undo").onclick=()=>{ if(confirm("Discard all changes that are not published yet?")){["mmDraft","mmPhotos","mmBase"].forEach(store.del);location.reload();} };
+
+function toast(text,undo){ document.querySelectorAll(".toast").forEach(t=>t.remove()); const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.innerHTML=`<span>${esc(text)}</span>`; if(undo){const b=document.createElement("button");b.textContent="Undo";b.onclick=()=>{undo();changed();draw();t.remove();};t.appendChild(b);} document.body.appendChild(t); setTimeout(()=>t.remove(),undo?9000:5000); }
+const imgSrc=p=>photos[p]?"data:image/jpeg;base64,"+photos[p]:p;
+
+/* ---------- offers ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const offerState=o=>!o.on?"Off":o.start&&o.start>today()?"Starts "+dmy(o.start):o.end&&o.end<today()?"Ended "+dmy(o.end):"Live now";
+const dmy=s=>s.split("-").reverse().join("-");
+const best=p=>D.offers.filter(o=>offerState(o)==="Live now"&&o.percent>0&&(o.appliesTo==="all"||o.appliesTo.includes(p.id))).sort((a,b)=>b.percent-a.percent)[0];
+const pay=(n,o)=>Math.round(n*(1-(o?o.percent:0)/100));
+
+/* ---------- screens ---------- */
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;find="";draw();scrollTo(0,0);});
+function draw(){ document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab)); ({packages:vPackages,offers:vOffers,sights:vSights,connect:vConnect})[tab](); bar(); }
+
+function vPackages(){
+  view.innerHTML=`<div class="hd"><div><h2>Packages and prices</h2><p>The star puts a package in Top picks on the homepage. Use the arrows to change the order.</p></div><button class="b p" id="add">Add a package</button></div>
+  <div class="tools"><input type="search" id="find" placeholder="Search packages" aria-label="Search packages" value="${esc(find)}"></div><div class="list" id="rows"></div>`;
+  const rows=()=>{ const l=D.packages.map((p,i)=>[p,i]).filter(([p])=>p.name.toLowerCase().includes(find.toLowerCase()));
+    $("#rows").innerHTML=l.map(([p,i])=>{const o=best(p),pr=p.prices[0];return `<div class="row ${p.show===false?"off":""}"><img src="${esc(imgSrc(p.img))}" alt=""><div><b>${esc(p.name)}</b><small>${p.type}${p.show===false?", hidden from the website":""}${p.prices.length>1?", "+p.prices.length+" prices":""}</small></div>
+      <div class="pr">${pr?`${o?`<s>${rupee(pr.price)}</s> `:""}<b>${rupee(pay(pr.price,o))}</b>`:"<small>No price yet</small>"}</div>
+      <div class="act"><button class="b star ${p.topPick?"on":""}" data-top="${i}" aria-pressed="${!!p.topPick}" aria-label="Top pick: ${esc(p.name)}">★</button><button class="b s" data-up="${i}" aria-label="Move ${esc(p.name)} up" ${i===0||find?"disabled":""}>↑</button><button class="b s" data-dn="${i}" aria-label="Move ${esc(p.name)} down" ${i===D.packages.length-1||find?"disabled":""}>↓</button><button class="b s" data-ed="${i}">Edit</button><button class="b s d" data-del="${i}">Delete</button></div></div>`;}).join("")||`<p class="none">No packages found.</p>`; };
+  rows(); $("#find").oninput=e=>{find=e.target.value;rows();}; $("#add").onclick=()=>editPackage(-1);
+  $("#rows").onclick=e=>{ const b=e.target.closest("button"); if(!b)return; const d=b.dataset, L=D.packages;
+    if(d.top){L[d.top].topPick=!L[d.top].topPick;changed();rows();}
+    else if(d.up||d.dn){const i=+(d.up||d.dn),j=d.up?i-1:i+1;[L[i],L[j]]=[L[j],L[i]];changed();rows();}
+    else if(d.ed)editPackage(+d.ed);
+    else if(d.del){const i=+d.del,[p]=L.splice(i,1);changed();rows();toast(p.name+" deleted.",()=>L.splice(i,0,p));} };
+}
+
+function vOffers(){
+  const c=D.coupon;
+  view.innerHTML=`<div class="hd"><div><h2>Offers</h2><p>An offer takes a percentage off the normal price. If two offers cover the same package, the bigger one is used.</p></div><button class="b p" id="add">Add an offer</button></div>
+  <div class="list" id="rows">${D.offers.map((o,i)=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(o.name)}: ${o.percent}% off</b><small>${o.appliesTo==="all"?"All packages":o.appliesTo.map(id=>(D.packages.find(p=>p.id===id)||{}).name).filter(Boolean).map(esc).join(", ")||"No packages chosen"}. ${offerState(o)}${o.end&&offerState(o)==="Live now"?", ends "+dmy(o.end):""}.</small></div><div class="act"><button class="b s" data-on="${i}">${o.on?"Turn off":"Turn on"}</button><button class="b s" data-ed="${i}">Edit</button><button class="b s d" data-del="${i}">Delete</button></div></div>`).join("")||`<p class="none">No offers. The website shows normal prices.</p>`}</div>
+  <div class="card" style="margin-top:26px"><h3>Website coupon</h3><p class="hint">Visitors unlock this when they plan a trip on the Customise page. It is also added to WhatsApp messages.</p>
+  <div class="ck"><label><input type="checkbox" id="con" ${c.on?"checked":""}> Show the coupon</label></div>
+  <div class="two"><div class="f"><label for="cc">Coupon code</label><input id="cc" value="${esc(c.code)}"></div><div class="f"><label for="cp">Rupees off per traveller</label><input id="cp" type="number" min="0" value="${c.perTraveller}"></div></div></div>`;
+  $("#add").onclick=()=>editOffer(-1);
+  $("#rows").onclick=e=>{const d=(e.target.closest("button")||{dataset:{}}).dataset; if(d.on){D.offers[d.on].on=!D.offers[d.on].on;changed();draw();} else if(d.ed)editOffer(+d.ed); else if(d.del){const i=+d.del,[o]=D.offers.splice(i,1);changed();draw();toast(o.name+" deleted.",()=>D.offers.splice(i,0,o));}};
+  $("#con").onchange=e=>{c.on=e.target.checked;changed();}; $("#cc").oninput=e=>{c.code=e.target.value.trim().toUpperCase();changed();}; $("#cp").oninput=e=>{c.perTraveller=Math.max(0,+e.target.value||0);changed();};
+}
+
+function vSights(){
+  if(!D.destinations.some(d=>d.id===dest))dest=(D.destinations[0]||{}).id;
+  const X=D.destinations.find(d=>d.id===dest);
+  view.innerHTML=`<div class="hd"><div><h2>Sightseeing</h2><p>This is what visitors choose from on the Customise page. Starred places show first, as Top picks.</p></div><button class="b p" id="addD">Add a destination</button></div>
+  ${X?`<div class="tools"><select id="dsel" aria-label="Destination" style="flex:1 1 240px">${D.destinations.map(d=>`<option value="${esc(d.id)}" ${d.id===dest?"selected":""}>${esc(d.name)}</option>`).join("")}</select><button class="b" id="edD">Edit destination</button><button class="b" id="addS">Add a stop</button><button class="b d" id="delD">Delete destination</button></div><div id="stops"></div>`:`<p class="none">No destinations yet. Add one to start.</p>`}`;
+  $("#addD").onclick=()=>editDest(null); if(!X)return;
+  $("#dsel").onchange=e=>{dest=e.target.value;draw();}; $("#edD").onclick=()=>editDest(X); $("#addS").onclick=()=>editStop(X,null);
+  $("#delD").onclick=()=>{const i=D.destinations.indexOf(X);D.destinations.splice(i,1);changed();draw();toast(X.name+" deleted from Customise.",()=>{D.destinations.splice(i,0,X);dest=X.id;});};
+  const groups=[...X.places.map(p=>({p,id:p.id,name:p.name})),...(X.sights.some(s=>s.place==="*")||X.toursLabel?[{p:null,id:"*",name:X.toursLabel||"Day tours"}]:[])];
+  const opts=t=>[...new Set([...TYPES,t])].filter(Boolean).map(x=>`<option ${x===t?"selected":""}>${esc(x)}</option>`).join("");
+  $("#stops").innerHTML=groups.map(g=>{const l=X.sights.map((s,i)=>[s,i]).filter(([s])=>s.place===g.id); return `<section class="stop"><header><h3>${esc(g.name)}<small>${l.length} places, ${l.filter(([s])=>s.top).length} top picks</small></h3>${g.p?`<span class="btns" style="display:flex;gap:8px"><button class="b s" data-es="${esc(g.id)}">Edit stop</button><button class="b s d" data-ds="${esc(g.id)}">Delete stop</button></span>`:""}</header>
+   ${l.map(([s,i])=>`<div class="sr"><button class="b star ${s.top?"on":""}" data-st="${i}" aria-pressed="${!!s.top}" aria-label="Top pick: ${esc(s.name)}">★</button><input value="${esc(s.name)}" data-nm="${i}" aria-label="Name"><select data-ty="${i}" aria-label="Type">${opts(s.type)}</select><button class="b s d" data-dl="${i}">Delete</button></div>`).join("")}
+   <form class="sr new" data-add="${esc(g.id)}"><button type="button" class="b star" data-ns aria-pressed="false" aria-label="Make the new place a top pick">★</button><input name="n" placeholder="Add a place in ${esc(g.name)}" aria-label="New place in ${esc(g.name)}" required><select name="t" aria-label="Type">${opts("Culture")}</select><button class="b s p">Add</button></form></section>`;}).join("");
+  const S=$("#stops");
+  S.onclick=e=>{const b=e.target.closest("button"); if(!b)return; const d=b.dataset;
+    if(d.st){X.sights[d.st].top=!X.sights[d.st].top;changed();keep(draw);} else if("ns" in d){const on=b.classList.toggle("on");b.setAttribute("aria-pressed",on);}
+    else if(d.dl){const i=+d.dl,[s]=X.sights.splice(i,1);changed();keep(draw);toast(s.name+" deleted.",()=>X.sights.splice(i,0,s));}
+    else if(d.es)editStop(X,X.places.find(p=>p.id===d.es));
+    else if(d.ds){const was=clone(X),n=X.sights.filter(s=>s.place===d.ds).length;X.places=X.places.filter(p=>p.id!==d.ds);X.sights=X.sights.filter(s=>s.place!==d.ds);changed();keep(draw);toast(`Stop and its ${n} places deleted.`,()=>Object.assign(X,was));} };
+  S.onchange=e=>{const d=e.target.dataset; if(d.nm){const v=e.target.value.trim(); if(v){X.sights[d.nm].name=v;changed();}else e.target.value=X.sights[d.nm].name;} if(d.ty){X.sights[d.ty].type=e.target.value;changed();}};
+  S.onsubmit=e=>{e.preventDefault();const f=e.target,n=f.n.value.trim(),pl=f.dataset.add; if(!n)return; if(X.sights.some(s=>s.place===pl&&s.name.toLowerCase()===n.toLowerCase()))return toast("That place is already in the list."); X.sights.push({place:pl,name:n,type:f.t.value,top:f.querySelector("[data-ns]").classList.contains("on")});changed();keep(draw);const g=document.querySelector(`form[data-add="${CSS.escape(pl)}"] input`);if(g)g.focus({preventScroll:true});};
+}
+const keep=fn=>{const y=scrollY;fn();scrollTo(0,y);};
+
+/* ---------- edit windows ---------- */
+function openDlg(title,body,save){ form.innerHTML=`<div class="dh"><h2>${esc(title)}</h2></div><div class="db">${body}</div><div class="df"><button type="button" class="b" data-x>Cancel</button><button class="b p">Save</button></div>`; form.querySelector("[data-x]").onclick=()=>dlg.close(); form.onsubmit=e=>{e.preventDefault(); if(save()!==false){dlg.close();changed();keep(draw);}}; dlg.showModal(); form.querySelector(".db").scrollTop=0; }
+const fld=(id,label,val,o={})=>`<div class="f ${o.full?"full":""}"><label for="${id}">${label}</label>${o.area?`<textarea id="${id}" rows="${o.rows||4}">${esc(val)}</textarea>`:`<input id="${id}" value="${esc(val)}" ${o.attr||""}>`}${o.hint?`<div class="hint">${o.hint}</div>`:""}</div>`;
+const sel=(id,label,list,val,hint)=>`<div class="f"><label for="${id}">${label}</label><select id="${id}">${list.map(([v,t])=>`<option value="${esc(v)}" ${v===val?"selected":""}>${esc(t)}</option>`).join("")}</select>${hint?`<div class="hint">${hint}</div>`:""}</div>`;
+const chk=(id,label,on)=>`<label><input type="checkbox" id="${id}" ${on?"checked":""}> ${label}</label>`;
+const v=id=>document.getElementById(id).value.trim(), on=id=>document.getElementById(id).checked;
+const lines=s=>s.split("\n").map(x=>x.trim()).filter(Boolean);
+
+function photoField(img){ return `<div class="f full"><span class="lab">Photo</span><div class="photo"><img id="ph" src="${esc(img?imgSrc(img):"")}" alt="Photo preview"><div><input type="file" id="file" accept="image/*" aria-label="Choose a photo"><div class="hint">A wide photo looks best. It is made smaller for you automatically.</div></div></div></div>`; }
+/* shrink the chosen photo so the website stays fast */
+function photoPicker(){ let picked=null; $("#file").onchange=async e=>{const f=e.target.files[0]; if(!f)return; try{const bm=await createImageBitmap(f),k=Math.min(1,1400/bm.width),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);$("#ph").src=u;picked=u.split(",")[1];}catch(err){toast("That file could not be read as a photo. Try a JPG or PNG.");}}; return name=>{ if(!picked)return null; const p="images/"+slug(name)+"-"+Date.now().toString(36)+".jpg"; photos[p]=picked; return p; }; }
+
+function editPackage(i){
+  const isNew=i<0, p=isNew?{name:"",type:"International",img:"",dest:"",topPick:false,honeymoon:false,family:false,isNew:true,nights:"",desc:"",story:"",prices:[{label:"Starting from",price:""}],special:"",note:"",includes:["3/4 Star hotel stay","Daily breakfast","Tours & transport","Sightseeing"],days:[],show:true}:clone(D.packages[i]);
+  const priceRow=x=>`<div class="line price"><input value="${esc(x.label)}" data-pl aria-label="Price name" placeholder="Example: 4 Star hotel stay"><input type="number" min="0" step="1" value="${x.price}" data-pp aria-label="Normal price in rupees" placeholder="Rupees"><button type="button" class="b d ic" data-pd>Delete</button></div>`;
+  openDlg(isNew?"Add a package":"Edit "+p.name,
+   fld("p-n","Name",p.name,{attr:"required"})+sel("p-t","Type",[["International","International"],["Domestic","Domestic (India)"]],p.type)
+   +photoField(p.img)+fld("p-d","Short description",p.desc,{full:1})
+   +`<div class="f full"><span class="lab">Normal price per person, before any offer</span><div class="sub" id="prs">${p.prices.map(priceRow).join("")}</div><button type="button" class="b s" id="padd">Add another price</button><div class="hint" id="calc" style="margin-top:8px"></div></div>`
+   +`<div class="f full"><span class="lab">Show it as</span><div class="ck">${chk("p-top","Top pick",p.topPick)}${chk("p-h","Honeymoon",p.honeymoon)}${chk("p-f","Family",p.family)}${chk("p-s","Show on the website",p.show!==false)}</div></div>`
+   +sel("p-c","Customise button opens",[["","No customise button"],...D.destinations.map(d=>[d.id,d.name])],p.dest||"","Links the package to its sightseeing.")+fld("p-g","Length of trip",p.nights,{attr:'placeholder="Example: 5 nights"'})
+   +fld("p-i","What's included",p.includes.join("\n"),{area:1,full:1,hint:"One item per line."})
+   +fld("p-y","Day plan",p.days.map(d=>d.title+" | "+d.text).join("\n"),{area:1,rows:7,full:1,hint:"One day per line: title | what happens. Example: Arrive in Leh | Rest and a slow evening walk."})
+   +fld("p-o","Story",p.story,{area:1,full:1,hint:"A few lines about the place. You can leave it empty."})
+   +fld("p-x","Text when there is no price",p.special,{hint:"If empty, it says Price on request."})+fld("p-z","Small note",p.note),
+   ()=>{ const name=v("p-n"); if(!name)return false;
+     const pr=[...form.querySelectorAll("#prs .line")].map(r=>({label:r.querySelector("[data-pl]").value.trim()||"Starting from",price:+r.querySelector("[data-pp]").value})).filter(x=>x.price>0);
+     Object.assign(p,{name,type:v("p-t"),desc:v("p-d"),prices:pr,topPick:on("p-top"),honeymoon:on("p-h"),family:on("p-f"),show:on("p-s"),dest:v("p-c"),nights:v("p-g"),includes:lines(v("p-i")),days:lines(v("p-y")).map(l=>{const k=l.indexOf("|");return k<0?{title:l,text:""}:{title:l.slice(0,k).trim(),text:l.slice(k+1).trim()};}),story:v("p-o"),special:v("p-x"),note:v("p-z")});
+     p.img=take(name)||p.img||"images/mountains.svg";
+     if(isNew){p.id=freeId(name,D.packages);D.packages.unshift(p);find="";}else D.packages[i]=p; toast(name+" saved. Publish when you are ready."); });
+  const take=photoPicker(), box=$("#prs");
+  const calc=()=>{const o=best({id:p.id||""}),x=[...box.querySelectorAll("[data-pp]")].map(e=>+e.value).filter(n=>n>0);$("#calc").textContent=!x.length?"With no price, the website says Price on request.":o?`With ${o.name} (${o.percent}% off), visitors see: ${x.map(n=>rupee(pay(n,o))).join(" and ")}.`:`Visitors see: ${x.map(rupee).join(" and ")}.`;};
+  $("#padd").onclick=()=>{box.insertAdjacentHTML("beforeend",priceRow({label:"",price:""}));}; box.onclick=e=>{const b=e.target.closest("[data-pd]");if(b){b.parentNode.remove();calc();}}; box.oninput=calc; calc();
+}
+
+function editOffer(i){
+  const isNew=i<0,o=isNew?{name:"",percent:10,appliesTo:"all",start:"",end:"",on:true}:clone(D.offers[i]), all=o.appliesTo==="all";
+  openDlg(isNew?"Add an offer":"Edit "+o.name,
+   fld("o-n","Offer name",o.name,{attr:'required placeholder="Example: Republic Day offer"'})+fld("o-p","Percent off",o.percent,{attr:'type="number" min="1" max="90" required'})
+   +fld("o-s","Starts on",o.start,{attr:'type="date"',hint:"Leave empty to start now."})+fld("o-e","Last day",o.end,{attr:'type="date"',hint:"Leave empty for no end date. After this day the offer goes away by itself."})
+   +`<div class="f full"><span class="lab">Which packages?</span><div class="ck"><label><input type="radio" name="oa" value="all" ${all?"checked":""}> All packages</label><label><input type="radio" name="oa" value="some" ${all?"":"checked"}> Only the ones I choose</label></div><div class="pickp" id="o-l" ${all?"hidden":""}>${D.packages.map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${!all&&o.appliesTo.includes(p.id)?"checked":""}> ${esc(p.name)}</label>`).join("")}</div></div>
+   <div class="f full ck">${chk("o-o","Offer is on",o.on)}</div>`,
+   ()=>{const a=form.querySelector("[name=oa]:checked").value,l=[...form.querySelectorAll("#o-l :checked")].map(x=>x.value); if(a==="some"&&!l.length){toast("Choose at least one package for this offer.");return false;} if(v("o-s")&&v("o-e")&&v("o-e")<v("o-s")){toast("The last day is before the start day.");return false;}
+     Object.assign(o,{name:v("o-n"),percent:Math.min(90,Math.max(1,+v("o-p")||1)),start:v("o-s"),end:v("o-e"),on:on("o-o"),appliesTo:a==="all"?"all":l}); if(isNew){o.id=freeId(o.name,D.offers);D.offers.unshift(o);}else D.offers[i]=o;});
+  form.querySelectorAll("[name=oa]").forEach(r=>r.onchange=()=>$("#o-l").hidden=r.value==="all"&&r.checked);
+}
+
+function editDest(X){
+  const isNew=!X,d=X||{name:"",tag:"",region:"International",img:"",places:[],sights:[]};
+  openDlg(isNew?"Add a destination":"Edit "+d.name,fld("d-n","Name",d.name,{attr:"required"})+sel("d-r","Where",[["International","International"],["Domestic","India"]],d.region)+fld("d-t","Short line under the name",d.tag,{full:1})+photoField(d.img)
+   +`<div class="f full ck">${chk("d-p","Top pick",d.topPick)}${chk("d-h","Honeymoon",d.honeymoon)}${chk("d-f","Family",d.family)}</div>`+(isNew?fld("d-s","First stop",``,{full:1,attr:'required placeholder="Example: Srinagar"',hint:"The first town or area visitors can stay in. You can add more after saving."}):""),
+   ()=>{const n=v("d-n");if(!n)return false; const o=X||{id:freeId(n,D.destinations),places:[],sights:[]}; if(isNew){const s=v("d-s");if(!s)return false;o.places.push({id:slug(s),name:s,desc:""});}
+     Object.assign(o,{name:n,tag:v("d-t"),region:v("d-r"),topPick:on("d-p"),honeymoon:on("d-h"),family:on("d-f")});o.img=take(n)||d.img||"images/mountains.svg";if(isNew){D.destinations.unshift(o);dest=o.id;}});
+  const take=photoPicker();
+}
+function editStop(X,p){ openDlg(p?"Edit "+p.name:"Add a stop in "+X.name,fld("s-n","Name of the town or area",p?p.name:"",{full:1,attr:"required"})+fld("s-d","Short description",p?p.desc:"",{full:1}),()=>{const n=v("s-n");if(!n)return false;if(p){p.name=n;p.desc=v("s-d");}else X.places.push({id:freeId(n,X.places),name:n,desc:v("s-d")});}); }
+
+/* ---------- GitHub: this is how changes reach the website ---------- */
+let gh=JSON.parse(store.get("mmGit")||'{"owner":"","repo":"","branch":"main"}'), token=store.get("mmKey")||"";
+try{token=token||sessionStorage.getItem("mmKey")||"";}catch(e){}
+function vConnect(){
+  view.innerHTML=`<div class="hd"><div><h2>Connect and publish</h2><p>Connect once. After that, the Publish button sends your changes to the website.</p></div></div>
+  <form class="card" id="cf"><h3>Connect to GitHub</h3>
+   <div class="two"><div class="f"><label for="g-o">GitHub username</label><input id="g-o" value="${esc(gh.owner)}" required autocomplete="off"></div><div class="f"><label for="g-r">Repository name</label><input id="g-r" value="${esc(gh.repo)}" required autocomplete="off"></div></div>
+   <div class="two"><div class="f"><label for="g-b">Branch</label><input id="g-b" value="${esc(gh.branch)}" required></div><div class="f"><label for="g-t">Access key</label><input id="g-t" type="password" value="${esc(token)}" required autocomplete="off"></div></div>
+   <div class="ck"><label><input type="checkbox" id="g-k" ${store.get("mmKey")?"checked":""}> Remember the key on this computer (only on your own computer)</label></div>
+   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="b p">Connect</button><button type="button" class="b" id="forget">Forget key</button><span id="cs" aria-live="polite"></span></div></form>
+  <div class="card"><h3>How to get the access key</h3><ol>
+   <li>Sign in to GitHub, then open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">the new key page</a>.</li>
+   <li>Token name: type <b>Website dashboard</b>. Choose an expiry date.</li>
+   <li>Repository access: choose <b>Only select repositories</b>, then pick your website.</li>
+   <li>Permissions: add <b>Contents</b> and set it to <b>Read and write</b>.</li>
+   <li>Press <b>Generate token</b>, copy it, and paste it in the Access key box above.</li></ol>
+   <p class="hint">The key works like a password for your website. Do not share it, send it on WhatsApp or save it in any website file. Anyone can open this dashboard page, but nobody can change the website without a key.</p></div>
+  <div class="card"><h3>Publish by hand instead</h3><p>No key? Download the file below and upload it to GitHub in place of the old data.js.</p><div><button class="b" id="dl">Download data.js</button></div>${Object.keys(photos).length?`<p class="hint">New photos can only be published with a key.</p>`:""}</div>`;
+  $("#cf").onsubmit=async e=>{e.preventDefault(); gh={owner:v("g-o"),repo:v("g-r").replace(/^.*\//,""),branch:v("g-b")};token=v("g-t");store.set("mmGit",JSON.stringify(gh)); store.del("mmKey"); try{sessionStorage.setItem("mmKey",token);}catch(x){} if(on("g-k"))store.set("mmKey",token);
+    const s=$("#cs");s.className="";s.textContent="Checking…"; try{const f=await getFile("data.js");s.className="ok";s.textContent="Connected."; await freshen(f);}catch(x){s.className="bad";s.textContent=x.message;} };
+  $("#forget").onclick=()=>{token="";store.del("mmKey");try{sessionStorage.removeItem("mmKey");}catch(x){}draw();};
+  $("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([fileText()],{type:"text/javascript"}));a.download="data.js";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+}
+const fileText=()=>"/* Manzil Mubarak website data. Edit this with admin.html, not by hand. */\nwindow.MM_DATA = "+JSON.stringify(D,null,1)+";\n";
+const readText=t=>JSON.parse(t.slice(t.indexOf("window.MM_DATA =")+16).trim().replace(/;$/,""));
+const b64=t=>{const b=new TextEncoder().encode(t);let s="";for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s);};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+async function api(path,opt={}){ let r; try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${path}${opt.method?"":"?ref="+encodeURIComponent(gh.branch)}`,{cache:"no-store",...opt,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});}catch(e){throw Error("Could not reach GitHub. Check your internet and try again.");}
+  if(r.ok)return r.json(); const e=Error(r.status===401?"The access key is wrong or has expired. Make a new one.":r.status===403?"This key is not allowed to change the website. Set Contents to Read and write.":r.status===404?"Not found. Check the username, repository name and branch, that the key covers this repository, and that data.js is uploaded.":r.status===409||r.status===422?"The website changed while you were publishing. Try again.":"GitHub answered with error "+r.status+". Try again in a minute."); e.status=r.status; throw e; }
+const getFile=async p=>{const j=await api(p);return {sha:j.sha,data:readText(unb64(j.content))};};
+/* if the website has newer data than this page loaded, use it */
+async function freshen(f){ if(!same(strip(f.data),strip(live))){ const had=dirty(); live=f.data; if(!had)D=clone(live); changed(); } else bar(); }
+$("#pub").onclick=async()=>{
+  if(!token||!gh.owner||!gh.repo){tab="connect";draw();toast("Connect to GitHub first. It takes about 2 minutes, one time only.");return;}
+  busy=true;bar("Publishing…");
+  try{
+    const f=await getFile("data.js");
+    if(!same(strip(f.data),strip(live))&&!confirm("The website was changed from another device since you opened this page. If you continue, your version replaces it. Continue?")){busy=false;bar("Not published. Discard your changes and reload to see the newer version.","bad");return;}
+    const used=JSON.stringify(D);
+    for(const p of Object.keys(photos)){ if(used.includes(p)){ try{await api(p,{method:"PUT",body:JSON.stringify({message:"Add photo from dashboard",content:photos[p],branch:gh.branch})});}catch(e){if(e.status!==422)throw e;} } delete photos[p]; }
+    await api("data.js",{method:"PUT",body:JSON.stringify({message:"Update website from dashboard",content:b64(fileText()),sha:f.sha,branch:gh.branch})});
+    live=clone(D);photos={};store.del("mmDraft");store.del("mmPhotos");store.del("mmBase");busy=false;bar("Published. The website updates in 1 to 2 minutes.","ok");
+  }catch(e){busy=false;store.set("mmPhotos",JSON.stringify(photos));bar(esc(e.message),"bad");}
+};
+addEventListener("beforeunload",e=>{if(busy)e.preventDefault();});
+draw();
+</script>
+</body>
+</html>
