@@ -206,16 +206,30 @@ main{padding:44px 0 130px}
 .route{border:0;background:var(--mint)}.route h3{font-size:25px}.rrow .n{background:var(--pine)}
 .ctrl button{width:44px;height:44px;border-radius:6px;font-size:18px}.ctrl .rm{font-size:15px;color:var(--pine)}.ctrl .val{font-size:16px}
 .rtotal{font-size:16px;color:var(--ink)}
-/* sightseeing step: one calm row per stop */
-.stop{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
-.stop:last-of-type{border-bottom:1px solid var(--line)}
-.stop h3{font-size:27px}.stop h3 small{font:600 16px var(--sans);color:var(--ink-soft);margin-left:8px}
-.stop .say{color:var(--ink-soft);grid-column:1}
-.stop .btn{grid-row:1/span 2;grid-column:2}
-.picked{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.tagp{display:inline-flex;align-items:center;gap:4px;background:var(--mint);border-radius:5px;padding:3px 4px 3px 13px;font-weight:500;font-size:16px;animation:pop .3s ease both;line-height:1.3}
-.tagp button{border:0;background:none;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;color:var(--ink-soft);border-radius:4px}
-.tagp button:hover{background:#D2E8F3;color:var(--ink)}
+/* day plan: each stop is a block in its own colour */
+.ptop{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.ptop:empty{display:none}
+.leg2{border-radius:8px;overflow:hidden;margin-bottom:22px;background:var(--t)}
+.leg2>header{background:var(--c);color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
+.leg2 h3{font-size:29px}.leg2>header span{font-weight:600}
+.dayr{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:18px;align-items:start;padding:18px 22px}
+.dayr+.dayr{border-top:2px solid #fff}
+.dno b{display:block;font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.2;color:var(--c)}.dno small{font-size:15px;font-weight:600}
+.dwhat p{padding-top:3px}.dwhat .busy{font-size:15.5px;margin-top:8px;font-weight:500}
+.dwhat ul{list-style:none;display:grid;gap:8px}
+.dwhat li{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;background:#fff;border-radius:6px;padding:7px 4px 7px 7px;animation:pop .3s ease both}
+.dwhat li b{display:block;font-weight:600;line-height:1.3}.dwhat li small{font-size:14.5px;color:var(--ink-soft)}
+.dwhat li button{width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;border-radius:5px;color:var(--ink-soft)}.dwhat li button:hover{background:var(--t);color:var(--ink)}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.tips button{background:#fff;border:1px solid var(--c);color:var(--c);border-radius:6px;padding:10px 14px;font-weight:600;cursor:pointer;text-align:left;line-height:1.3}.tips button:hover{background:var(--c);color:#fff}
+.dadd{background:var(--c);color:#fff}
+.bye{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:baseline;padding:14px 22px;border:1px dashed #8FB4C7;border-radius:8px}.bye b{font-family:var(--serif);font-weight:400;font-size:23px}
+/* a colour for each kind of place */
+.ic{width:44px;height:44px;border-radius:5px;display:grid;place-items:center;background:#E4EDF2;color:#33505F}
+.ic svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.t-Culture{background:#EDE3F7;color:#5E3A8C}.t-Nature{background:#DDF1E3;color:#1D6B4F}.t-Beach{background:#D8F0F5;color:#0A6479}.t-Adventure{background:#FCE3D6;color:#9C3D10}.t-Family{background:#FBE1EB;color:#94285A}.t-Food{background:#FFECC2;color:#7E5000}.t-Shopping{background:#E3E6FA;color:#3D4596}.t-Wellness{background:#E6F0D3;color:#4C6416}.t-Full,.t-Half,.t-Transport{background:#DCE8F1;color:#0B4A70}
+.rrow .n,.hgroup h3::before{background:var(--c)!important}.hgroup h3::before{content:"";width:14px;height:26px;border-radius:3px}
+.side li{border-left:5px solid var(--c);padding-left:12px!important;border-bottom:0!important;margin-bottom:12px}.side li span{display:block}
+#snow{opacity:.65}
 .xreq{margin-top:28px}
 .xreq label,.field label{font-size:16px;font-weight:600}
 .field input,.field select,.field textarea,.xreq textarea{font-size:17px;border:1px solid #A9C6D6;min-height:50px}
@@ -225,9 +239,10 @@ main{padding:44px 0 130px}
 .pbox{background:#fff;border-radius:10px;width:min(880px,100%);max-height:min(840px,calc(100vh - 40px));display:flex;flex-direction:column;overflow:hidden;animation:up .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 .phead{padding:24px 28px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 16px}
-.phead h2{font-size:34px;margin:0}.phead p{color:var(--ink-soft);grid-column:1}
-.phead .x{grid-column:2;grid-row:1/span 2;width:46px;height:46px;border:0;border-radius:6px;background:var(--mint);font-size:26px;line-height:1;cursor:pointer}
+.phead{background:var(--c);color:#fff;padding-bottom:18px;margin-bottom:14px}.phead h2{font-size:34px;margin:0;color:#fff}.phead p{grid-column:1}
+.phead .x{grid-column:2;grid-row:1/span 2;width:46px;height:46px;border:0;border-radius:6px;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
 .ptools{padding:0 28px 14px;display:flex;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line)}
+.ptabs{display:flex;gap:7px;overflow-x:auto;flex:1 1 100%;padding:3px 0;scrollbar-width:thin}.ptabs button{flex:none;border:1px solid #A9C6D6;background:#fff;border-radius:6px;padding:10px 15px;font-weight:600;cursor:pointer}.ptabs button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .ptools input{flex:1 1 220px;padding:11px 14px;border:1px solid #A9C6D6;border-radius:6px;min-width:0}
 .ptools select{padding:11px 12px;border:1px solid #A9C6D6;border-radius:6px;background:#fff}
 .pbody{overflow-y:auto;padding:20px 28px 26px;overscroll-behavior:contain;flex:1}
@@ -237,12 +252,11 @@ main{padding:44px 0 130px}
 .pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sg{display:grid;grid-template-columns:52px 1fr 30px;gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px 10px 10px;cursor:pointer;min-height:74px;transition:background .2s,border-color .2s,transform .15s}
 .sg:hover{border-color:#6FA9C9}.sg:active{transform:scale(.98)}
-.sg .ic{width:52px;height:52px;border-radius:5px;display:grid;place-items:center;background:var(--mint)}
-.sg .ic svg{width:28px;height:28px;stroke:var(--pine);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sg .ic{width:52px;height:52px}.sg .ic svg{width:28px;height:28px}
 .sg b{display:block;font-weight:600;font-size:16.5px;line-height:1.3}.sg small{font-size:14.5px;color:var(--ink-soft)}
 .sg .ck{width:28px;height:28px;border-radius:50%;border:2px solid #8FB4C7;display:grid;place-items:center}
 .sg .ck svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .25s}
-.sg.on{background:var(--mint);border-color:var(--pine)}.sg.on .ic{background:var(--gold)}.sg.on .ck{background:var(--pine);border-color:var(--pine);animation:pop .3s}.sg.on .ck svg{stroke-dashoffset:0}
+.sg.on{background:var(--t);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}.sg.else{background:#F3F6F8;border-style:dashed;border-color:#8FB4C7}.sg.on .ck{background:var(--c);border-color:var(--c);animation:pop .3s}.sg.on .ck svg{stroke-dashoffset:0}
 .pfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding:14px 28px;background:var(--pine);color:#fff}
 .pfoot b{color:#FFD27A;display:inline-block}.pfoot b.bump{animation:pop .3s}
 .pfoot .btns{display:flex;gap:10px}.pfoot .btn-ghost{background:transparent;color:#fff;border-color:#6FA9C9}
@@ -265,7 +279,7 @@ main{padding:44px 0 130px}
   .intro{padding-top:30px}.water{margin-top:84px;height:70px}.water .boat{width:104px;margin-left:-52px;bottom:55px}.intro .hills{bottom:66px}
   .step{font-size:14px;line-height:1.15}.step span{display:none!important}.step.on span{display:block!important;white-space:nowrap}
   main{padding-top:30px}.dgrid{grid-template-columns:1fr 1fr;gap:20px 12px}.dcard .t b{font-size:20px}.dcard .t span{font-size:14.5px}
-  .stop{grid-template-columns:1fr}.stop .btn{grid-row:auto;grid-column:1;margin-top:6px}
+  .dayr{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}.leg2>header{padding:13px 16px}.dno{display:flex;gap:12px;align-items:baseline}.ptop .btn{flex:1 1 auto}
   .rrow .nm{flex:1 1 60%}
   .pop{padding:0;place-items:end stretch}.pbox{max-height:92vh;border-radius:14px 14px 0 0;width:100%}@keyframes up{from{transform:translateY(100%)}}
   .pg{grid-template-columns:1fr}.phead,.ptools,.pbody,.pfoot{padding-left:16px;padding-right:16px}.phead h2{font-size:28px}.pfoot .btns{flex:1 1 100%}.pfoot .btn{flex:1;padding:13px 10px}
@@ -349,7 +363,7 @@ const GEMINI_MODELS = ["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2
 const DEST = {}, ORDER = [], HONEYMOON = [], FAMILY = [];
 MM.D.destinations.forEach(d=>{ if(!d.places||!d.places.length) return;
   ORDER.push(d.id); if(d.honeymoon)HONEYMOON.push(d.id); if(d.family)FAMILY.push(d.id);
-  DEST[d.id]={name:d.name,tag:d.tag,img:d.img,region:d.region,top:d.topPick,tourBase:d.tourBase,toursLabel:d.toursLabel,places:d.places.map(p=>[p.id,p.name,p.desc]),sights:(d.sights||[]).map(s=>[s.place,s.name,s.type,s.top?"":"o"])};
+  DEST[d.id]={name:d.name,tag:d.tag,img:d.img,region:d.region,top:d.topPick,tourBase:d.tourBase,roam:!!d.roam,roamNot:d.roamNot||[],toursLabel:d.toursLabel,places:d.places.map(p=>[p.id,p.name,p.desc]),sights:(d.sights||[]).map(s=>[s.place,s.name,s.type,s.top?"":"o"])};
 });
 const price = k => { const n=MM.fromPrice(k); return n==null?"Price on request":"From "+MM.rupee(n)+"*"; };
 
@@ -703,8 +717,8 @@ const hotelsAt = (pid,t) => ((HOTELS[S.dest]||{})[pid]||{})[t]||[];
 const hotelOf = pid => S.hotels[pid] || (S.hotels[pid]={t:S.d.hotel,n:""});
 
 /* ================= STATE ================= */
-const S = {step:0, dest:null, route:[], picks:new Set(), hotels:{}, d:{adults:2,children:0,ages:[],date:"",hotel:"4",hotelNotes:"",flights:true,visa:false,name:"",phone:"",notes:"",sightNotes:""},hm:false,fam:false};
-const STEPS = ["Destination","Route & nights","Sightseeing","Hotels","Your details"];
+const S = {step:0, dest:null, route:[], picks:new Set(), dayOf:{}, hotels:{}, d:{adults:2,children:0,ages:[],date:"",hotel:"4",hotelNotes:"",flights:true,visa:false,name:"",phone:"",notes:"",sightNotes:""},hm:false,fam:false};
+const STEPS = ["Destination","Route & nights","Day plan","Hotels","Your details"];
 const $ = id => document.getElementById(id);
 const place = (dst,id) => DEST[dst].places.find(p=>p[0]===id);
 const sightId = (s,i) => s[0]+"|"+s[1];
@@ -717,6 +731,7 @@ function go(n){
 
 /* ================= RENDER ================= */
 function render(){
+  tidyPlan();
   $("steps").innerHTML = STEPS.map((t,i)=>i<S.step?`<button type="button" class="step done" data-go="${i}"><i></i><span>${t}</span></button>`:`<div class="step ${i===S.step?"on":""}"${i===S.step?' aria-current="step"':""}><i></i><span>${t}</span></div>`).join("");
   $("steps").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
   $("boat").style.setProperty("--at",10+S.step*20);
@@ -746,7 +761,7 @@ function vRoute(){
   const cards = D.places.map(pl=>{const on=S.route.some(r=>r.id===pl[0]);
     return `<button type="button" class="pcard ${on?"sel":""}" data-place="${pl[0]}" aria-pressed="${on}"><span class="add">${on?"Added":"+ Add"}</span><b>${esc(pl[1])}</b><span>${esc(pl[2])}</span></button>`}).join("");
   const rows = S.route.map((r,i)=>`
-   <div class="rrow"><div class="n">${i+1}</div><div class="nm">${place(S.dest,r.id)[1]}</div>
+   <div class="rrow" style="${colOf(r.id)}"><div class="n">${i+1}</div><div class="nm">${place(S.dest,r.id)[1]}</div>
     <div class="ctrl" aria-label="Nights in ${place(S.dest,r.id)[1]}"><button data-n="-1" data-i="${i}" ${r.n<=1?"disabled":""} aria-label="Fewer nights">−</button><span class="val">${r.n} night${r.n>1?"s":""}</span><button data-n="1" data-i="${i}" ${r.n>=15?"disabled":""} aria-label="More nights">+</button></div>
     <div class="ctrl"><button data-mv="-1" data-i="${i}" ${i===0?"disabled":""} aria-label="Move up">↑</button><button data-mv="1" data-i="${i}" ${i===S.route.length-1?"disabled":""} aria-label="Move down">↓</button><button class="rm" data-rm="${i}">Remove</button></div></div>`).join("");
   return `<h2>Plan your ${D.name} route</h2><p class="sub">Tap the places you want to stay in, then set the nights for each. Use the arrows to change the order of your route.</p>
@@ -781,48 +796,84 @@ const ICONS = {
  Wellness:'<path d="M12 20c-5 0-8-3-9-7 3 0 5 1 6 2 0-3 1-6 3-9 2 3 3 6 3 9 1-1 3-2 6-2-1 4-4 7-9 7z"/>',
  Tour:'<path d="M3 16V7h12l4 4.500V16zM3 11h16M9 7v4"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="15.500" cy="17.500" r="1.800"/>'};
 const icon = t => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t]||ICONS.Tour}</svg>`;
-const pickedIn = g => g.items.filter(s=>S.picks.has(sightId(s)));
+
+/* ---------- the day plan ----------
+   Every stop has its own colour. A pick remembers its day as "place:number", so changing the route order keeps it in place. */
+const COLS=[["#0B5C86","#E2F0F8"],["#9A5200","#FDEFD9"],["#1D6B4F","#E0F2E9"],["#8A2B5B","#FAE6EF"],["#4A4299","#EAE8F9"],["#A8322A","#FBE7E4"]];
+const colOf = id => { const i=S.route.findIndex(r=>r.id===id), c=COLS[Math.max(0,i)%COLS.length]; return `--c:${c[0]};--t:${c[1]}`; };
+const isFull = s => s[2]==="Full day";
+const toursFrom = id => { const D=DEST[S.dest]; return D.sights.some(s=>s[0]==="*") && (!D.tourBase||D.tourBase.includes(id)); };
+function daysOf(){ let n=0; return S.route.flatMap(r=>Array.from({length:r.n},(_,k)=>({no:++n,key:r.id+":"+k,stop:r.id,name:place(S.dest,r.id)[1]}))); }
+/* what can be done on a day: the place itself, day tours, and (where distances are short) every other place too */
+const reach = (d,p) => { const D=DEST[S.dest]; return p===d.stop || (p==="*" ? toursFrom(d.stop) : D.roam && !D.roamNot.includes(p) && !D.roamNot.includes(d.stop) && (!D.tourBase||D.tourBase.includes(d.stop))); };
+const itemsFor = d => DEST[S.dest].sights.filter(s=>reach(d,s[0]));
+const pickedOn = key => DEST[S.dest].sights.filter(s=>S.picks.has(sightId(s))&&S.dayOf[sightId(s)]===key);
+const dateOf = d => S.d.date ? new Date(addDays(S.d.date,d.no-1)+"T12:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}) : "";
+/* when nights or stops change, move picks to a day that still exists */
+function tidyPlan(){
+  if(!S.dest) return; const days=daysOf(), ok=new Set(days.map(d=>d.key));
+  [...S.picks].forEach(id=>{ if(ok.has(S.dayOf[id])) return; const was=(S.dayOf[id]||"").split(":")[0], same=days.filter(d=>d.stop===was);
+    if(same.length) S.dayOf[id]=same[same.length-1].key; else { S.picks.delete(id); delete S.dayOf[id]; } });
+  Object.keys(S.dayOf).forEach(id=>{ if(!S.picks.has(id)) delete S.dayOf[id]; });
+}
+const put = (id,key) => { S.picks.add(id); S.dayOf[id]=key; };
+/* one famous day tour for each empty day; otherwise two famous places, close by first */
+function fillDays(){ daysOf().forEach(d=>{ if(pickedOn(d.key).length) return; const free=itemsFor(d).filter(s=>!S.picks.has(sightId(s))).sort((a,b)=>isO(a)-isO(b)), tour=free.find(s=>s[0]==="*"&&!isO(s)), own=free.filter(s=>s[0]===d.stop), far=free.filter(s=>s[0]!==d.stop&&s[0]!=="*"&&!isO(s));
+  (tour?(isFull(tour)?[tour]:[tour,...own.slice(0,1)]):[...own,...far].slice(0,2)).forEach(s=>put(sightId(s),d.key)); }); }
+/* two ideas for an empty day, different on each day */
+function ideasFor(d,days){ const n=days.filter(x=>x.no<d.no&&!pickedOn(x.key).length&&toursFrom(x.stop)).length, k=days.filter(x=>x.no<d.no&&x.stop===d.stop&&!pickedOn(x.key).length).length;
+  const free=itemsFor(d).filter(s=>!S.picks.has(sightId(s))), tour=free.filter(s=>s[0]==="*"&&!isO(s))[n], own=free.filter(s=>s[0]===d.stop).sort((a,b)=>isO(a)-isO(b)); return tour?[tour,own[k]].filter(Boolean):own.slice(2*k,2*k+2); }
+const noteFor = l => l.some(isFull)&&l.length>1 ? "The tour takes the whole day, so you may want to move the others to another day." : l.length>4 ? "This is a busy day. Our team can help you spread it out." : "";
 
 function vSights(){
-  const rows = groupsFor().map(g=>{
-    const on=pickedIn(g), top=g.items.filter(s=>!isO(s)).slice(0,3).map(s=>esc(s[1]));
-    return `<div class="stop"><h3>${esc(g.label)}<small>${g.sub}</small></h3>
-      <p class="say">${on.length?`${on.length} picked, ${g.items.length} available`:g.items.length?`Famous for: ${top.join(", ")}`:"Tell us below what you would like to see here."}</p>
-      ${g.items.length?`<button class="btn ${on.length?"btn-ghost":"btn-wa"}" data-open="${esc(g.id)}">${on.length?"Change":"Choose sightseeing"}</button>`:""}
-      ${on.length?`<div class="picked">${on.map(s=>`<span class="tagp">${esc(s[1])}<button type="button" data-drop="${esc(sightId(s))}" aria-label="Remove ${esc(s[1])}">×</button></span>`).join("")}</div>`:""}</div>`; }).join("");
-  return `<h2>What would you like to see?</h2><p class="sub">Open each stop to choose. The most famous places come first.</p>${rows}
-  <div class="field full xreq"><label for="f-req">Want something that is not listed?</label><textarea id="f-req" data-sn placeholder="Example: sunrise trek, kid-friendly activities only">${esc(S.d.sightNotes)}</textarea></div>
+  const days=daysOf();
+  const blocks=S.route.map(r=>{ const mine=days.filter(d=>d.stop===r.id), a=mine[0].no, z=mine[mine.length-1].no;
+    return `<section class="leg2" style="${colOf(r.id)}"><header><h3>${esc(place(S.dest,r.id)[1])}</h3><span>${a===z?`Day ${a}`:`Day ${a} to ${z}`}, ${r.n} night${r.n>1?"s":""}</span></header>
+    ${mine.map(d=>{ const on=pickedOn(d.key), note=noteFor(on), tips=on.length?[]:ideasFor(d,days);
+      return `<div class="dayr"><div class="dno"><b>Day ${d.no}</b>${dateOf(d)?`<small>${dateOf(d)}</small>`:""}</div>
+      <div class="dwhat">${on.length?`<ul>${on.map(s=>`<li><span class="ic t-${esc(s[2].split(" ")[0])}">${icon(s[2])}</span><span><b>${esc(s[1])}</b><small>${esc(s[2])}</small></span><button type="button" data-drop="${esc(sightId(s))}" aria-label="Remove ${esc(s[1])}">×</button></li>`).join("")}</ul>${note?`<p class="busy">${note}</p>`:""}`
+        :tips.length?`<p>Nothing planned yet. Popular choices:</p><div class="tips">${tips.map(s=>`<button type="button" data-quick="${esc(sightId(s))}" data-day="${esc(d.key)}">+ ${esc(s[1])}</button>`).join("")}</div>`:`<p>Free day. Add something, or keep it relaxed.</p>`}</div>
+      ${itemsFor(d).length?`<button type="button" class="btn dadd" data-open="${esc(d.key)}">${on.length?"Add or change":"Choose sightseeing"}</button>`:""}</div>`; }).join("")}</section>`; }).join("");
+  const empty=days.some(d=>!pickedOn(d.key).length);
+  return `<h2>Plan your days</h2><p class="sub">Each place has its own colour. Choose what you would like to see on each day.${DEST[S.dest].roam?" You can visit other areas from wherever you stay.":""}</p>
+  <div class="ptop">${empty?`<button type="button" class="btn btn-berry" data-fill>Fill empty days with top picks</button>`:""}${S.picks.size?`<button type="button" class="btn btn-ghost" data-clear>Clear all</button>`:""}</div>
+  ${blocks}
+  <div class="bye"><b>Day ${days.length+1}</b><span>Check out and travel home</span></div>
+  <div class="field full xreq"><label for="f-req">Want something that is not listed?</label><textarea id="f-req" data-sn placeholder="Example: sunrise trek on day 3, kid-friendly activities only">${esc(S.d.sightNotes)}</textarea></div>
   <div class="nextbar"><button class="btn btn-ghost" data-back>Back</button><button class="btn btn-berry" data-next>${S.picks.size?"Next: choose hotels":"Skip to hotels"}</button></div>`;
 }
 
-let popLast=null;
-function openPop(id){
-  const gs=groupsFor().filter(g=>g.items.length), at=gs.findIndex(g=>g.id===id), g=gs[at]; if(!g) return closePop();
-  const next=gs[at+1], types=[...new Set(g.items.map(s=>s[2]))];
-  let m=$("pop"); const fresh=!m;
-  if(fresh){ popLast=id; m=document.createElement("div"); m.id="pop"; m.className="pop"; document.body.appendChild(m); document.body.style.overflow="hidden"; }
-  popLast=id;
-  const cardOf = s => { const k=sightId(s), on=S.picks.has(k); return `<button type="button" class="sg ${on?"on":""}" data-s="${esc(k)}" data-type="${esc(s[2])}" data-q="${esc((s[1]+" "+s[2]).toLowerCase())}" aria-pressed="${on}"><span class="ic">${icon(s[2])}</span><span><b>${esc(s[1])}</b><small>${esc(s[2])}</small></span><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></button>`; };
-  const top=g.items.filter(s=>!isO(s)), more=g.items.filter(isO);
+let popLast=null, popTab="top";
+function openPop(key){
+  const D=DEST[S.dest], days=daysOf(), at=days.findIndex(d=>d.key===key), d=days[at]; if(!d) return closePop();
+  const next=days.slice(at+1).find(x=>itemsFor(x).length), items=itemsFor(d);
+  const by=(p,l=items)=>l.filter(s=>s[0]===p).sort((a,b)=>isO(a)-isO(b)), tours=by("*");
+  const tabs=[["top","Top picks"],...[d.stop,...D.places.map(p=>p[0]).filter(p=>p!==d.stop)].filter(p=>by(p).length).map(p=>[p,place(S.dest,p)[1]]),...(tours.length?[["*","All day tours"]]:[])];
+  popTab="top";
+  let m=$("pop"); if(!m){ m=document.createElement("div"); m.id="pop"; m.className="pop"; document.body.appendChild(m); document.body.style.overflow="hidden"; }
+  popLast=key; m.style.cssText=colOf(d.stop);
+  const where=s=>s[0]==="*"||s[0]===d.stop?s[2]:s[2]+" in "+place(S.dest,s[0])[1];
+  const cardOf = s => `<button type="button" class="sg" data-s="${esc(sightId(s))}" data-type="${esc(where(s))}"><span class="ic t-${esc(s[2].split(" ")[0])}">${icon(s[2])}</span><span><b>${esc(s[1])}</b><small></small></span><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></button>`;
+  const part=(t,l)=>l.length?`<div class="phd"><h3>${t}</h3></div><div class="pg">${l.map(cardOf).join("")}</div>`:"";
   m.innerHTML=`<div class="pbox" role="dialog" aria-modal="true" aria-labelledby="popT">
-    <div class="phead"><h2 id="popT">${esc(g.label)}</h2><p>${g.id==="*"?"Day trips that join several places. Our team confirms timings and pick-up.":"Tap everything you would like to see."}</p><button type="button" class="x" data-close aria-label="Close">×</button></div>
-    ${g.items.length>8?`<div class="ptools"><input type="search" placeholder="Search in ${esc(g.label)}" aria-label="Search sightseeing"><select aria-label="Type of place"><option value="">All types</option>${types.map(t=>`<option>${esc(t)}</option>`).join("")}</select></div>`:""}
-    <div class="pbody">
-      ${top.length?`<div class="phd"><h3>Top picks</h3><button type="button" data-alltop></button></div><div class="pg">${top.map(cardOf).join("")}</div>`:""}
-      ${more.length?`<div class="phd"><h3>More places</h3></div><div class="pg">${more.map(cardOf).join("")}</div>`:""}
-      <p class="none" hidden>Nothing matches. Try another word, or write it in the box on the page.</p></div>
-    <div class="pfoot"><span aria-live="polite"><b></b> <span class="w"></span></span><div class="btns">${next?`<button type="button" class="btn btn-ghost" data-close>Done</button><button type="button" class="btn btn-berry" data-nextstop="${esc(next.id)}">Next: ${esc(next.label)}</button>`:`<button type="button" class="btn btn-berry" data-close>Done</button>`}</div></div></div>`;
-  const upd=()=>{ const n=pickedIn(g).length, b=m.querySelector(".pfoot b"); if(b.textContent!==String(n)){b.textContent=n;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");} m.querySelector(".pfoot .w").textContent="picked in "+g.label;
-    const a=m.querySelector("[data-alltop]"); if(a)a.textContent=top.every(s=>S.picks.has(sightId(s)))?"Clear top picks":"Add all top picks";
-    m.querySelectorAll(".sg").forEach(e=>{const on=S.picks.has(e.dataset.s);e.classList.toggle("on",on);e.setAttribute("aria-pressed",on);}); };
-  const filt=()=>{ const i=m.querySelector(".ptools input"), t=m.querySelector(".ptools select"), q=i.value.trim().toLowerCase(); let any=false;
-    m.querySelectorAll(".pg").forEach(p=>{let n=0;p.querySelectorAll(".sg").forEach(e=>{const ok=(!q||e.dataset.q.includes(q))&&(!t.value||e.dataset.type===t.value);e.hidden=!ok;if(ok)n++;});p.hidden=!n;p.previousElementSibling.hidden=!n;if(n)any=true;}); m.querySelector(".none").hidden=any; };
-  m.querySelectorAll(".ptools input,.ptools select").forEach(e=>e.addEventListener("input",filt));
+    <div class="phead"><h2 id="popT">Day ${d.no}, staying in ${esc(d.name)}</h2><p>${dateOf(d)?dateOf(d)+". ":""}Tap everything you would like to do on this day.</p><button type="button" class="x" data-close aria-label="Close">×</button></div>
+    <div class="ptools"><div class="ptabs" role="group" aria-label="Choose an area">${tabs.map(([k,t])=>`<button type="button" data-tab="${esc(k)}">${esc(t)}</button>`).join("")}</div>${items.length>8?`<input type="search" placeholder="Search all, for example beach or temple" aria-label="Search sightseeing">`:""}</div>
+    <div class="pbody"></div>
+    <div class="pfoot"><span aria-live="polite"><b></b> <span class="w"></span></span><div class="btns">${next?`<button type="button" class="btn btn-ghost" data-close>Done</button><button type="button" class="btn btn-berry" data-nextday="${esc(next.key)}">Next: Day ${next.no}</button>`:`<button type="button" class="btn btn-berry" data-close>Done</button>`}</div></div></div>`;
+  const dayNo=k=>(days.find(x=>x.key===k)||{}).no, body=m.querySelector(".pbody"), q=m.querySelector("input");
+  const list=()=>{ const t=q?q.value.trim().toLowerCase():"", names=s=>(s[1]+" "+where(s)).toLowerCase();
+    body.innerHTML = t ? part("Results",items.filter(s=>names(s).includes(t)))||`<p class="none">Nothing matches. Try another word, or write it in the box on the page.</p>`
+      : popTab==="top" ? part("Top picks in "+esc(D.name),tours.filter(s=>!isO(s)))+part("Top picks in "+esc(d.name),by(d.stop).filter(s=>!isO(s)))
+      : part(popTab==="*"?"All day tours":esc(place(S.dest,popTab)[1]),by(popTab));
+    m.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",!t&&b.dataset.tab===popTab)); upd(); };
+  const upd=()=>{ const l=pickedOn(key), b=m.querySelector(".pfoot b"); if(b.textContent!==String(l.length)){b.textContent=l.length;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");} m.querySelector(".pfoot .w").textContent="on Day "+d.no+(noteFor(l)?". "+noteFor(l):"");
+    m.querySelectorAll(".sg").forEach(e=>{ const id=e.dataset.s, has=S.picks.has(id), on=has&&S.dayOf[id]===key; e.classList.toggle("on",on); e.classList.toggle("else",has&&!on); e.setAttribute("aria-pressed",on); e.querySelector("small").textContent=has&&!on?`On Day ${dayNo(S.dayOf[id])}. Tap to move here`:e.dataset.type; }); };
+  if(q) q.addEventListener("input",list);
   m.onclick=e=>{ if(e.target===m||e.target.closest("[data-close]")) return closePop();
-    const n=e.target.closest("[data-nextstop]"); if(n) return openPop(n.dataset.nextstop);
-    if(e.target.closest("[data-alltop]")){ const all=top.every(s=>S.picks.has(sightId(s))); top.forEach(s=>all?S.picks.delete(sightId(s)):S.picks.add(sightId(s))); return upd(); }
-    const b=e.target.closest(".sg"); if(b){ togglePick(b.dataset.s); upd(); } };
-  upd(); m.querySelector(".x").focus({preventScroll:true});
+    const n=e.target.closest("[data-nextday]"); if(n) return openPop(n.dataset.nextday);
+    const t=e.target.closest("[data-tab]"); if(t){ popTab=t.dataset.tab; if(q)q.value=""; list(); body.scrollTop=0; return; }
+    const b=e.target.closest(".sg"); if(!b) return; const id=b.dataset.s; if(S.picks.has(id)&&S.dayOf[id]===key){S.picks.delete(id);delete S.dayOf[id];}else put(id,key); upd(); };
+  list(); m.querySelector(".x").focus({preventScroll:true});
 }
 function closePop(){ const m=$("pop"); if(!m) return; m.remove(); document.body.style.overflow=""; render(); const b=document.querySelector(`[data-open="${CSS.escape(popLast)}"]`); if(b)b.focus({preventScroll:true}); }
 document.addEventListener("keydown",e=>{ const m=$("pop"); if(!m) return; if(e.key==="Escape") return closePop();
@@ -837,7 +888,7 @@ function vHotels(){
     const team = `<button class="hcard team ${h.n?"":"sel"}" data-hp="${r.id}" data-hn="" aria-pressed="${!h.n}"><span class="rd">${h.n?"":"✓"}</span><b>Best available ${h.t} star</b><em>Our team picks a good ${h.t} star hotel in ${esc(pl[1])} for your dates.</em></button>`;
     const cards = list.map(([n,note])=>{const on=h.n===n;
       return `<button class="hcard ${on?"sel":""}" data-hp="${r.id}" data-hn="${esc(n)}" aria-pressed="${on}"><span class="rd">${on?"✓":""}</span><span class="st">${"★".repeat(+h.t)}</span><b>${esc(n)}</b><em>${esc(note)}</em></button>`;}).join("");
-    return `<div class="hgroup"><h3>${esc(pl[1])} <small>${r.n} night${r.n>1?"s":""}</small></h3>
+    return `<div class="hgroup" style="${colOf(r.id)}"><h3>${esc(pl[1])} <small>${r.n} night${r.n>1?"s":""}</small></h3>
      <div class="htabs" role="group" aria-label="Hotel category in ${esc(pl[1])}">${tabs}</div>
      ${list.length?"":`<p class="hnone">We don't list ${h.t} star hotels here yet. Our team will suggest the best option, or try another category.</p>`}
      <div class="hgrid">${team}${cards}</div></div>`;
@@ -883,12 +934,9 @@ function bindAges(){
 function side(){
   const D = S.dest?DEST[S.dest]:null;
   $("sideSub").textContent = D ? D.name : "Nothing selected yet.";
-  $("sideList").innerHTML = S.route.map(r=>{
-    const c=[...S.picks].filter(x=>x.startsWith(r.id+"|")).length;
-    const h=S.hotels[r.id];
-    return `<li><b>${place(S.dest,r.id)[1]}</b><span>${r.n} night${r.n>1?"s":""} · ${c} sightseeing</span>${h?`<span class="ht">🏨 ${h.n?esc(h.n):"Best available"} · ${h.t}★</span>`:""}</li>`}).join("");
-  if(S.dest && hasTours()){const tc=[...S.picks].filter(x=>x.startsWith("*|")).length;
-    $("sideList").innerHTML += `<li><b>${DEST[S.dest].toursLabel||"Tours and activities"}</b><span>${tc} selected</span></li>`;}
+  const all=S.dest?daysOf():[];
+  $("sideList").innerHTML = S.route.map(r=>{ const mine=all.filter(d=>d.stop===r.id), h=S.hotels[r.id];
+    return `<li style="${colOf(r.id)}"><b>${esc(place(S.dest,r.id)[1])}</b><span>${r.n} night${r.n>1?"s":""}</span>${mine.map(d=>{const n=pickedOn(d.key).length;return n?`<span>Day ${d.no}: ${n} to see</span>`:"";}).join("")}${h?`<span class="ht">${h.n?esc(h.n):"Best available"}, ${h.t}★</span>`:""}</li>`; }).join("");
   $("sideNights").textContent = nights();
   $("sideSights").textContent = S.picks.size;
 }
@@ -899,12 +947,9 @@ function summary(){ return baseSummary() + (cpnOpen() ? cpnText(cpnPax()) : srcT
 function baseSummary(){
   const D = DEST[S.dest], d = S.d;
   const route = S.route.map(r=>`${place(S.dest,r.id)[1]} ${r.n}N`).join(" → ");
-  const sights = groupsFor().map(g=>{
-    const l = g.items.filter(s=>S.picks.has(sightId(s))).map(s=>s[1]);
-    return l.length ? `${g.label}: ${l.join("; ")}` : "";
-  }).filter(Boolean).join("\n") || "None selected";
+  const sights = daysOf().map(x=>{ const l=pickedOn(x.key); return `*Day ${x.no}, ${x.name}:* ${l.length?l.map(s=>s[1]).join("; "):"Free day"}`; }).join("\n");
   const hotels = S.route.map(r=>{const h=hotelOf(r.id);return `${place(S.dest,r.id)[1]} (${r.n}N): ${h.n?h.n+" or similar":"best available"}, ${h.t} star`;}).join("\n");
-  return `📍 *Destination:* ${D.name} (${nights()} nights)\n\n🗺️ *Route:* ${route}\n\n🎯 *Sightseeing:*\n${sights}${d.sightNotes.trim()?"\n\n📝 *Requirement:* "+d.sightNotes.trim():""}\n\n🏨 *Hotels:*\n${hotels}${d.hotelNotes.trim()?"\n\n📝 *Hotel preference:* "+d.hotelNotes.trim():""}\n\n👥 *Travellers:* ${d.adults} adult${d.adults>1?"s":""}, ${d.children} child${d.children==1?"":"ren"}${d.children?" (ages: "+d.ages.map((a,i)=>a===""?"not given":(+a===0?"under 1":a)).join(", ")+")":""}\n\n📅 *Travel date:* ${d.date?dmy(d.date)+" for "+nights()+" night"+(nights()==1?"":"s")+" (return "+dmy(addDays(d.date,nights()))+")":"Flexible, "+nights()+" night"+(nights()==1?"":"s")}`;
+  return `📍 *Destination:* ${D.name} (${nights()} nights)\n\n🗺️ *Route:* ${route}\n\n🎯 *Day plan:*\n${sights}${d.sightNotes.trim()?"\n\n📝 *Requirement:* "+d.sightNotes.trim():""}\n\n🏨 *Hotels:*\n${hotels}${d.hotelNotes.trim()?"\n\n📝 *Hotel preference:* "+d.hotelNotes.trim():""}\n\n👥 *Travellers:* ${d.adults} adult${d.adults>1?"s":""}, ${d.children} child${d.children==1?"":"ren"}${d.children?" (ages: "+d.ages.map((a,i)=>a===""?"not given":(+a===0?"under 1":a)).join(", ")+")":""}\n\n📅 *Travel date:* ${d.date?dmy(d.date)+" for "+nights()+" night"+(nights()==1?"":"s")+" (return "+dmy(addDays(d.date,nights()))+")":"Flexible, "+nights()+" night"+(nights()==1?"":"s")}`;
 }
 function waLink(){
   const d=S.d;
@@ -931,6 +976,9 @@ function bind(){
   P.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{S.hm=b.dataset.hm==="1";S.fam=b.dataset.hm==="2";render();});
   P.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openPop(b.dataset.open));
   P.querySelectorAll("[data-drop]").forEach(b=>b.onclick=()=>{S.picks.delete(b.dataset.drop);render();});
+  P.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>{put(b.dataset.quick,b.dataset.day);render();});
+  P.querySelectorAll("[data-fill]").forEach(b=>b.onclick=()=>{fillDays();render();});
+  P.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{S.picks=new Set();render();});
   P.querySelectorAll("[data-ht]").forEach(b=>b.onclick=()=>{const h=hotelOf(b.dataset.hp);if(h.t!==b.dataset.ht){h.t=b.dataset.ht;h.n="";}render();});
   P.querySelectorAll("[data-hn]").forEach(b=>b.onclick=()=>{hotelOf(b.dataset.hp).n=b.dataset.hn;render();});
   P.querySelectorAll("[data-hall]").forEach(b=>b.onclick=()=>{S.d.hotel=b.dataset.hall;S.route.forEach(r=>{S.hotels[r.id]={t:S.d.hotel,n:""};});render();});
@@ -950,8 +998,6 @@ function bind(){
 }
 function removeAt(i){
   const id=S.route[i].id; S.route.splice(i,1); delete S.hotels[id];
-  [...S.picks].forEach(x=>{if(x.startsWith(id+"|"))S.picks.delete(x);});
-  if(!hasTours()) [...S.picks].forEach(x=>{if(x.startsWith("*|"))S.picks.delete(x);});
 }
 
 /* ================= AI ASSISTANT (Google Gemini) ================= */

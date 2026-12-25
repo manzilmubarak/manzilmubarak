@@ -221,9 +221,9 @@ function editOffer(i){
 function editDest(X){
   const isNew=!X,d=X||{name:"",tag:"",region:"International",img:"",places:[],sights:[]};
   openDlg(isNew?"Add a destination":"Edit "+d.name,fld("d-n","Name",d.name,{attr:"required"})+sel("d-r","Where",[["International","International"],["Domestic","India"]],d.region)+fld("d-t","Short line under the name",d.tag,{full:1})+photoField(d.img)
-   +`<div class="f full ck">${chk("d-p","Top pick",d.topPick)}${chk("d-h","Honeymoon",d.honeymoon)}${chk("d-f","Family",d.family)}</div>`+(isNew?fld("d-s","First stop",``,{full:1,attr:'required placeholder="Example: Srinagar"',hint:"The first town or area visitors can stay in. You can add more after saving."}):""),
+   +`<div class="f full ck">${chk("d-p","Top pick",d.topPick)}${chk("d-h","Honeymoon",d.honeymoon)}${chk("d-f","Family",d.family)}${chk("d-m","From any stop, visitors can also pick places near the other stops",d.roam)}</div>`+(isNew?fld("d-s","First stop",``,{full:1,attr:'required placeholder="Example: Srinagar"',hint:"The first town or area visitors can stay in. You can add more after saving."}):""),
    ()=>{const n=v("d-n");if(!n)return false; const o=X||{id:freeId(n,D.destinations),places:[],sights:[]}; if(isNew){const s=v("d-s");if(!s)return false;o.places.push({id:slug(s),name:s,desc:""});}
-     Object.assign(o,{name:n,tag:v("d-t"),region:v("d-r"),topPick:on("d-p"),honeymoon:on("d-h"),family:on("d-f")});o.img=take(n)||d.img||"images/mountains.svg";if(isNew){D.destinations.unshift(o);dest=o.id;}});
+     Object.assign(o,{name:n,tag:v("d-t"),region:v("d-r"),topPick:on("d-p"),honeymoon:on("d-h"),family:on("d-f"),roam:on("d-m")});o.img=take(n)||d.img||"images/mountains.svg";if(isNew){D.destinations.unshift(o);dest=o.id;}});
   const take=photoPicker();
 }
 function editStop(X,p){ openDlg(p?"Edit "+p.name:"Add a stop in "+X.name,fld("s-n","Name of the town or area",p?p.name:"",{full:1,attr:"required"})+fld("s-d","Short description",p?p.desc:"",{full:1}),()=>{const n=v("s-n");if(!n)return false;if(p){p.name=n;p.desc=v("s-d");}else X.places.push({id:freeId(n,X.places),name:n,desc:v("s-d")});}); }

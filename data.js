@@ -1602,6 +1602,48 @@ window.MM_DATA = {
    ],
    "sights": [
     {
+     "place": "*",
+     "name": "Watersports (banana boat, jet ski, parasailing) and Uluwatu Temple with Kecak dance",
+     "type": "Full day",
+     "top": true
+    },
+    {
+     "place": "*",
+     "name": "3 temple tour: Tanah Lot, Taman Ayun and Ulun Danu Beratan",
+     "type": "Full day",
+     "top": true
+    },
+    {
+     "place": "*",
+     "name": "Full day Kintamani with Bali Swing: Mount Batur view, coffee plantation, Tegenungan Falls and Ubud Art Market (no lunch)",
+     "type": "Full day",
+     "top": true
+    },
+    {
+     "place": "*",
+     "name": "Nusa Penida day trip: Kelingking, Broken Beach, Angel's Billabong, 3 point snorkelling, local lunch and 2-way ferry",
+     "type": "Full day",
+     "top": true
+    },
+    {
+     "place": "*",
+     "name": "ATV ride, 90 minutes self-drive single (helmet, boots, snacks and insurance)",
+     "type": "Half day",
+     "top": true
+    },
+    {
+     "place": "*",
+     "name": "Sacred Monkey Forest, Goa Gajah, Aloha Ubud Swing and Tegalalang (no lunch)",
+     "type": "Full day",
+     "top": true
+    },
+    {
+     "place": "*",
+     "name": "Ubud city tour: Bali Jungle Swing with lunch, Tibumana Falls, Tegalalang, Ubud Palace and Art Market",
+     "type": "Full day",
+     "top": true
+    },
+    {
      "place": "kuta",
      "name": "Kuta Beach sunset",
      "type": "Beach",
@@ -1903,8 +1945,8 @@ window.MM_DATA = {
     },
     {
      "place": "nusa",
-     "name": "Nusa Penida West tour: Kelingking, Broken Beach, Angel's Billabong, 3 point snorkelling, local lunch and 2-way ferry",
-     "type": "Full day",
+     "name": "Kelingking, Broken Beach and Angel's Billabong",
+     "type": "Nature",
      "top": true
     },
     {
@@ -1929,13 +1971,13 @@ window.MM_DATA = {
      "place": "*",
      "name": "Lempuyang Temple (Gates of Heaven, 1,700 steps) and Tirta Gangga",
      "type": "Full day",
-     "top": true
+     "top": false
     },
     {
      "place": "*",
      "name": "Tanah Lot Temple, Alas Kedaton Monkey Forest and Taman Ayun Temple",
      "type": "Full day",
-     "top": true
+     "top": false
     },
     {
      "place": "*",
@@ -1951,32 +1993,8 @@ window.MM_DATA = {
     },
     {
      "place": "*",
-     "name": "Ubud city tour: Bali Jungle Swing with lunch, Tibumana Falls, Tegalalang, Ubud Palace and Art Market",
-     "type": "Full day",
-     "top": false
-    },
-    {
-     "place": "*",
-     "name": "Kintamani tour: Mount Batur view, coffee plantation, Tegenungan Falls, Jungle Swing and Ubud Art Market (no lunch)",
-     "type": "Full day",
-     "top": true
-    },
-    {
-     "place": "*",
-     "name": "Watersports (banana boat, jet ski, parasailing) and Uluwatu Temple with Kecak dance",
-     "type": "Full day",
-     "top": false
-    },
-    {
-     "place": "*",
      "name": "Garuda Wisnu Kencana Park, Uluwatu Temple and Melasti Beach with Kecak dance",
      "type": "Full day",
-     "top": true
-    },
-    {
-     "place": "*",
-     "name": "ATV Kuber, 90 minutes self-drive single (helmet, boots, snacks and insurance)",
-     "type": "Half day",
      "top": false
     },
     {
@@ -2017,12 +2035,6 @@ window.MM_DATA = {
     },
     {
      "place": "*",
-     "name": "Sacred Monkey Forest, Goa Gajah, Aloha Ubud Swing and Tegalalang (no lunch)",
-     "type": "Full day",
-     "top": false
-    },
-    {
-     "place": "*",
      "name": "Ubud Instagram tour: Tegalalang, Jungle Swing with lunch, Cantik Coffee Plantation and Gunung Kawi",
      "type": "Full day",
      "top": false
@@ -2048,12 +2060,6 @@ window.MM_DATA = {
     {
      "place": "*",
      "name": "Lempuyang Temple, Tirta Gangga and Lahangan Sweet (IDR 20K payable on the spot)",
-     "type": "Full day",
-     "top": false
-    },
-    {
-     "place": "*",
-     "name": "3 temple tour: Tanah Lot, Taman Ayun and Ulun Danu Beratan",
      "type": "Full day",
      "top": false
     },
@@ -2213,6 +2219,10 @@ window.MM_DATA = {
      "type": "Transport",
      "top": false
     }
+   ],
+   "roam": true,
+   "roamNot": [
+    "gili"
    ],
    "tourBase": [
     "kuta",
@@ -2855,7 +2865,8 @@ window.MM_DATA = {
      "type": "Culture",
      "top": false
     }
-   ]
+   ],
+   "roam": true
   },
   {
    "id": "thailand",
@@ -3505,7 +3516,8 @@ window.MM_DATA = {
      "type": "Family",
      "top": false
     }
-   ]
+   ],
+   "roam": true
   },
   {
    "id": "maldives",
@@ -3868,7 +3880,8 @@ window.MM_DATA = {
      "type": "Nature",
      "top": false
     }
-   ]
+   ],
+   "roam": true
   },
   {
    "id": "andaman",
@@ -4564,7 +4577,8 @@ window.MM_DATA = {
      "type": "Family",
      "top": false
     }
-   ]
+   ],
+   "roam": true
   },
   {
    "id": "sgmy",
@@ -5395,7 +5409,8 @@ window.MM_DATA = {
      "type": "Culture",
      "top": false
     }
-   ]
+   ],
+   "roam": true
   },
   {
    "id": "srilanka",
@@ -5769,7 +5784,8 @@ window.MM_DATA = {
      "type": "Family",
      "top": false
     }
-   ]
+   ],
+   "roam": true
   },
   {
    "id": "japan",

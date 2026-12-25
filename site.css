@@ -34,6 +34,7 @@ nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:
 nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:6px;font-weight:700;font-size:16px;line-height:1.2;border:1px solid transparent;cursor:pointer;text-align:center;transition:transform .15s,background .2s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.nav .btn-wa,nav.main a{white-space:nowrap}
 .btn-wa{background:var(--pine);color:#fff}.btn-wa:hover{background:#0A3E5E}
 .btn-berry{background:var(--gold);color:var(--pine);position:relative;overflow:hidden}.btn-berry:hover{background:#FFBC3F}
 .btn-berry::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:-60%;background:rgba(255,255,255,.3);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;pointer-events:none}
@@ -46,7 +47,7 @@ nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
 .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .mob-menu{display:none}
-@media(max-width:1020px){
+@media(max-width:1180px){
   nav.main{display:none}.menu-btn{display:flex}.nav .btn-wa{margin-left:auto}.nav{gap:10px}
   .mob-menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:6px 24px 14px;box-shadow:0 22px 30px -18px rgba(4,38,59,.4)}
   .mob-menu:not([hidden]){display:block;animation:rise .25s ease}
