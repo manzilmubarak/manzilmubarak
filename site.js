@@ -101,9 +101,19 @@ function snow(){
   const C=MM.coupon, esc=MM.esc, range=()=>MM.rupee(C.min)+" to "+MM.rupee(C.max);
   const cleanPhone = v => { const s=String(v||"").trim(); let d=s.replace(/\D/g,""); if(s[0]==="+"&&!d.startsWith("91")) return d.length>=8&&d.length<=15?"+"+d:""; if(d.length===12&&d.startsWith("91"))d=d.slice(2); if(d.length===11&&d[0]==="0")d=d.slice(1); return d.length===10&&/^[6-9]/.test(d)?"+91"+d:""; };
   const plusMonth = () => { const t=new Date(); t.setMonth(t.getMonth()+1); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); };
+  /* the prize wheel: one slice for each amount, in steps of 100 */
+  const PRIZES=(()=>{ const l=[]; for(let a=C.min;a<=C.max;a+=100)l.push(a); const lo=l.slice(0,Math.ceil(l.length/2)), hi=l.slice(lo.length).reverse(), o=[]; while(hi.length||lo.length){ if(hi.length)o.push(hi.shift()); if(lo.length)o.push(lo.shift()); } return o; })();
+  const turnTo = amount => -PRIZES.indexOf(amount)*360/PRIZES.length;
+  function wheel(turn){
+    const n=PRIZES.length, w=360/n, at=(deg,r)=>{const t=(deg-90)*Math.PI/180;return (150+Math.cos(t)*r).toFixed(2)+" "+(150+Math.sin(t)*r).toFixed(2);}, tone=[["#F2A922","#04263B"],["#0B5C86","#FFFFFF"],["#E3F1F9","#04263B"]], pick=i=>tone[n%3?1+i%2:i%3];
+    const slices=PRIZES.map((a,i)=>`<path d="M150 150L${at(i*w-w/2,132)}A132 132 0 0 1 ${at(i*w+w/2,132)}Z" fill="${pick(i)[0]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${i*w} 150 150)" x="150" y="62" text-anchor="middle" fill="${pick(i)[1]}">${MM.rupee(a)}</text>`).join("");
+    const dots=Array.from({length:n*3},(_,i)=>{const [x,y]=at(i*360/(n*3)+w/6,140).split(" ");return `<circle cx="${x}" cy="${y}" r="3" fill="${i%2?"#FFD27A":"#fff"}"/>`;}).join("");
+    const flake=[0,60,120,180,240,300].map(d=>`<path transform="rotate(${d} 150 150)" d="M150 150V130M150 138l-5-5M150 138l5-5"/>`).join("");
+    return `<div class="wheel" aria-hidden="true"><svg viewBox="0 0 300 300"><g class="rot" style="transform:rotate(${turn||0}deg)"><circle cx="150" cy="150" r="148" fill="#073A57"/>${slices}${dots}</g><circle cx="150" cy="150" r="29" fill="#fff" stroke="#073A57" stroke-width="5"/><g fill="none" stroke="#0B6FA3" stroke-width="3" stroke-linecap="round">${flake}</g></svg><i class="pin"></i></div>`;
+  }
   MM.luckHTML = () => { if(!C.on) return ""; const l=MM.luck();
-    return l ? `<div class="cpn-l"><b class="cpn-t">You won ${MM.rupee(l.amount)} off your holiday package</b><span class="cpn-sub">It is added to all your WhatsApp messages. Valid till ${MM.niceDate(l.until)}.</span></div><div class="cpn-r"><span class="cpn-code">${esc(l.code)}</span><button type="button" class="cpn-copy" data-copycode>Copy code</button></div>`
-      : `<div class="cpn-l"><b class="cpn-t">Try your luck with ${esc(C.name)}</b><span class="cpn-sub">Win ${range()} off your holiday package. One try for each phone number.</span></div><button type="button" class="cpn-go" data-luck>Try my luck</button>`; };
+    return l ? `<div class="cpn-l"><b class="cpn-t">You won ${MM.rupee(l.amount)} off</b><span class="cpn-sub">It is added to all your WhatsApp messages. Valid till ${MM.niceDate(l.until)}, on holiday packages.</span><div class="cpn-r"><span class="cpn-code">${esc(l.code)}</span><button type="button" class="cpn-copy" data-copycode>Copy code</button></div></div>${wheel(turnTo(l.amount))}`
+      : `<div class="cpn-l"><b class="cpn-t">Spin the winter wheel</b><span class="cpn-sub">Win ${range()} off your holiday package. One spin for each phone number.</span><div class="cpn-r"><button type="button" class="cpn-go" data-luck>Spin the wheel</button></div></div><button type="button" class="wbtn idle" data-luck tabindex="-1" aria-hidden="true">${wheel(0)}</button>`; };
   MM.luckBoxes = () => { document.querySelectorAll("[data-luckbox]").forEach(b=>b.innerHTML=MM.luckHTML()); document.querySelectorAll(".topbar [data-luck]").forEach(b=>{const l=MM.luck();b.textContent=l?"Your "+C.name+": "+MM.rupee(l.amount)+" off":"Try your luck";}); };
 
   async function draw(phone){
@@ -119,45 +129,41 @@ function snow(){
   function open(){
     let d=document.getElementById("luck"); if(d) d.remove();
     d=document.createElement("dialog"); d.id="luck"; d.setAttribute("aria-labelledby","luckT"); document.body.appendChild(d);
-    const close=()=>{d.close();}; d.addEventListener("close",()=>d.remove()); d.addEventListener("click",e=>{ if(e.target===d||e.target.closest("[data-x]")) close(); });
-    const won=MM.luck(); if(won) show(won,true); else ask(); d.showModal();
+    let pending=null; /* an amount that is already drawn: kept even if the window is closed early */
+    d.addEventListener("close",()=>{ if(pending)save(pending); pending=null; d.remove(); }); d.addEventListener("click",e=>{ if(e.target===d||e.target.closest("[data-x]")) d.close(); });
+    const won=MM.luck();
+    d.innerHTML=`<button type="button" class="lx" data-x aria-label="Close">×</button><h2 id="luckT">Spin the winter wheel</h2><p class="lsub">Win ${range()} off your holiday package.</p>${wheel(won?turnTo(won.amount):0)}<div class="lbody"></div>`;
+    const body=d.querySelector(".lbody"), rot=d.querySelector(".rot"), title=d.querySelector("#luckT"), sub=d.querySelector(".lsub"), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+    let ang=0, speed=0, target=null, raf=0; const face=()=>rot.style.transform=`rotate(${ang}deg)`;
+    if(won) result(won,true); else ask(); d.showModal(); if(!won) d.querySelector("input").focus();
+
+    /* the wheel speeds up while we wait, then slows down onto the amount */
+    function start(){ if(calm)return; let last=performance.now(); d.classList.add("spin"); const go=t=>{ const dt=Math.min(40,t-last); last=t; speed=Math.min(.62,speed+dt*.0011); ang+=speed*dt; face(); raf=requestAnimationFrame(go); }; raf=requestAnimationFrame(go); }
+    function halt(){ cancelAnimationFrame(raf); speed=0; d.classList.remove("spin"); }
+    function land(amount){ return new Promise(ok=>{ cancelAnimationFrame(raf); const stop=turnTo(amount); if(calm||!PRIZES.includes(amount)){ if(PRIZES.includes(amount)){ang=stop;face();} halt(); return ok(); }
+      const from=ang, slice=360/PRIZES.length, v=Math.max(speed,.3); let to=stop+(Math.random()-.5)*slice*.5; to+=360*Math.ceil((from+1440-to)/360);
+      const T=3*(to-from)/v, t0=performance.now(); /* starts at the speed it already has, so there is no jump */
+      const go=t=>{ const k=Math.min(1,Math.max(0,(t-t0)/T)); ang=from+(to-from)*(1-Math.pow(1-k,3)); face(); if(k<1&&d.isConnected) raf=requestAnimationFrame(go); else { d.classList.remove("spin"); ok(); } }; raf=requestAnimationFrame(go); }); }
+
     function ask(){
       const known=(document.getElementById("f-phone")||document.getElementById("ph")||{}).value||"";
-      d.innerHTML=`<button type="button" class="lx" data-x aria-label="Close">×</button><h2 id="luckT">Try your luck</h2><p>Win ${range()} off your holiday package with ${esc(C.name)}.</p>
-      <form><label for="luckP">Your phone number</label><input id="luckP" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" value="${esc(known)}" aria-describedby="luckN luckE"><div class="lerr" id="luckE" role="alert"></div><button class="btn btn-berry">Get my card</button></form>
-      <p class="lnote" id="luckN">One try for each number. We save your number to check this.</p>`;
-      const f=d.querySelector("form"), e=d.querySelector(".lerr"), b=f.querySelector("button"); d.querySelector("input").focus();
+      body.innerHTML=`<form><label for="luckP">Your phone number</label><input id="luckP" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" value="${esc(known)}" aria-describedby="luckN luckE"><div class="lerr" id="luckE" role="alert"></div><button class="btn btn-berry">Spin the wheel</button></form>
+      <p class="lnote" id="luckN">One spin for each number. We save your number to check this.</p>`;
+      const f=body.querySelector("form"), e=body.querySelector(".lerr"), b=f.querySelector("button");
       f.onsubmit=async ev=>{ ev.preventDefault(); const p=cleanPhone(f.luckP.value); if(!p){ e.textContent="Please enter a valid mobile number. Outside India, start with + and your country code."; f.luckP.focus(); return; }
-        e.textContent=""; b.disabled=true; b.textContent="Getting your card…";
-        try{ const j=await draw(p); show({amount:+j.amount,code:String(j.code),until:String(j.until),end:j.end||p.slice(-4)},!!j.again); }
-        catch(x){ e.textContent=x instanceof TypeError||x instanceof SyntaxError?"We could not connect. Check your internet and try again.":x.message; b.disabled=false; b.textContent="Get my card"; } };
+        e.textContent=""; b.disabled=f.luckP.disabled=true; b.textContent="Spinning…"; start();
+        try{ const [j]=await Promise.all([draw(p),new Promise(r=>setTimeout(r,calm?0:900))]); const l={amount:+j.amount,code:String(j.code),until:String(j.until),end:j.end||p.slice(-4)}, over=l.until<MM.today(); if(!over&&d.isConnected) pending=l; else if(!over) return save(l);
+          if(j.again){ halt(); if(over) return ended(l); ang=turnTo(l.amount); face(); return result(l,true); }
+          await land(l.amount); if(d.isConnected) result(l,false); }
+        catch(x){ halt(); e.textContent=x instanceof TypeError||x instanceof SyntaxError?"We could not connect. Check your internet and try again.":x.message; b.disabled=f.luckP.disabled=false; b.textContent="Spin the wheel"; } };
     }
     function save(l){ if(l.until<MM.today()) return; try{localStorage.setItem("mmLuck",JSON.stringify(l));}catch(e){} document.querySelectorAll('a[href*="wa.me/"]').forEach(MM.retag); MM.luckBoxes(); document.dispatchEvent(new Event("mm-luck")); }
-    function show(l,again){
-      const over=l.until<MM.today();
-      d.innerHTML=`<button type="button" class="lx" data-x aria-label="Close">×</button><h2 id="luckT">${over?"This number has already played":again?"You have already played":"Scratch the frost"}</h2>
-      <p class="lsub">${over?`Its ${esc(C.name)} offer ended on ${MM.niceDate(l.until)}.`:again?"Each number gets one try. This is your amount:":"Rub the card with your finger or mouse."}</p>
-      ${over?"":`<div class="lcard"><div class="lwin"${again?"":' aria-hidden="true"'}><b>${MM.rupee(l.amount)}</b><span>off your holiday package</span><em>${esc(l.code)}</em></div></div>`}
-      <div class="lacts"></div><p class="lnote" role="status"></p>`;
-      const acts=d.querySelector(".lacts"), note=d.querySelector(".lnote");
-      let kept=false; const done=()=>{ kept=true; save(l); d.querySelector("#luckT").textContent=again?"You have already played":"You won "+MM.rupee(l.amount)+" off"; if(!again)d.querySelector(".lsub").textContent="It is now added to all your WhatsApp messages."; d.querySelector(".lwin").removeAttribute("aria-hidden"); d.querySelector(".lcard").classList.add("open");
-        acts.innerHTML=`<a class="btn btn-berry" target="_blank" rel="noopener" href="${MM.wa("👋 *Hi Manzil Mubarak!*\n\n🌴 I want to *plan a trip* with my "+C.name+" offer."+MM.srcText())}">Use it on WhatsApp</a>${location.pathname.endsWith("customise.html")?`<button type="button" class="btn btn-ghost" data-x>Continue my trip</button>`:`<a class="btn btn-ghost" href="customise.html">Plan my trip</a>`}`; note.textContent="Valid till "+MM.niceDate(l.until)+", on holiday packages."; };
-      if(over){ acts.innerHTML=`<button type="button" class="btn btn-ghost" data-x>Close</button>`; return; }
-      if(again) return done();
-      acts.innerHTML=`<button type="button" class="btn btn-ghost" data-rev>Reveal without scratching</button>`; frost(d.querySelector(".lcard"),done); d.addEventListener("close",()=>{ if(!kept)save(l); }); /* closed early: they still keep the amount */ acts.querySelector("[data-rev]").onclick=()=>d.querySelector("canvas").dispatchEvent(new Event("reveal"));
+    function ended(l){ title.textContent="This number has already played"; sub.textContent=`Its ${C.name} offer ended on ${MM.niceDate(l.until)}.`; body.innerHTML='<div class="lacts"><button type="button" class="btn btn-ghost" data-x>Close</button></div>'; }
+    function result(l,again){
+      pending=null; save(l); title.textContent=again?"You have already played":"You won "+MM.rupee(l.amount)+" off"; sub.textContent=again?"Each number gets one spin. Your amount is "+MM.rupee(l.amount)+" off.":"It is now added to all your WhatsApp messages.";
+      body.innerHTML=`<div class="lcode" role="status"><span class="cpn-code">${esc(l.code)}</span><small>Valid till ${MM.niceDate(l.until)}, on holiday packages</small></div><div class="lacts"><a class="btn btn-berry" target="_blank" rel="noopener" href="${MM.wa("👋 *Hi Manzil Mubarak!*\n\n🌴 I want to *plan a trip* with my "+C.name+" offer."+MM.srcText())}">Use it on WhatsApp</a>${location.pathname.endsWith("customise.html")?`<button type="button" class="btn btn-ghost" data-x>Continue my trip</button>`:`<a class="btn btn-ghost" href="customise.html">Plan my trip</a>`}</div>`;
+      if(!again&&!calm){ const w=d.querySelector(".wheel"); for(let i=0;i<18;i++){ const f=document.createElement("i"); f.className="burst"; f.textContent="❄"; const a=i*20*Math.PI/180, r=130+Math.random()*60; f.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;font-size:${12+Math.random()*14}px;color:${i%3?"#0B6FA3":"#D98E08"}`; w.appendChild(f); setTimeout(()=>f.remove(),1400); } }
     }
-  }
-  /* the frosted cover that you rub away */
-  function frost(box,done){
-    const c=document.createElement("canvas"), W=c.width=640, H=c.height=340, x=c.getContext("2d",{willReadFrequently:true}); let last=null, moves=0, over=false; box.appendChild(c);
-    const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,"#D9EEF9"); g.addColorStop(.5,"#F7FCFF"); g.addColorStop(1,"#B9DDF0"); x.fillStyle=g; x.fillRect(0,0,W,H);
-    x.lineCap="round"; for(let i=0;i<46;i++){ const cx=Math.random()*W, cy=Math.random()*H, r=8+Math.random()*30; x.strokeStyle=`rgba(${i%2?"255,255,255":"122,176,207"},${.25+Math.random()*.45})`; x.lineWidth=1.5+Math.random()*1.5; for(let k=0;k<6;k++){ const a=k*Math.PI/3+i, ex=cx+Math.cos(a)*r, ey=cy+Math.sin(a)*r; x.beginPath(); x.moveTo(cx,cy); x.lineTo(ex,ey); for(const s of[-.6,.6]){ x.moveTo(cx+Math.cos(a)*r*.6,cy+Math.sin(a)*r*.6); x.lineTo(cx+Math.cos(a)*r*.6+Math.cos(a+s)*r*.3,cy+Math.sin(a)*r*.6+Math.sin(a+s)*r*.3); } x.stroke(); } }
-    x.fillStyle="#04263B"; x.font="600 34px Figtree,sans-serif"; x.textAlign="center"; x.fillText("Scratch here",W/2,H/2+12);
-    const at=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height];};
-    const finish=()=>{ if(over)return; over=true; c.classList.add("gone"); setTimeout(()=>c.remove(),500); done(); };
-    c.addEventListener("reveal",finish);
-    c.onpointerdown=e=>{last=at(e);c.setPointerCapture(e.pointerId);rub(e);}; c.onpointermove=e=>{if(last)rub(e);}; c.onpointerup=c.onpointercancel=()=>last=null;
-    function rub(e){ const p=at(e); x.globalCompositeOperation="destination-out"; x.strokeStyle="#000"; x.lineWidth=74; x.beginPath(); x.moveTo(last[0],last[1]); x.lineTo(p[0]+.1,p[1]); x.stroke(); last=p; if(++moves%6===0){ const a=x.getImageData(0,0,W,H).data; let n=0,t=0; for(let i=3;i<a.length;i+=4*97){t++; if(a[i]<40)n++;} if(n/t>.42)finish(); } }
   }
   document.addEventListener("click",async e=>{
     if(e.target.closest("[data-luck]")){ e.preventDefault(); return open(); }
