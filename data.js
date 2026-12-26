@@ -17,7 +17,7 @@ window.MM_DATA = {
   "name": "WEBSAVE",
   "min": 500,
   "max": 1000,
-  "luckUrl": ""
+  "luckUrl": "https://script.google.com/macros/s/AKfycbxDkOLI5UY_iizAnV37ikMqJ4pfazhd0ZCMIzS2mWulr6bpu5ssIhXIH1vZTO28wQE_PA/exec"
  },
  "packages": [
   {
