@@ -241,7 +241,7 @@ h2{font-size:clamp(34px,4.4vw,54px)}
 </head>
 <body id="top">
 <div id="prog" aria-hidden="true"></div>
-<div class="topbar"><span data-offer-line></span><span class="opt">Tourist visas for all countries</span><a href="tel:+918968116848">Call +91 89681 16848</a><button type="button" id="snowBtn">Stop snow</button></div>
+<div class="topbar"><span data-offer-line></span><button type="button" data-luck>Try your luck</button><span class="opt">Tourist visas for all countries</span><a href="tel:+918968116848">Call +91 89681 16848</a><button type="button" id="snowBtn">Stop snow</button></div>
 <header class="site over"><div class="wrap nav">
   <a class="brand" href="#top">Manzil Mubarak</a>
   <nav class="main" aria-label="Main"><ul><li><a href="#packages">Packages</a></li><li><a href="customise.html">Customise</a></li><li><a href="flight.html">Flights</a></li><li><a href="#visa">Tourist visa</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li></ul></nav>
@@ -253,7 +253,7 @@ h2{font-size:clamp(34px,4.4vw,54px)}
   <div class="photo" role="img" aria-label="A shikara on Dal Lake below snowy mountains"></div><div class="mist" aria-hidden="true"></div>
   <div class="in">
     <h1><span style="--i:0">Winter</span> <span style="--i:1">is</span> <span style="--i:2">waiting</span> <span style="--i:3">on</span> <span style="--i:4">the</span> <span style="--i:5">lake</span></h1>
-    <p>Private holidays for couples and families<span data-offer-only>, with <span data-offer-percent>25</span>% off every package this winter</span>.</p>
+    <p>Private holidays for couples and families<span data-offer-only>, with special winter offers on every package</span>.</p>
     <div class="cta"><a class="btn btn-berry" href="#packages">See winter packages</a><a class="btn btn-ghost" href="customise.html">Customise your trip</a></div>
   </div>
 </div>
@@ -274,7 +274,7 @@ h2{font-size:clamp(34px,4.4vw,54px)}
   </div>
   <div id="list" aria-live="polite"></div>
   <div class="allbox" id="allBox"><button class="btn btn-ghost" id="allBtn"></button></div>
-  <div class="cpn rv-in" data-coupon style="margin-top:48px"><div class="cpn-l"><b class="cpn-t">A special deal for website visitors</b><span class="cpn-sub">Plan your holiday, add your details, and your coupon unlocks.</span></div><a class="cpn-go" href="customise.html">Unlock my deal</a></div>
+  <div class="cpn rv-in" data-coupon data-luckbox style="margin-top:48px"></div>
   <p class="note" style="margin-top:22px">Prices are starting prices per person and may vary by travel dates and hotel category. The Leh picture is an illustration.</p>
 </div></section>
 
@@ -364,8 +364,8 @@ const srcMsg = srcText;
 function waPkg(p){
   const o=MM.offerFor(p), L=["👋 *Hi Manzil Mubarak!*","","🏝️ I am interested in the *"+p.name+"* package.","","📦 *Package details*","🌏 Type: "+p.type];
   if(p.nights)L.push("🌙 Duration: "+p.nights);
-  (p.prices||[]).forEach(x=>L.push("💰 "+x.label+": "+(o?"~"+rupee(x.price)+"~ ":"")+"*"+rupee(MM.pay(x.price,p))+"* per person"));
-  if(o&&(p.prices||[]).length)L.push("🏷️ "+o.name+": "+o.percent+"% off");
+  (p.prices||[]).forEach(x=>L.push("💰 "+x.label+": "+(o&&+o.percent?"~"+rupee(x.price)+"~ ":"")+"*"+rupee(MM.pay(x.price,p))+"* per person"));
+  if(o&&(p.prices||[]).length)L.push("🏷️ "+MM.offerText(o));
   if(!(p.prices||[]).length)L.push("🏷️ "+(p.special?"Offer: *"+p.special+"*":"Price: please share"));
   L.push("","📝 *Please share with me:*","• Available travel dates","• Final price for my group","• Day-wise itinerary and inclusions");
   return wa(L.join("\n")+srcText());
@@ -373,10 +373,10 @@ function waPkg(p){
 /* ---------- package cards ---------- */
 const priceHTML = p => { const o=MM.offerFor(p), l=p.prices||[];
   if(!l.length) return `<p class="pr"><b>${esc(p.special||"Price on request")}</b></p>`;
-  return l.map(x=>`<p class="pr">${l.length>1?`<span class="l">${esc(x.label)}: </span>`:""}${o?`<s aria-label="Normal price ${rupee(x.price)}">${rupee(x.price)}</s> `:""}<b>${rupee(MM.pay(x.price,p))}</b> per person</p>`).join(""); };
+  return l.map(x=>`<p class="pr">${l.length>1?`<span class="l">${esc(x.label)}: </span>`:""}${o&&+o.percent?`<s aria-label="Normal price ${rupee(x.price)}">${rupee(x.price)}</s> `:""}<b>${rupee(MM.pay(x.price,p))}</b> per person</p>`).join(""); };
 function card(p,i,wide){
   const o=MM.offerFor(p), tag=[p.honeymoon&&"Honeymoon",p.family&&"Family"].filter(Boolean).join(", ");
-  return `<article class="card rv-in${wide?" wide":""}" style="--d:${(i%3)*80}ms" data-id="${esc(p.id)}"><div class="ph"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">${o&&(p.prices||[]).length?`<span class="off">${o.percent}% off</span>`:""}</div>
+  return `<article class="card rv-in${wide?" wide":""}" style="--d:${(i%3)*80}ms" data-id="${esc(p.id)}"><div class="ph"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">${o&&(p.prices||[]).length?`<span class="off">${+o.percent?o.percent+"% off":esc(o.name)}</span>`:""}</div>
   <div class="tx"><h4>${esc(p.name)}${tag?`<small>${tag}</small>`:""}</h4><p class="desc">${esc(p.desc)}</p>${priceHTML(p)}<div class="go"><a href="${waPkg(p)}" target="_blank" rel="noopener">Book on WhatsApp</a><a href="#pkg-${esc(p.id)}">See the day plan</a></div></div></article>`;
 }
 const list=document.getElementById("list"), q=document.getElementById("q");
@@ -419,7 +419,7 @@ function detailHTML(p){
       <div class="trail" id="trail"><svg class="road" aria-hidden="true"><path class="road-edge"/><path class="road-bed"/><path class="road-dash"/></svg>${CAR}
       <ol class="days">${days.map((d,i)=>`<li class="day"><span class="dot">${i+1}</span><div class="dcard"><small>Day ${i+1}</small><b>${esc(d.title)}</b><span>${esc(d.text)}</span></div></li>`).join("")}</ol></div></div>`:""}
     <div class="dsec dinc"><h2>What's included</h2><div class="incl">${(p.includes||[]).map(i=>`<span>${esc(i)}</span>`).join("")}</div>
-      <div>${priceHTML(p)}${o&&(p.prices||[]).length?`<p class="note">${esc(o.name)}: ${o.percent}% off is already taken off the price.</p>`:""}</div>
+      <div>${priceHTML(p)}${o&&(p.prices||[]).length?`<p class="note">${+o.percent?esc(o.name)+": "+o.percent+"% off is already taken off the price.":esc(o.name)}</p>`:""}</div>
       <div class="dcta"><a class="btn btn-wa" href="${waPkg(p)}" target="_blank" rel="noopener">Book on WhatsApp</a>${custom}</div>
       <p class="note">${p.note?esc(p.note)+" ":""}Prices are starting prices per person and may vary by travel dates and hotel category.</p></div>
   </div>`;

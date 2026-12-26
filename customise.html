@@ -206,31 +206,27 @@ main{padding:44px 0 130px}
 .route{border:0;background:var(--mint)}.route h3{font-size:25px}.rrow .n{background:var(--pine)}
 .ctrl button{width:44px;height:44px;border-radius:6px;font-size:18px}.ctrl .rm{font-size:15px;color:var(--pine)}.ctrl .val{font-size:16px}
 .rtotal{font-size:16px;color:var(--ink)}
-/* day plan: each stop is a block in its own colour */
-.ptop{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.ptop:empty{display:none}
-.leg2{border-radius:8px;overflow:hidden;margin-bottom:22px;background:var(--t)}
-.leg2>header{background:var(--c);color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
-.leg2 h3{font-size:29px}.leg2>header span{font-weight:600}
-.dayr{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:18px;align-items:start;padding:18px 22px}
-.dayr+.dayr{border-top:2px solid #fff}
-.dno b{display:block;font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.2;color:var(--c)}.dno small{font-size:15px;font-weight:600}
-.dwhat p{padding-top:3px}.dwhat .busy{font-size:15.5px;margin-top:8px;font-weight:500}
-.dwhat ul{list-style:none;display:grid;gap:8px}
-.dwhat li{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;background:#fff;border-radius:6px;padding:7px 4px 7px 7px;animation:pop .3s ease both}
-.dwhat li b{display:block;font-weight:600;line-height:1.3}.dwhat li small{font-size:14.5px;color:var(--ink-soft)}
-.dwhat li button{width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;border-radius:5px;color:var(--ink-soft)}.dwhat li button:hover{background:var(--t);color:var(--ink)}
-.tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
-.tips button{background:#fff;border:1px solid var(--c);color:var(--c);border-radius:6px;padding:10px 14px;font-weight:600;cursor:pointer;text-align:left;line-height:1.3}.tips button:hover{background:var(--c);color:#fff}
-.dadd{background:var(--c);color:#fff}
-.bye{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:baseline;padding:14px 22px;border:1px dashed #8FB4C7;border-radius:8px}.bye b{font-family:var(--serif);font-weight:400;font-size:23px}
-/* a colour for each kind of place */
-.ic{width:44px;height:44px;border-radius:5px;display:grid;place-items:center;background:#E4EDF2;color:#33505F}
-.ic svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.t-Culture{background:#EDE3F7;color:#5E3A8C}.t-Nature{background:#DDF1E3;color:#1D6B4F}.t-Beach{background:#D8F0F5;color:#0A6479}.t-Adventure{background:#FCE3D6;color:#9C3D10}.t-Family{background:#FBE1EB;color:#94285A}.t-Food{background:#FFECC2;color:#7E5000}.t-Shopping{background:#E3E6FA;color:#3D4596}.t-Wellness{background:#E6F0D3;color:#4C6416}.t-Full,.t-Half,.t-Transport{background:#DCE8F1;color:#0B4A70}
+/* day plan: quiet rows, one soft colour for each stop */
+.ptop{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:26px}.ptop .btn{font-size:15px;padding:11px 18px}
+.plain{border:0;background:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink-soft);text-decoration:underline;text-underline-offset:4px;padding:10px 6px}
+.leg2{margin-bottom:28px}
+.leg2 h3{font:600 17px/1.3 var(--sans);color:var(--c);display:flex;align-items:baseline;gap:10px;padding:9px 14px;background:var(--t);border-radius:5px}
+.leg2 h3 small{font-weight:500;font-size:14px;color:var(--ink-soft)}
+.dayr{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:start;padding:11px 14px;border-bottom:1px solid #E3EDF3}
+.dno{font-weight:600;font-size:15px;line-height:1.35;padding-top:7px}.dno small{display:block;font-weight:500;font-size:13px;color:var(--ink-soft)}
+.dwhat{font-size:15px}.dwhat p{padding-top:7px;color:var(--ink-soft)}.dwhat .busy{font-size:14px}
+.dwhat ul{list-style:none}
+.dwhat li{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:8px;align-items:start;padding:7px 0 5px}
+.dwhat li b{display:block;font-weight:500;line-height:1.35}.dwhat li small{display:block;font-size:13.5px;line-height:1.4;color:var(--ink-soft);margin-top:1px}
+.dwhat li button{width:36px;height:36px;margin-top:-7px;border:0;background:none;font-size:19px;line-height:1;cursor:pointer;border-radius:5px;color:#7B93A1}.dwhat li button:hover{background:var(--t);color:var(--ink)}
+.tips{display:flex;flex-wrap:wrap;gap:7px}
+.tips button{background:#fff;border:1px dashed #A9C6D6;color:var(--ink-soft);border-radius:5px;padding:7px 12px;font-size:14.5px;font-weight:500;cursor:pointer;text-align:left;line-height:1.35}.tips button:hover{border-style:solid;border-color:var(--c);color:var(--ink)}
+.dadd{border:0;background:none;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--c);padding:7px 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#BCD2DE}
+.bye{font-size:15px;color:var(--ink-soft);padding:0 14px}
 .rrow .n,.hgroup h3::before{background:var(--c)!important}.hgroup h3::before{content:"";width:14px;height:26px;border-radius:3px}
 .side li{border-left:5px solid var(--c);padding-left:12px!important;border-bottom:0!important;margin-bottom:12px}.side li span{display:block}
 #snow{opacity:.65}
-.xreq{margin-top:28px}
+.xreq{margin-top:22px}.xreq label{font-size:15px}.xreq textarea{font-size:15px;min-height:0}
 .xreq label,.field label{font-size:16px;font-weight:600}
 .field input,.field select,.field textarea,.xreq textarea{font-size:17px;border:1px solid #A9C6D6;min-height:50px}
 /* sightseeing pop-up */
@@ -238,28 +234,25 @@ main{padding:44px 0 130px}
 @keyframes fade{from{opacity:0}}
 .pbox{background:#fff;border-radius:10px;width:min(880px,100%);max-height:min(840px,calc(100vh - 40px));display:flex;flex-direction:column;overflow:hidden;animation:up .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
-.phead{padding:24px 28px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 16px}
-.phead{background:var(--c);color:#fff;padding-bottom:18px;margin-bottom:14px}.phead h2{font-size:34px;margin:0;color:#fff}.phead p{grid-column:1}
-.phead .x{grid-column:2;grid-row:1/span 2;width:46px;height:46px;border:0;border-radius:6px;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
-.ptools{padding:0 28px 14px;display:flex;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line)}
-.ptabs{display:flex;gap:7px;overflow-x:auto;flex:1 1 100%;padding:3px 0;scrollbar-width:thin}.ptabs button{flex:none;border:1px solid #A9C6D6;background:#fff;border-radius:6px;padding:10px 15px;font-weight:600;cursor:pointer}.ptabs button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
-.ptools input{flex:1 1 220px;padding:11px 14px;border:1px solid #A9C6D6;border-radius:6px;min-width:0}
-.ptools select{padding:11px 12px;border:1px solid #A9C6D6;border-radius:6px;background:#fff}
-.pbody{overflow-y:auto;padding:20px 28px 26px;overscroll-behavior:contain;flex:1}
-.phd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}
-.phd h3{font-size:25px}.phd button{border:0;background:none;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
-.pg+.phd{margin-top:28px}
-.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sg{display:grid;grid-template-columns:52px 1fr 30px;gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px 10px 10px;cursor:pointer;min-height:74px;transition:background .2s,border-color .2s,transform .15s}
-.sg:hover{border-color:#6FA9C9}.sg:active{transform:scale(.98)}
-.sg .ic{width:52px;height:52px}.sg .ic svg{width:28px;height:28px}
-.sg b{display:block;font-weight:600;font-size:16.5px;line-height:1.3}.sg small{font-size:14.5px;color:var(--ink-soft)}
-.sg .ck{width:28px;height:28px;border-radius:50%;border:2px solid #8FB4C7;display:grid;place-items:center}
-.sg .ck svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .25s}
-.sg.on{background:var(--t);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}.sg.else{background:#F3F6F8;border-style:dashed;border-color:#8FB4C7}.sg.on .ck{background:var(--c);border-color:var(--c);animation:pop .3s}.sg.on .ck svg{stroke-dashoffset:0}
-.pfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding:14px 28px;background:var(--pine);color:#fff}
-.pfoot b{color:#FFD27A;display:inline-block}.pfoot b.bump{animation:pop .3s}
-.pfoot .btns{display:flex;gap:10px}.pfoot .btn-ghost{background:transparent;color:#fff;border-color:#6FA9C9}
+.phead{padding:20px 24px 14px;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+.phead h2{font-size:27px;margin:0}.phead .x{width:44px;height:44px;border:0;border-radius:6px;background:none;font-size:26px;line-height:1;cursor:pointer}.phead .x:hover{background:var(--mint)}
+.phead label{grid-column:1/-1;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
+.pbox select,.pbox input{font-size:15px;border:1px solid #A9C6D6;border-radius:5px;padding:9px 11px;background:#fff;min-width:0;max-width:100%}
+.ptabs{display:flex;gap:22px;padding:0 24px;border-bottom:1px solid var(--line)}.ptabs button{border:0;background:none;font-size:15.5px;font-weight:600;color:var(--ink-soft);padding:9px 0 10px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}.ptabs button[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
+.ptools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;padding:14px 24px 0}
+.pbody{overflow-y:auto;padding:6px 24px 22px;overscroll-behavior:contain;flex:1}
+.pbody h3{font:600 15px/1.3 var(--sans);color:var(--ink-soft);margin:16px 0 4px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.sg{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;text-align:left;background:none;border:0;border-bottom:1px solid #E3EDF3;padding:11px 4px;cursor:pointer}
+.sg:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#A9C6D6}
+.sg b{display:block;font-weight:500;font-size:15.5px;line-height:1.35}.sg i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:13.5px;line-height:1.4;color:var(--ink-soft);margin-top:1px}
+.sg small{display:block;font-size:13.5px;margin-top:3px;color:#33505F}
+.sg small.t-Culture{color:#6B4F94}.sg small.t-Nature{color:#2F7355}.sg small.t-Beach{color:#17697C}.sg small.t-Adventure{color:#9C4E24}.sg small.t-Family{color:#92416A}.sg small.t-Food{color:#7E5A12}.sg small.t-Shopping{color:#4B5299}.sg small.t-Wellness{color:#576B22}
+.sg .ck{width:22px;height:22px;margin-top:1px;border-radius:5px;border:1.5px solid #8FB4C7;display:grid;place-items:center}
+.sg .ck svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .25s}
+.sg.on b{font-weight:600}.sg.on .ck{background:var(--c);border-color:var(--c);animation:pop .3s}.sg.on .ck svg{stroke-dashoffset:0}.sg.else .ck{border-style:dashed}
+.more{margin-top:18px;font-size:15px}.pbody .none{padding:20px 0}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;padding:12px 24px;border-top:1px solid var(--line);font-size:15px;font-weight:600}.pfoot .btn{padding:11px 26px;font-size:15px}
 /* hotels, summary and assistant */
 .hgroup,.htop{border:1px solid var(--line)}.hgroup h3{font-size:26px}.hgroup h3 small,.hcard em,.hnone,.htop b,.hcard .st{font-size:15px}.hcard b{font-size:16.5px}.htabs button{font-size:16px;padding:10px 16px;border-width:1px}.htabs button.on{color:var(--ink)}
 .hcard{border-width:1px}.hcard .st{color:#B87400}
@@ -279,17 +272,17 @@ main{padding:44px 0 130px}
   .intro{padding-top:30px}.water{margin-top:84px;height:70px}.water .boat{width:104px;margin-left:-52px;bottom:55px}.intro .hills{bottom:66px}
   .step{font-size:14px;line-height:1.15}.step span{display:none!important}.step.on span{display:block!important;white-space:nowrap}
   main{padding-top:30px}.dgrid{grid-template-columns:1fr 1fr;gap:20px 12px}.dcard .t b{font-size:20px}.dcard .t span{font-size:14.5px}
-  .dayr{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}.leg2>header{padding:13px 16px}.dno{display:flex;gap:12px;align-items:baseline}.ptop .btn{flex:1 1 auto}
+  .dayr{grid-template-columns:52px minmax(0,1fr) auto;gap:8px;padding:10px 4px}.leg2 h3{padding:9px 10px}.dno{font-size:14.5px}.ptop .btn{flex:1 1 100%}
   .rrow .nm{flex:1 1 60%}
   .pop{padding:0;place-items:end stretch}.pbox{max-height:92vh;border-radius:14px 14px 0 0;width:100%}@keyframes up{from{transform:translateY(100%)}}
-  .pg{grid-template-columns:1fr}.phead,.ptools,.pbody,.pfoot{padding-left:16px;padding-right:16px}.phead h2{font-size:28px}.pfoot .btns{flex:1 1 100%}.pfoot .btn{flex:1;padding:13px 10px}
+  .pg{grid-template-columns:1fr}.phead,.ptabs,.ptools,.pbody,.pfoot{padding-left:16px;padding-right:16px}.ptools{grid-template-columns:1fr 1fr}.ptools input{grid-column:1/-1}.phead label select{flex:1}
   .nextbar{gap:10px}.nextbar .btn{flex:1 1 auto}
 }
 </style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
-<div class="topbar"><span data-offer-line></span><span class="opt">Tourist visas for all countries</span><a href="tel:+918968116848">Call +91 89681 16848</a><button type="button" id="snowBtn">Stop snow</button></div>
+<div class="topbar"><span data-offer-line></span><button type="button" data-luck>Try your luck</button><span class="opt">Tourist visas for all countries</span><a href="tel:+918968116848">Call +91 89681 16848</a><button type="button" id="snowBtn">Stop snow</button></div>
 <header class="site"><div class="wrap nav">
   <a class="brand" href="index.html">Manzil Mubarak</a>
   <nav class="main" aria-label="Main"><ul><li><a href="index.html#packages">Packages</a></li><li><a class=on aria-current=page href="customise.html">Customise</a></li><li><a href="flight.html">Flights</a></li><li><a href="index.html#visa">Tourist visa</a></li><li><a href="index.html#reviews">Reviews</a></li><li><a href="index.html#about">About us</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav>
@@ -322,35 +315,7 @@ main{padding:44px 0 130px}
 </section>
 <script>
 const WHATSAPP = MM.WHATSAPP, esc = MM.esc;
-/* ===== Web-user coupon: "Special For You" (Rs 1,000 per traveller, website visitors only) ===== */
-const CPN_PER_PAX = +MM.coupon.perTraveller||0, CPN_ON = !!MM.coupon.on;
-let _mmCpn = null;
-function mmCoupon(){ return MM.coupon.code; }
-const cpnInr = n => "Rs " + Number(n).toLocaleString("en-IN");
-function cpnText(pax){
-  pax = Math.max(1, pax|0);
-  return `\n\n🎁 *WEB OFFER UNLOCKED*\n\n*Coupon code:* ${mmCoupon()}\n\n*Offer:* ${cpnInr(CPN_PER_PAX)} off per traveller\n(${pax} traveller${pax>1?"s":""} x ${cpnInr(CPN_PER_PAX)} = ${cpnInr(CPN_PER_PAX*pax)} off)\n\n*Validity:* 1 month from today\n\n*Valid on:* Holiday packages only`;
-}
-function cpnCard(pax){
-  pax = Math.max(1, pax|0);
-  return `<div class="cpn" id="cpn"><div class="cpn-l"><span class="cpn-tag">Unlocked for you</span><b class="cpn-t">${cpnInr(CPN_PER_PAX)} off per traveller</b><span class="cpn-sub" id="cpnSub">${pax} traveller${pax>1?"s":""} x ${cpnInr(CPN_PER_PAX)} = ${cpnInr(CPN_PER_PAX*pax)} off your overall package</span><span class="cpn-note">Valid for 1 month, on holiday packages only</span></div><div class="cpn-r"><span class="cpn-code" id="cpnCode">${esc(mmCoupon())}</span><button type="button" class="cpn-copy" id="cpnCopy">Copy code</button></div></div>`;
-}
-function cpnLocked(){
-  return `<div class="cpn lock" id="cpn"><div class="cpn-l"><b class="cpn-t">A special deal is waiting for you</b><span class="cpn-sub">Add your name and phone number to unlock your coupon.</span></div></div>`;
-}
 const srcText = MM.srcText;
-const cpnUnlocked = (name, phone) => String(name||"").trim().length>1 && String(phone||"").replace(/\D/g,"").length>=10;
-function cpnUpdate(pax){
-  pax = Math.max(1, pax|0);
-  const s = document.getElementById("cpnSub");
-  if(s) s.textContent = `${pax} traveller${pax>1?"s":""} x ${cpnInr(CPN_PER_PAX)} = ${cpnInr(CPN_PER_PAX*pax)} off your overall package`;
-}
-document.addEventListener("click", async e => {
-  const b = e.target.closest && e.target.closest(".cpn-copy"); if(!b) return;
-  try{ await navigator.clipboard.writeText(mmCoupon()); b.textContent = "Copied ✓"; }
-  catch(err){ b.textContent = "Select the code to copy"; }
-  setTimeout(()=>{ b.textContent = "Copy code"; }, 2200);
-});
 
 /* Paste your Google AI Studio (Gemini) API key here. Restrict it to your website (see notes) before publishing. */
 const GEMINI_API_KEY = "";
@@ -799,8 +764,10 @@ const icon = t => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t]||ICONS
 
 /* ---------- the day plan ----------
    Every stop has its own colour. A pick remembers its day as "place:number", so changing the route order keeps it in place. */
-const COLS=[["#0B5C86","#E2F0F8"],["#9A5200","#FDEFD9"],["#1D6B4F","#E0F2E9"],["#8A2B5B","#FAE6EF"],["#4A4299","#EAE8F9"],["#A8322A","#FBE7E4"]];
+const COLS=[["#2F6F94","#EFF6FA"],["#A0652B","#FBF4EC"],["#3F7D66","#EEF6F2"],["#8C5276","#F9F1F6"],["#655FA3","#F3F2FA"],["#A6564D","#FBF1EF"]];
 const colOf = id => { const i=S.route.findIndex(r=>r.id===id), c=COLS[Math.max(0,i)%COLS.length]; return `--c:${c[0]};--t:${c[1]}`; };
+/* a short title, with the long part kept as small detail */
+const nameOf = s => { const n=s[1], c=n.indexOf(": "); if(c>0) return [n.slice(0,c),n.slice(c+2)]; const x=[...n.matchAll(/\s*\(([^)]*)\)/g)].map(m=>m[1]); return [n.replace(/\s*\([^)]*\)/g,""),x.join(", ")]; };
 const isFull = s => s[2]==="Full day";
 const toursFrom = id => { const D=DEST[S.dest]; return D.sights.some(s=>s[0]==="*") && (!D.tourBase||D.tourBase.includes(id)); };
 function daysOf(){ let n=0; return S.route.flatMap(r=>Array.from({length:r.n},(_,k)=>({no:++n,key:r.id+":"+k,stop:r.id,name:place(S.dest,r.id)[1]}))); }
@@ -826,52 +793,50 @@ function ideasFor(d,days){ const n=days.filter(x=>x.no<d.no&&!pickedOn(x.key).le
 const noteFor = l => l.some(isFull)&&l.length>1 ? "The tour takes the whole day, so you may want to move the others to another day." : l.length>4 ? "This is a busy day. Our team can help you spread it out." : "";
 
 function vSights(){
-  const days=daysOf();
-  const blocks=S.route.map(r=>{ const mine=days.filter(d=>d.stop===r.id), a=mine[0].no, z=mine[mine.length-1].no;
-    return `<section class="leg2" style="${colOf(r.id)}"><header><h3>${esc(place(S.dest,r.id)[1])}</h3><span>${a===z?`Day ${a}`:`Day ${a} to ${z}`}, ${r.n} night${r.n>1?"s":""}</span></header>
+  const days=daysOf(), D=DEST[S.dest], empty=days.filter(d=>!pickedOn(d.key).length), goTo=(empty[0]||days[0]).key;
+  const blocks=S.route.map(r=>{ const mine=days.filter(d=>d.stop===r.id);
+    return `<section class="leg2" style="${colOf(r.id)}"><h3>${esc(place(S.dest,r.id)[1])}<small>${r.n} night${r.n>1?"s":""}</small></h3>
     ${mine.map(d=>{ const on=pickedOn(d.key), note=noteFor(on), tips=on.length?[]:ideasFor(d,days);
-      return `<div class="dayr"><div class="dno"><b>Day ${d.no}</b>${dateOf(d)?`<small>${dateOf(d)}</small>`:""}</div>
-      <div class="dwhat">${on.length?`<ul>${on.map(s=>`<li><span class="ic t-${esc(s[2].split(" ")[0])}">${icon(s[2])}</span><span><b>${esc(s[1])}</b><small>${esc(s[2])}</small></span><button type="button" data-drop="${esc(sightId(s))}" aria-label="Remove ${esc(s[1])}">×</button></li>`).join("")}</ul>${note?`<p class="busy">${note}</p>`:""}`
-        :tips.length?`<p>Nothing planned yet. Popular choices:</p><div class="tips">${tips.map(s=>`<button type="button" data-quick="${esc(sightId(s))}" data-day="${esc(d.key)}">+ ${esc(s[1])}</button>`).join("")}</div>`:`<p>Free day. Add something, or keep it relaxed.</p>`}</div>
-      ${itemsFor(d).length?`<button type="button" class="btn dadd" data-open="${esc(d.key)}">${on.length?"Add or change":"Choose sightseeing"}</button>`:""}</div>`; }).join("")}</section>`; }).join("");
-  const empty=days.some(d=>!pickedOn(d.key).length);
-  return `<h2>Plan your days</h2><p class="sub">Each place has its own colour. Choose what you would like to see on each day.${DEST[S.dest].roam?" You can visit other areas from wherever you stay.":""}</p>
-  <div class="ptop">${empty?`<button type="button" class="btn btn-berry" data-fill>Fill empty days with top picks</button>`:""}${S.picks.size?`<button type="button" class="btn btn-ghost" data-clear>Clear all</button>`:""}</div>
+      return `<div class="dayr"><div class="dno">Day ${d.no}${dateOf(d)?`<small>${dateOf(d)}</small>`:""}</div>
+      <div class="dwhat">${on.length?`<ul>${on.map(s=>{const [t,x]=nameOf(s);return `<li><span><b>${esc(t)}</b>${x?`<small>${esc(x)}</small>`:""}</span><button type="button" data-drop="${esc(sightId(s))}" aria-label="Remove ${esc(t)}">×</button></li>`;}).join("")}</ul>${note?`<p class="busy">${note}</p>`:""}`
+        :tips.length?`<div class="tips">${tips.map(s=>`<button type="button" data-quick="${esc(sightId(s))}" data-day="${esc(d.key)}">+ ${esc(nameOf(s)[0])}</button>`).join("")}</div>`:`<p>Free day</p>`}</div>
+      ${itemsFor(d).length?`<button type="button" class="dadd" data-open="${esc(d.key)}">${on.length?"Add more":"See all"}</button>`:""}</div>`; }).join("")}</section>`; }).join("");
+  return `<h2>Plan your days</h2><p class="sub">Tap a suggestion to add it, or explore everything in ${esc(D.name)}.</p>
+  <div class="ptop"><button type="button" class="btn btn-wa" data-explore="${esc(goTo)}">Explore other sightseeing</button>${empty.length?`<button type="button" class="btn btn-ghost" data-fill>Fill empty days for me</button>`:""}${S.picks.size?`<button type="button" class="plain" data-clear>Clear all</button>`:""}</div>
   ${blocks}
-  <div class="bye"><b>Day ${days.length+1}</b><span>Check out and travel home</span></div>
-  <div class="field full xreq"><label for="f-req">Want something that is not listed?</label><textarea id="f-req" data-sn placeholder="Example: sunrise trek on day 3, kid-friendly activities only">${esc(S.d.sightNotes)}</textarea></div>
+  <p class="bye">Day ${days.length+1}: check out and travel home</p>
+  <div class="field full xreq"><label for="f-req">Want something that is not listed?</label><textarea id="f-req" data-sn rows="2" placeholder="Example: sunrise trek on day 3">${esc(S.d.sightNotes)}</textarea></div>
   <div class="nextbar"><button class="btn btn-ghost" data-back>Back</button><button class="btn btn-berry" data-next>${S.picks.size?"Next: choose hotels":"Skip to hotels"}</button></div>`;
 }
 
 let popLast=null, popTab="top";
-function openPop(key){
-  const D=DEST[S.dest], days=daysOf(), at=days.findIndex(d=>d.key===key), d=days[at]; if(!d) return closePop();
-  const next=days.slice(at+1).find(x=>itemsFor(x).length), items=itemsFor(d);
-  const by=(p,l=items)=>l.filter(s=>s[0]===p).sort((a,b)=>isO(a)-isO(b)), tours=by("*");
-  const tabs=[["top","Top picks"],...[d.stop,...D.places.map(p=>p[0]).filter(p=>p!==d.stop)].filter(p=>by(p).length).map(p=>[p,place(S.dest,p)[1]]),...(tours.length?[["*","All day tours"]]:[])];
-  popTab="top";
+function openPop(key,tab){
+  const D=DEST[S.dest], days=daysOf(), d=days.find(x=>x.key===key); if(!d) return closePop();
+  const items=itemsFor(d), by=p=>items.filter(s=>s[0]===p).sort((a,b)=>isO(a)-isO(b)), tours=by("*"), types=[...new Set(items.map(s=>s[2]))];
+  const areas=[...[d.stop,...D.places.map(p=>p[0]).filter(p=>p!==d.stop)].filter(p=>by(p).length).map(p=>[p,place(S.dest,p)[1]]),...(tours.length?[["*","Day tours"]]:[])];
+  popTab=tab||"top"; popLast=key;
   let m=$("pop"); if(!m){ m=document.createElement("div"); m.id="pop"; m.className="pop"; document.body.appendChild(m); document.body.style.overflow="hidden"; }
-  popLast=key; m.style.cssText=colOf(d.stop);
-  const where=s=>s[0]==="*"||s[0]===d.stop?s[2]:s[2]+" in "+place(S.dest,s[0])[1];
-  const cardOf = s => `<button type="button" class="sg" data-s="${esc(sightId(s))}" data-type="${esc(where(s))}"><span class="ic t-${esc(s[2].split(" ")[0])}">${icon(s[2])}</span><span><b>${esc(s[1])}</b><small></small></span><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></button>`;
-  const part=(t,l)=>l.length?`<div class="phd"><h3>${t}</h3></div><div class="pg">${l.map(cardOf).join("")}</div>`:"";
+  m.style.cssText=colOf(d.stop);
+  const cardOf = s => { const [t,x]=nameOf(s), where=s[0]==="*"||s[0]===d.stop?s[2]:s[2]+", "+place(S.dest,s[0])[1]; return `<button type="button" class="sg" data-s="${esc(sightId(s))}" data-type="${esc(where)}"><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><span><b>${esc(t)}</b>${x?`<i>${esc(x)}</i>`:""}<small class="t-${esc(s[2].split(" ")[0])}"></small></span></button>`; };
+  const part=(t,l)=>l.length?`<h3>${t}</h3><div class="pg">${l.map(cardOf).join("")}</div>`:"";
   m.innerHTML=`<div class="pbox" role="dialog" aria-modal="true" aria-labelledby="popT">
-    <div class="phead"><h2 id="popT">Day ${d.no}, staying in ${esc(d.name)}</h2><p>${dateOf(d)?dateOf(d)+". ":""}Tap everything you would like to do on this day.</p><button type="button" class="x" data-close aria-label="Close">×</button></div>
-    <div class="ptools"><div class="ptabs" role="group" aria-label="Choose an area">${tabs.map(([k,t])=>`<button type="button" data-tab="${esc(k)}">${esc(t)}</button>`).join("")}</div>${items.length>8?`<input type="search" placeholder="Search all, for example beach or temple" aria-label="Search sightseeing">`:""}</div>
+    <div class="phead"><h2 id="popT">${esc(D.name)} sightseeing</h2><button type="button" class="x" data-close aria-label="Close">×</button>
+      <label>Add to <select id="popDay">${days.map(x=>`<option value="${esc(x.key)}" ${x.key===key?"selected":""}>Day ${x.no}, ${esc(x.name)}</option>`).join("")}</select></label></div>
+    <div class="ptabs" role="group" aria-label="What to show"><button type="button" data-tab="top">Top picks</button><button type="button" data-tab="all">Explore all (${items.length})</button></div>
+    <div class="ptools"><input type="search" placeholder="Search, for example beach" aria-label="Search sightseeing"><select id="popArea" aria-label="Area"><option value="">All areas</option>${areas.map(([k,t])=>`<option value="${esc(k)}">${esc(t)}</option>`).join("")}</select><select id="popType" aria-label="Type"><option value="">All types</option>${types.map(t=>`<option>${esc(t)}</option>`).join("")}</select></div>
     <div class="pbody"></div>
-    <div class="pfoot"><span aria-live="polite"><b></b> <span class="w"></span></span><div class="btns">${next?`<button type="button" class="btn btn-ghost" data-close>Done</button><button type="button" class="btn btn-berry" data-nextday="${esc(next.key)}">Next: Day ${next.no}</button>`:`<button type="button" class="btn btn-berry" data-close>Done</button>`}</div></div></div>`;
-  const dayNo=k=>(days.find(x=>x.key===k)||{}).no, body=m.querySelector(".pbody"), q=m.querySelector("input");
-  const list=()=>{ const t=q?q.value.trim().toLowerCase():"", names=s=>(s[1]+" "+where(s)).toLowerCase();
-    body.innerHTML = t ? part("Results",items.filter(s=>names(s).includes(t)))||`<p class="none">Nothing matches. Try another word, or write it in the box on the page.</p>`
-      : popTab==="top" ? part("Top picks in "+esc(D.name),tours.filter(s=>!isO(s)))+part("Top picks in "+esc(d.name),by(d.stop).filter(s=>!isO(s)))
-      : part(popTab==="*"?"All day tours":esc(place(S.dest,popTab)[1]),by(popTab));
-    m.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",!t&&b.dataset.tab===popTab)); upd(); };
-  const upd=()=>{ const l=pickedOn(key), b=m.querySelector(".pfoot b"); if(b.textContent!==String(l.length)){b.textContent=l.length;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");} m.querySelector(".pfoot .w").textContent="on Day "+d.no+(noteFor(l)?". "+noteFor(l):"");
-    m.querySelectorAll(".sg").forEach(e=>{ const id=e.dataset.s, has=S.picks.has(id), on=has&&S.dayOf[id]===key; e.classList.toggle("on",on); e.classList.toggle("else",has&&!on); e.setAttribute("aria-pressed",on); e.querySelector("small").textContent=has&&!on?`On Day ${dayNo(S.dayOf[id])}. Tap to move here`:e.dataset.type; }); };
-  if(q) q.addEventListener("input",list);
+    <div class="pfoot"><span aria-live="polite"></span><button type="button" class="btn btn-berry" data-close>Done</button></div></div>`;
+  const dayNo=k=>(days.find(x=>x.key===k)||{}).no, body=m.querySelector(".pbody"), q=m.querySelector("input"), A=$("popArea"), Y=$("popType");
+  const upd=()=>{ const l=pickedOn(key); m.querySelector(".pfoot span").textContent=(l.length?l.length+" added to Day "+d.no:"Nothing on Day "+d.no+" yet")+(noteFor(l)?". "+noteFor(l):"");
+    m.querySelectorAll(".sg").forEach(e=>{ const id=e.dataset.s, has=S.picks.has(id), on=has&&S.dayOf[id]===key; e.classList.toggle("on",on); e.classList.toggle("else",has&&!on); e.setAttribute("aria-pressed",on); e.querySelector("small").textContent=has&&!on?`On Day ${dayNo(S.dayOf[id])}, tap to move here`:e.dataset.type; }); };
+  const list=()=>{ const all=popTab==="all", t=q.value.trim().toLowerCase(); m.querySelector(".ptools").hidden=!all;
+    if(!all){ const near=by(d.stop).filter(s=>!isO(s)); body.innerHTML=part("Most popular in "+esc(D.name),tours.filter(s=>!isO(s)))+part("Top picks in "+esc(d.name),near)+`<button type="button" class="btn btn-ghost more" data-tab="all">Explore other sightseeing</button>`; }
+    else body.innerHTML=areas.filter(([k])=>!A.value||k===A.value).map(([k,n])=>part(esc(n),by(k).filter(s=>(!Y.value||s[2]===Y.value)&&(!t||(s[1]+" "+s[2]+" "+n).toLowerCase().includes(t))))).join("")||`<p class="none">Nothing matches. Try another word or type.</p>`;
+    m.querySelectorAll(".ptabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===popTab)); upd(); };
+  q.oninput=A.onchange=Y.onchange=()=>{list();body.scrollTop=0;};
+  $("popDay").onchange=e=>openPop(e.target.value,popTab);
   m.onclick=e=>{ if(e.target===m||e.target.closest("[data-close]")) return closePop();
-    const n=e.target.closest("[data-nextday]"); if(n) return openPop(n.dataset.nextday);
-    const t=e.target.closest("[data-tab]"); if(t){ popTab=t.dataset.tab; if(q)q.value=""; list(); body.scrollTop=0; return; }
+    const t=e.target.closest("[data-tab]"); if(t){ popTab=t.dataset.tab; list(); body.scrollTop=0; return; }
     const b=e.target.closest(".sg"); if(!b) return; const id=b.dataset.s; if(S.picks.has(id)&&S.dayOf[id]===key){S.picks.delete(id);delete S.dayOf[id];}else put(id,key); upd(); };
   list(); m.querySelector(".x").focus({preventScroll:true});
 }
@@ -912,7 +877,7 @@ function vFinal(){
    <div class="field"><label for="f-dt">Travel date</label><input id="f-dt" type="date" data-f="date" min="${todayISO()}" value="${d.date}"></div>
    <div class="field"><label for="f-nt">No. of nights</label><input id="f-nt" value="${nights()} night${nights()==1?"":"s"} (from your route)" readonly aria-readonly="true"></div>
   </div>
-  ${CPN_ON?`<div id="cpnSlot" data-u="${cpnOpen()}">${cpnOpen()?cpnCard(cpnPax()):cpnLocked()}</div>`:""}
+  ${MM.coupon.on?`<div class="cpn" data-luckbox>${MM.luckHTML()}</div>`:""}
   <div class="final"><b>Your enquiry</b><pre id="sum">${esc(summary())}</pre>
    <div class="acts"><a class="btn btn-wa" id="send" target="_blank" rel="noopener" href="${waLink()}">Send on WhatsApp</a><button class="btn btn-ghost" id="copy">Copy summary</button><button class="btn btn-ghost" id="reset">Start again</button></div></div>
   <div class="nextbar"><button class="btn btn-ghost" data-back>Back</button><span></span></div>`;
@@ -926,7 +891,8 @@ function ageFields(){
   const d=S.d; while(d.ages.length<d.children) d.ages.push(""); d.ages.length=d.children;
   return d.ages.map((a,i)=>`<div class="field"><label for="f-age${i}">Child ${i+1} age</label><select id="f-age${i}" data-age="${i}"><option value="">Select age</option>${Array.from({length:12},(_,n)=>`<option value="${n}" ${String(a)===String(n)?"selected":""}>${n===0?"Under 1 year":n+(n==1?" year":" years")}</option>`).join("")}</select></div>`).join("");
 }
-function refresh(){ const sl=$("cpnSlot"); if(sl){ const u=cpnOpen(); if(sl.dataset.u!==String(u)){ sl.dataset.u=String(u); sl.innerHTML=u?cpnCard(cpnPax()):cpnLocked(); } } cpnUpdate(cpnPax()); if($("sum")){$("sum").textContent=summary();$("send").href=waLink();} }
+function refresh(){ if($("sum")){$("sum").textContent=summary();$("send").href=waLink();} }
+document.addEventListener("mm-luck",refresh);
 function bindAges(){
   document.querySelectorAll("[data-age]").forEach(el=>el.addEventListener("change",()=>{S.d.ages[+el.dataset.age]=el.value;refresh();}));
 }
@@ -941,9 +907,7 @@ function side(){
   $("sideSights").textContent = S.picks.size;
 }
 
-const cpnPax = () => (+S.d.adults||0) + (+S.d.children||0);
-const cpnOpen = () => CPN_ON && cpnUnlocked(S.d.name, S.d.phone);
-function summary(){ return baseSummary() + (cpnOpen() ? cpnText(cpnPax()) : srcText()); }
+function summary(){ return baseSummary() + srcText(); }
 function baseSummary(){
   const D = DEST[S.dest], d = S.d;
   const route = S.route.map(r=>`${place(S.dest,r.id)[1]} ${r.n}N`).join(" → ");
@@ -975,6 +939,7 @@ function bind(){
   P.querySelectorAll("[data-sight]").forEach(b=>b.onclick=()=>{const id=b.dataset.sight;S.picks.has(id)?S.picks.delete(id):S.picks.add(id);render();});
   P.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{S.hm=b.dataset.hm==="1";S.fam=b.dataset.hm==="2";render();});
   P.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openPop(b.dataset.open));
+  P.querySelectorAll("[data-explore]").forEach(b=>b.onclick=()=>openPop(b.dataset.explore,"all"));
   P.querySelectorAll("[data-drop]").forEach(b=>b.onclick=()=>{S.picks.delete(b.dataset.drop);render();});
   P.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>{put(b.dataset.quick,b.dataset.day);render();});
   P.querySelectorAll("[data-fill]").forEach(b=>b.onclick=()=>{fillDays();render();});

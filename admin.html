@@ -137,14 +137,18 @@ function vPackages(){
 
 function vOffers(){
   const c=D.coupon;
-  view.innerHTML=`<div class="hd"><div><h2>Offers</h2><p>An offer takes a percentage off the normal price. If two offers cover the same package, the bigger one is used.</p></div><button class="b p" id="add">Add an offer</button></div>
-  <div class="list" id="rows">${D.offers.map((o,i)=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(o.name)}: ${o.percent}% off</b><small>${o.appliesTo==="all"?"All packages":o.appliesTo.map(id=>(D.packages.find(p=>p.id===id)||{}).name).filter(Boolean).map(esc).join(", ")||"No packages chosen"}. ${offerState(o)}${o.end&&offerState(o)==="Live now"?", ends "+dmy(o.end):""}.</small></div><div class="act"><button class="b s" data-on="${i}">${o.on?"Turn off":"Turn on"}</button><button class="b s" data-ed="${i}">Edit</button><button class="b s d" data-del="${i}">Delete</button></div></div>`).join("")||`<p class="none">No offers. The website shows normal prices.</p>`}</div>
-  <div class="card" style="margin-top:26px"><h3>Website coupon</h3><p class="hint">Visitors unlock this when they plan a trip on the Customise page. It is also added to WhatsApp messages.</p>
-  <div class="ck"><label><input type="checkbox" id="con" ${c.on?"checked":""}> Show the coupon</label></div>
-  <div class="two"><div class="f"><label for="cc">Coupon code</label><input id="cc" value="${esc(c.code)}"></div><div class="f"><label for="cp">Rupees off per traveller</label><input id="cp" type="number" min="0" value="${c.perTraveller}"></div></div></div>`;
+  view.innerHTML=`<div class="hd"><div><h2>Offers</h2><p>An offer shows its name on the packages. If you also give it a percentage, that is taken off the price.</p></div><button class="b p" id="add">Add an offer</button></div>
+  <div class="list" id="rows">${D.offers.map((o,i)=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(o.name)}${o.percent>0?": "+o.percent+"% off":""}</b><small>${o.appliesTo==="all"?"All packages":o.appliesTo.map(id=>(D.packages.find(p=>p.id===id)||{}).name).filter(Boolean).map(esc).join(", ")||"No packages chosen"}. ${offerState(o)}${o.end&&offerState(o)==="Live now"?", ends "+dmy(o.end):""}.</small></div><div class="act"><button class="b s" data-on="${i}">${o.on?"Turn off":"Turn on"}</button><button class="b s" data-ed="${i}">Edit</button><button class="b s d" data-del="${i}">Delete</button></div></div>`).join("")||`<p class="none">No offers. The website shows normal prices.</p>`}</div>
+  <div class="card" style="margin-top:26px"><h3>Try your luck (WEBSAVE)</h3><p class="hint">Visitors enter a phone number and win ${rupee(c.min)} to ${rupee(c.max)}, in steps of ₹100. The amount is added to their WhatsApp messages.</p>
+  <div class="ck"><label><input type="checkbox" id="con" ${c.on?"checked":""}> Show Try your luck on the website</label></div>
+  <div class="f"><label for="cl">Google Sheet link (web app URL)</label><input id="cl" type="url" value="${esc(c.luckUrl)}" placeholder="https://script.google.com/macros/s/.../exec"><div class="hint">Your Google Sheet keeps every phone number, so each number can play only once.</div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="b" id="ct">Test the link</button><span id="cr" aria-live="polite">${c.luckUrl?"":'<span class="bad">Not connected yet. Numbers are not being saved.</span>'}</span></div></div>`;
   $("#add").onclick=()=>editOffer(-1);
   $("#rows").onclick=e=>{const d=(e.target.closest("button")||{dataset:{}}).dataset; if(d.on){D.offers[d.on].on=!D.offers[d.on].on;changed();draw();} else if(d.ed)editOffer(+d.ed); else if(d.del){const i=+d.del,[o]=D.offers.splice(i,1);changed();draw();toast(o.name+" deleted.",()=>D.offers.splice(i,0,o));}};
-  $("#con").onchange=e=>{c.on=e.target.checked;changed();}; $("#cc").oninput=e=>{c.code=e.target.value.trim().toUpperCase();changed();}; $("#cp").oninput=e=>{c.perTraveller=Math.max(0,+e.target.value||0);changed();};
+  const good=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u);
+  $("#con").onchange=e=>{c.on=e.target.checked;changed();};
+  $("#cl").onchange=e=>{const u=e.target.value.trim(),m=$("#cr"); if(u&&!good(u)){m.className="bad";m.textContent="That is not the right link. It must start with https://script.google.com/macros/s/ and end with /exec.";return;} c.luckUrl=u;changed();m.className="";m.textContent=u?"Saved here. Press Test, then Publish.":"";};
+  $("#ct").onclick=async()=>{const m=$("#cr"),u=$("#cl").value.trim(); if(!good(u)){m.className="bad";m.textContent="Paste the web app link first.";return;} m.className="";m.textContent="Testing…"; try{const t=await(await fetch(u)).text(); if(!t.includes("Try your luck is working"))throw 0; m.className="ok";m.textContent="It works. Now press Publish to website.";}catch(x){m.className="bad";m.textContent="No answer from the sheet. In Apps Script, check that Who has access is set to Anyone.";}};
 }
 
 function vSights(){
@@ -207,14 +211,14 @@ function editPackage(i){
 }
 
 function editOffer(i){
-  const isNew=i<0,o=isNew?{name:"",percent:10,appliesTo:"all",start:"",end:"",on:true}:clone(D.offers[i]), all=o.appliesTo==="all";
+  const isNew=i<0,o=isNew?{name:"",percent:0,appliesTo:"all",start:"",end:"",on:true}:clone(D.offers[i]), all=o.appliesTo==="all";
   openDlg(isNew?"Add an offer":"Edit "+o.name,
-   fld("o-n","Offer name",o.name,{attr:'required placeholder="Example: Republic Day offer"'})+fld("o-p","Percent off",o.percent,{attr:'type="number" min="1" max="90" required'})
+   fld("o-n","Offer name",o.name,{attr:'required placeholder="Example: Republic Day offer"'})+fld("o-p","Percent off",o.percent,{attr:'type="number" min="0" max="90" required',hint:"0 shows only the offer name. Prices stay the same."})
    +fld("o-s","Starts on",o.start,{attr:'type="date"',hint:"Leave empty to start now."})+fld("o-e","Last day",o.end,{attr:'type="date"',hint:"Leave empty for no end date. After this day the offer goes away by itself."})
    +`<div class="f full"><span class="lab">Which packages?</span><div class="ck"><label><input type="radio" name="oa" value="all" ${all?"checked":""}> All packages</label><label><input type="radio" name="oa" value="some" ${all?"":"checked"}> Only the ones I choose</label></div><div class="pickp" id="o-l" ${all?"hidden":""}>${D.packages.map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${!all&&o.appliesTo.includes(p.id)?"checked":""}> ${esc(p.name)}</label>`).join("")}</div></div>
    <div class="f full ck">${chk("o-o","Offer is on",o.on)}</div>`,
    ()=>{const a=form.querySelector("[name=oa]:checked").value,l=[...form.querySelectorAll("#o-l :checked")].map(x=>x.value); if(a==="some"&&!l.length){toast("Choose at least one package for this offer.");return false;} if(v("o-s")&&v("o-e")&&v("o-e")<v("o-s")){toast("The last day is before the start day.");return false;}
-     Object.assign(o,{name:v("o-n"),percent:Math.min(90,Math.max(1,+v("o-p")||1)),start:v("o-s"),end:v("o-e"),on:on("o-o"),appliesTo:a==="all"?"all":l}); if(isNew){o.id=freeId(o.name,D.offers);D.offers.unshift(o);}else D.offers[i]=o;});
+     Object.assign(o,{name:v("o-n"),percent:Math.min(90,Math.max(0,+v("o-p")||0)),start:v("o-s"),end:v("o-e"),on:on("o-o"),appliesTo:a==="all"?"all":l}); if(isNew){o.id=freeId(o.name,D.offers);D.offers.unshift(o);}else D.offers[i]=o;});
   form.querySelectorAll("[name=oa]").forEach(r=>r.onchange=()=>$("#o-l").hidden=r.value==="all"&&r.checked);
 }
 

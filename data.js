@@ -1,11 +1,11 @@
 /* Manzil Mubarak website data. Edit this with admin.html, not by hand. */
 window.MM_DATA = {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "offers": [
   {
    "id": "winter",
-   "name": "Winter offer",
-   "percent": 25,
+   "name": "Special winter offer",
+   "percent": 0,
    "appliesTo": "all",
    "start": "",
    "end": "",
@@ -14,8 +14,10 @@ window.MM_DATA = {
  ],
  "coupon": {
   "on": true,
-  "code": "WEBSAVE1000",
-  "perTraveller": 1000
+  "name": "WEBSAVE",
+  "min": 500,
+  "max": 1000,
+  "luckUrl": ""
  },
  "packages": [
   {
@@ -34,7 +36,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 46667
+     "price": 35000
     }
    ],
    "special": "",
@@ -91,7 +93,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 73333
+     "price": 55000
     }
    ],
    "special": "",
@@ -148,7 +150,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 133332
+     "price": 99999
     }
    ],
    "special": "",
@@ -205,7 +207,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 60000
+     "price": 45000
     }
    ],
    "special": "",
@@ -262,7 +264,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 46667
+     "price": 35000
     }
    ],
    "special": "",
@@ -315,7 +317,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 146667
+     "price": 110000
     }
    ],
    "special": "",
@@ -368,7 +370,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 14667
+     "price": 11000
     }
    ],
    "special": "",
@@ -425,7 +427,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 26667
+     "price": 20000
     }
    ],
    "special": "",
@@ -534,7 +536,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 53333
+     "price": 40000
     }
    ],
    "special": "",
@@ -637,7 +639,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 67999
+     "price": 50999
     }
    ],
    "special": "",
@@ -690,11 +692,11 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "3 Star hotel stay",
-     "price": 47999
+     "price": 35999
     },
     {
      "label": "4 Star hotel stay",
-     "price": 67999
+     "price": 50999
     }
    ],
    "special": "",
@@ -751,7 +753,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 53333
+     "price": 40000
     }
    ],
    "special": "",
@@ -808,7 +810,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 146667
+     "price": 110000
     }
    ],
    "special": "",
@@ -869,7 +871,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 73333
+     "price": 55000
     }
    ],
    "special": "",
@@ -930,7 +932,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 113333
+     "price": 85000
     }
    ],
    "special": "",
@@ -987,7 +989,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 126667
+     "price": 95000
     }
    ],
    "special": "",
@@ -1044,7 +1046,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 73333
+     "price": 55000
     }
    ],
    "special": "",
@@ -1105,7 +1107,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 120000
+     "price": 90000
     }
    ],
    "special": "",
@@ -1162,7 +1164,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 200000
+     "price": 150000
     }
    ],
    "special": "",
@@ -1223,7 +1225,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 100000
+     "price": 75000
     }
    ],
    "special": "",
@@ -1280,7 +1282,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 86667
+     "price": 65000
     }
    ],
    "special": "",
@@ -1337,7 +1339,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 200000
+     "price": 150000
     }
    ],
    "special": "",
@@ -1394,7 +1396,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 93333
+     "price": 70000
     }
    ],
    "special": "",
@@ -1451,7 +1453,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 100000
+     "price": 75000
     }
    ],
    "special": "",
@@ -1508,7 +1510,7 @@ window.MM_DATA = {
    "prices": [
     {
      "label": "Starting from",
-     "price": 240000
+     "price": 180000
     }
    ],
    "special": "",
